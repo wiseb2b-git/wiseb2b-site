@@ -3,7 +3,7 @@
 // status HTTP, title/description/H1, błędy JS, nieudane żądania, zepsute obrazy,
 // poziomy scroll, zakazane frazy, linki wewnętrzne, menu mobilne, cookie bar, rotator.
 import { chromium } from 'playwright';
-import { readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4321').replace(/\/$/, '');
@@ -19,7 +19,8 @@ function pages(dir, prefix = '/') {
   }
   return res;
 }
-const URLS = pages('dist').sort();
+// Adapter Node: statyczne strony są w dist/client/ (dawniej dist/)
+const URLS = pages(existsSync('dist/client') ? 'dist/client' : 'dist').sort();
 
 const FORBIDDEN = [
   [/lorem ipsum/i, 'Lorem ipsum'],

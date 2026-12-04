@@ -47,7 +47,7 @@ Ostatnia aktualizacja: 2026-11-24.
 
 - **Repo GitHub jest publiczne.** Nie commitujemy danych wewnętrznych (`.knowledge/` z nowymi plikami, cenniki, materiały szkoleniowe, analizy). CEO ma przełączyć repo na prywatne; wtedy dopiero commit `.knowledge/`.
 - Push na `main` dozwolony (strona nie jest podpięta do produkcji). Tożsamość: `git -c user.name=qubeczek -c user.email=qubeczek1@gmail.com`, push przez SSH: `git push git@github.com:wiseb2b-git/wiseb2b-site.git main`.
-- Podgląd: `npm run build`, potem `npx -y serve@14.2.4 dist -l tcp://0.0.0.0:4321 --no-clipboard`, adres http://213.32.66.251:4321/.
+- Podgląd: `npm run build`, potem `HOST=0.0.0.0 PORT=4321 npm start` (serwer Node, od 2026-12-04), adres http://213.32.66.251:4321/.
 - **Smoke test przed oddaniem CEO zawsze:** `node scripts/smoke.mjs http://127.0.0.1:4321 [katalog-na-zrzuty]` (24 strony × desktop i mobile, linki, błędy JS, obrazy, przewijanie, słownik, NEED, formularz demo). Do tego przegląd wizualny zrzutów.
 - Otwarte fakty w kodzie: komentarze `{/* NEED: ... */}` w `src/pages/`.
 - Robocze analizy: `.analiza-tmp/` (gitignore): raporty, zrzuty trzech wersji, brief dla agentów.
@@ -73,3 +73,4 @@ Ostatnia aktualizacja: 2026-11-24.
 - Ikona strony jak na wiseb2b.eu (kropla „B2B”, `public/favicon-150.png` i `favicon-300.png`). Stary `favicon.ico` usunięty (P1: a).
 - Wersja sprzed rebrandingu (marzec, żółty layout): commit `5787b87`, uruchamiana z worktree `.analiza-tmp/marzec-src` na porcie 4322.
 - **Ceny tylko na stronie Plany (decyzja CEO 2026-12-04).** Kwoty planów są w jednej stałej `CENA` w `src/pages/plany-wiseb2b.astro`. Inne strony i copy decki nie podają kwot, tylko linkują do `/plany-wiseb2b/`.
+- **Hosting (decyzja CEO 2026-12-04, P6: a):** strona na własnym serwerze jako serwer Node (`@astrojs/node`) za Caddy. Wersja produkcyjna w katalogu `/home/ubuntu/wiseb2b_site_prod`. Na serwerze będą też VMP i dema klientów, każde na swojej subdomenie (P7). Konfigurację serwera robi osobna sesja (P8: a).

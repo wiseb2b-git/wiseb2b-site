@@ -43,7 +43,7 @@ Migracja jest w trakcie. Struktura stron, routing, redirecty, design tokens, hea
 Co zrobione:
 - Nowy design system (tokeny w `src/styles/tokens.css`, font Manrope, paleta fioletowa `#512da8`)
 - Wszystkie strony istnieją pod nowymi flat URL-ami (21 stron .astro)
-- Redirecty 301 w `public/_redirects` (stare nested URL-e → nowe flat)
+- Redirecty 301 w `astro.config.mjs` (`redirects`, stare nested URL-e → nowe flat)
 - Header, Footer, CtaBlock, CookieBar, ArticleCards jako komponenty
 - Content Collections: baza-wiedzy (4), funkcjonalnosci (16), obszary (13), case-study (2), partnerzy (2)
 - CSS: `global.css` zawiera wszystkie style. Stare WP CSS (otree, theme-inline, styles.min) usunięte
@@ -58,7 +58,8 @@ Co wymaga pracy:
 ## Lokalizacja
 - Projekt: `C:\projects\wiseb2_site`
 - GitHub: `https://github.com/wiseb2b-git/wiseb2b-site.git` (publiczne)
-- Netlify: NIEUŻYWANY (od 2026-11, wg CEO). W kodzie zostały resztki: adapter `@astrojs/netlify` w `astro.config.mjs`, `netlify.toml`, `public/_redirects` (format Netlify). Docelowy hosting: do ustalenia.
+- Hosting: własny serwer z Caddy (HTTPS, reverse proxy po subdomenach). Strona działa jako serwer Node (`@astrojs/node`, tryb standalone, wersja przypięta do 10.0.2 pod Astro 6.0.4). Netlify nieużywany od 2026-11.
+- Formularze (`/api/contact/`) wysyłają maile przez SMTP: zmienne `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`, `MAIL_FROM` w środowisku procesu. Domeny, z których przyjmujemy POST, są w `security.allowedDomains` w `astro.config.mjs` (nowa domena = wpis tam).
 - Aktualna strona WP: `https://wiseb2b.eu`
 
 ## Zasoby do pracy (LOKALNE, nie używaj MCP)
@@ -105,7 +106,7 @@ Co wymaga pracy:
 Katalog `.knowledge/` zawiera materiały o marce, ofercie i zasadach komunikacji. Spis, role plików i hierarchia źródeł: `.knowledge/README.md`. Master dla skilli marketingowych: `.knowledge/WiseB2B - kontekst marketingowy.md`. Przy tworzeniu treści czerpać z tych materiałów. `.knowledge/screenshots` zawiera printscreeny z platformy WiseB2B.
 
 ## Stos technologiczny
-- **Astro 6** z SSR (`output: 'server'`), strony mają `export const prerender = true`
+- **Astro 6** z SSR (`output: 'server'`, adapter `@astrojs/node`), strony mają `export const prerender = true`, w SSR działa tylko `/api/contact/`
 - **Astro Content Collections** (5 kolekcji, patrz niżej)
 - Czysty HTML/CSS, skrypty inline, brak frameworka JS
 - Font: **Manrope** (Google Fonts, wagi 400, 500, 600, 700, 800)
@@ -217,11 +218,11 @@ Baza wiedzy                 → /baza-wiedzy/
 ```bash
 npm run dev      # dev server (SSR mode, prerendered pages mogą zwracać 404)
 npm run build    # produkcyjny build do dist/
-npm run preview  # podgląd buildu (TUTAJ testować, wszystkie strony działają)
+npm start        # serwer Node z buildu: HOST=0.0.0.0 PORT=4321 npm start (TUTAJ testować)
 ```
 
 ## Znane problemy / pułapki
-- **Dev server vs preview**: W trybie SSR (`npm run dev`) strony z `prerender = true` mogą zwracać 404. Do testowania używać `npm run build && npm run preview`
+- **Dev server vs preview**: W trybie SSR (`npm run dev`) strony z `prerender = true` mogą zwracać 404. Do testowania używać `npm run build && npm start`
 - **Nie definiować `.container`** w global.css (robi to bootstrap-grid)
 - **Scoped CSS w komponentach** psuje style. Header i Footer używają globalnych klas
 - **Z-index**: header=150, top-header-bar=151, mobile-menu=200, cookie=250, modal=300

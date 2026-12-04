@@ -33,7 +33,7 @@ export const POST: APIRoute = async ({ request }) => {
     const smtpPort = Number((process.env.SMTP_PORT ?? import.meta.env.SMTP_PORT)) || 587;
     const smtpUser = (process.env.SMTP_USER ?? import.meta.env.SMTP_USER);
     const smtpPass = (process.env.SMTP_PASS ?? import.meta.env.SMTP_PASS);
-    const mailTo = (process.env.MAIL_TO ?? import.meta.env.MAIL_TO) || 'marketing@wiseb2b.eu';
+    const mailTo = (process.env.MAIL_TO ?? import.meta.env.MAIL_TO) || 'office@wiseb2b.eu';
     const mailFrom = (process.env.MAIL_FROM ?? import.meta.env.MAIL_FROM) || smtpUser || 'noreply@wiseb2b.eu';
 
     if (!smtpHost) {

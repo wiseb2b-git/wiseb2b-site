@@ -7048,6 +7048,8 @@ p + .page-hero__actions { margin-top: 24px; }
   .kv-accent { color: var(--kv-c-accent) !important; }
   /* Modyfikator: pogrubienie (tagi kategorii, np. specjalizacje partnerów) */
   .kv-bold { font-weight: 700 !important; }
+  /* Modyfikator: kolor tytułu dla podtytułu nad tekstem w tym samym rozmiarze (Figma: Zespół, panele 01–03) */
+  .kv-strong { color: var(--kv-c-strong) !important; }
   /* Rytm karty: jeden odstęp między tytułem a opisem na wszystkich stronach */
   :is(.kv-title, .kv-title-lg):has(+ .kv-text) { margin-bottom: 12px !important; }
   :is(.kv-title, .kv-title-lg) + .kv-text { margin-top: 0 !important; }

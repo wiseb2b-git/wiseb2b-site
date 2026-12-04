@@ -7046,6 +7046,8 @@ p + .page-hero__actions { margin-top: 24px; }
   .kv-num { font-size: var(--kv-fs-h2) !important; line-height: 1 !important; font-weight: 400 !important; color: var(--kv-c-accent) !important; }
   /* Modyfikator: kolor akcentu (kategoria, podpis w opinii) */
   .kv-accent { color: var(--kv-c-accent) !important; }
+  /* Modyfikator: pogrubienie (tagi kategorii, np. specjalizacje partnerów) */
+  .kv-bold { font-weight: 700 !important; }
   /* Rytm karty: jeden odstęp między tytułem a opisem na wszystkich stronach */
   :is(.kv-title, .kv-title-lg):has(+ .kv-text) { margin-bottom: 12px !important; }
   :is(.kv-title, .kv-title-lg) + .kv-text { margin-top: 0 !important; }
@@ -7075,3 +7077,19 @@ p + .page-hero__actions { margin-top: 24px; }
 }
 @media (min-width: 1200px) { .functions-table-wrap { margin-top: 72px; } }
 @media (max-width: 767px) { .functions-table__cell:nth-last-child(2) { border-bottom: 1px solid #E6E6E6 !important; } }
+
+/* --- Partnerzy: karta partnera wg Figmy 51:1727 (jedno tło, logo po lewej, mały przycisk) --- */
+@media (min-width: 1200px) {
+  .articles-filter-categories:has(.partner-grid) > .container { max-width: 1540px; }
+  .articles-filter-categories:has(.partner-grid) .col-xl-10 { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
+}
+.partner-grid { gap: 20px !important; }
+.partner-grid .item { background: var(--kv-card) !important; border: 0 !important; box-shadow: none !important; border-radius: 20px !important; padding: 36px !important; display: flex; flex-direction: column; }
+.partner-grid .item .partner-logo-box { height: auto; background: none !important; padding: 0 !important; min-height: 0; justify-content: flex-start !important; margin-bottom: 32px; }
+.partner-grid .item .partner-logo-img { max-height: 64px !important; max-width: 222px !important; object-position: left center !important; margin: 0 !important; }
+.partner-grid .content { padding: 0 !important; flex: 1; }
+.partner-grid .item_category { margin: 0 0 28px !important; }
+.partner-grid .title { margin: 0 0 12px !important; }
+.partner-grid .item .excerpt { margin-bottom: 32px; }
+.partner-grid .partner-card__cta { padding: 10px 20px; }
+@media (max-width: 767px) { .partner-grid .item { padding: 24px !important; } }

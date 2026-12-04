@@ -55,7 +55,7 @@ rola_w_mapie: "37 modułów w 13 obszarach; SEO i profil otwarty. VP 1, 8."
 - **Kafle:** z kolekcji `funkcjonalnosci` (tytuł + przycisk „Szczegóły”, okno z opisem). Figma pokazuje 7 kafli (Katalog produktów, Oferta handlowa, Wyszukiwarka, Zakupy, Optymalizator zakupów, Wsparcie handlowca w zakupach, Płatności elektroniczne); kolekcja ma 16 i zostaje bez zmian.
 - **Pasek pod kaflami (z maja, poza Figmą):**
   - **Tytuł:** Sprawdź, które funkcje są dostępne w Twoim planie
-  - **Tekst:** Start od 1 990 zł, Professional od 3 490 zł, Enterprise od 6 990 zł netto miesięcznie, bez opłat od obrotu. Przy każdym module widzisz, czy jest w pakiecie, czy jako opcja.
+  - **Tekst:** Trzy plany WiseB2B Cloud, bez opłat od obrotu. Przy każdym module widzisz, czy jest w pakiecie, czy jako opcja. Ceny planów znajdziesz na stronie <a href="/plany-wiseb2b/">Plany WiseB2B Cloud</a>.
   - **CTA:** Porównaj plany i moduły → /plany-wiseb2b/
 > Źródło: maj (pasek), v4 (ceny w pasku), kolekcja (kafle). Zmiany: „pakiecie” → „planie” i „Porównaj pakiety i moduły” → „Porównaj plany i moduły” (nazwa strony „Plany WiseB2B”). Pasek prowadzi z funkcji do cen, czego Figma nie ma, a czytelnik tej strony pyta „w którym planie to jest?”. Tekst w oknach kafli to osobny zakres (kolekcja).
 

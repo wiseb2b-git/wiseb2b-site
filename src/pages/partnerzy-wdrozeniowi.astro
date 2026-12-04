@@ -43,7 +43,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
                 <img loading="lazy" src={partner.data.logo} alt={partner.data.name} class="partner-logo-img" />
               </div>
               <div class="content">
-                <p class="item_category kv-small kv-accent">{partner.data.specialization.join(' · ')}</p>
+                <p class="item_category kv-small kv-accent kv-bold">{partner.data.specialization.join(' · ')}</p>
                 <h2 class="title kv-title">{partner.data.name}</h2>
                 <p class="excerpt kv-text">{partner.data.shortDescription}</p>
                 <a href={partner.data.website} target="_blank" rel="noopener" class="wise-button wise-button--dark partner-card__cta">Dowiedz się więcej</a>

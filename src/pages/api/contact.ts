@@ -3,14 +3,20 @@ import nodemailer from 'nodemailer';
 
 export const prerender = false;
 
+// Dane z formularza trafiają do HTML maila: znaki specjalne zamieniamy na encje, długość przycinamy.
+const clean = (v: FormDataEntryValue | null, max: number) =>
+  (v?.toString() || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
+const esc = (v: string) =>
+  v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     const formData = await request.formData();
 
-    const name = formData.get('name')?.toString() || '';
-    const email = formData.get('email')?.toString() || '';
-    const phone = formData.get('phone')?.toString() || '';
-    const formName = formData.get('form_name')?.toString() || 'Formularz kontaktowy';
+    const name = clean(formData.get('name'), 120);
+    const email = clean(formData.get('email'), 254);
+    const phone = clean(formData.get('phone'), 40);
+    const formName = clean(formData.get('form_name'), 80) || 'Formularz kontaktowy';
     const botField = formData.get('bot-field')?.toString() || '';
 
     // Honeypot check
@@ -48,7 +54,7 @@ export const POST: APIRoute = async ({ request }) => {
       host: smtpHost,
       port: smtpPort,
       secure: smtpPort === 465,
-      tls: { rejectUnauthorized: false },
+      requireTLS: smtpPort !== 465, // STARTTLS z weryfikacją certyfikatu (domyślna w nodemailer)
     };
 
     if (smtpUser && smtpPass) {
@@ -66,17 +72,18 @@ export const POST: APIRoute = async ({ request }) => {
     ].join('\n');
 
     const html = `
-      <h2>${formName}</h2>
+      <h2>${esc(formName)}</h2>
       <table style="border-collapse:collapse;">
-        <tr><td style="padding:4px 12px 4px 0;font-weight:bold;">Imię i nazwisko:</td><td>${name || '<em>(nie podano)</em>'}</td></tr>
-        <tr><td style="padding:4px 12px 4px 0;font-weight:bold;">E-mail:</td><td><a href="mailto:${email}">${email}</a></td></tr>
-        <tr><td style="padding:4px 12px 4px 0;font-weight:bold;">Telefon:</td><td>${phone || '<em>(nie podano)</em>'}</td></tr>
+        <tr><td style="padding:4px 12px 4px 0;font-weight:bold;">Imię i nazwisko:</td><td>${name ? esc(name) : '<em>(nie podano)</em>'}</td></tr>
+        <tr><td style="padding:4px 12px 4px 0;font-weight:bold;">E-mail:</td><td><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
+        <tr><td style="padding:4px 12px 4px 0;font-weight:bold;">Telefon:</td><td>${phone ? esc(phone) : '<em>(nie podano)</em>'}</td></tr>
       </table>
     `;
 
     await transporter.sendMail({
       from: mailFrom,
       to: mailTo,
+      replyTo: email, // „Odpowiedz” w poczcie trafia od razu do osoby z formularza
       subject,
       text,
       html,

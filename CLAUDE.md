@@ -58,7 +58,7 @@ Co wymaga pracy:
 ## Lokalizacja
 - Projekt: `C:\projects\wiseb2_site`
 - GitHub: `https://github.com/wiseb2b-git/wiseb2b-site.git` (publiczne)
-- Netlify: auto-deploy z GitHub
+- Netlify: NIEUŻYWANY (od 2026-11, wg CEO). W kodzie zostały resztki: adapter `@astrojs/netlify` w `astro.config.mjs`, `netlify.toml`, `public/_redirects` (format Netlify). Docelowy hosting: do ustalenia.
 - Aktualna strona WP: `https://wiseb2b.eu`
 
 ## Zasoby do pracy (LOKALNE, nie używaj MCP)

@@ -6516,8 +6516,17 @@ p + .page-hero__actions { margin-top: 24px; }
 /* --- strona-glowna --- */
 /* strona-glowna: akcenty z copy decku (fragment [[...]] w fiolecie) */
 .hp-hero__title .hp-hero__hashtag { color: inherit; }
-.hp-hero__title .hp-hero__hashtag span { color: var(--color-primary-200); }
+.hp-hero__title .hp-hero__hashtag span,
+.hp-hero__title .hp-rotator__item span { color: var(--color-primary-200); }
+/* hero: pierwsza linia nagłówka w jednym wierszu na desktopie (szerzej niż blok treści 680 px) */
+@media (min-width: 992px) {
+  .hp-hero__title { margin-inline: -120px; }
+  .hp-rotator__item { white-space: nowrap; }
+}
 .hp-why__claim span { color: var(--color-primary-500); }
+/* odstęp między claimem a kartami pod nim */
+.hp-why--claim .hp-why__claim { margin-bottom: 56px; }
+@media (max-width: 767px) { .hp-why--claim .hp-why__claim { margin-bottom: 32px; } }
 /* eyebrow nad claimem */
 .hp-why__eyebrow {
   margin: 0 0 8px;
@@ -6840,6 +6849,11 @@ p + .page-hero__actions { margin-top: 24px; }
   .o-nas-rules .about-us-rules__item:nth-child(3) { grid-column: 1 / -1; }
 }
 .o-nas-rules .about-us-rules__content-header { margin-top: 32px; margin-bottom: 20px; }
+/* S3: siatka kart na szerokość ramki z Figmy (1236 px) */
+@media (min-width: 1200px) {
+  .o-nas-rules > .container { max-width: min(1266px, calc(100vw - 80px)); }
+  .o-nas-rules .col-lg-10 { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
+}
 /* S4: tytuł i podpis z linkiem */
 .o-nas-clients { padding-top: 40px !important; padding-bottom: 80px !important; }
 .o-nas-clients .hp-testimonials__author-site a { color: inherit; text-decoration: none; }
@@ -6946,7 +6960,7 @@ p + .page-hero__actions { margin-top: 24px; }
 @media (min-width: 1200px) {
   :is(.functions-box-white-bg, .functions-cards, .functions-list-artwork) > .container { max-width: 1520px; padding: 0 60px; }
   :is(.functions-box-white-bg, .functions-cards, .functions-list-artwork) > .container > .row > [class*="col-xl-8"] { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
-  .about-us-rules__items.rules-2col { grid-template-columns: repeat(4, 1fr); }
+  .about-us-rules__items.rules-compact.rules-2col { grid-template-columns: repeat(4, 1fr); }
 }
 /* Funkcje: tabela skalowania jak połączona siatka KV */
 .functions-table__cell { background: var(--kv-card) !important; border-color: #E6E6E6 !important; }
@@ -7032,4 +7046,32 @@ p + .page-hero__actions { margin-top: 24px; }
   .kv-num { font-size: var(--kv-fs-h2) !important; line-height: 1 !important; font-weight: 400 !important; color: var(--kv-c-accent) !important; }
   /* Modyfikator: kolor akcentu (kategoria, podpis w opinii) */
   .kv-accent { color: var(--kv-c-accent) !important; }
+  /* Rytm karty: jeden odstęp między tytułem a opisem na wszystkich stronach */
+  :is(.kv-title, .kv-title-lg):has(+ .kv-text) { margin-bottom: 12px !important; }
+  :is(.kv-title, .kv-title-lg) + .kv-text { margin-top: 0 !important; }
 }
+
+/* --- polityka-prywatnosci (tekst prawny) --- */
+.pp { padding: 60px 0 80px; }
+.pp .kv-text { margin: 0 0 14px; }
+.pp .pp-h { margin: 44px 0 16px; }
+.pp .pp-t { margin: 28px 0 10px; }
+.pp .pp-list { padding-left: 22px; margin: 0 0 14px; }
+.pp .pp-list li { margin-bottom: 6px; }
+.pp a { color: var(--color-primary-500); }
+
+/* --- Funkcje: panel 2x2 jak w Figmie 150:105 (ten sam wzorzec co Dla dystrybutorów) --- */
+.functions-table-wrap { position: relative; z-index: 0; max-width: 1254px; margin: 0 auto; }
+.functions-table__cell { position: relative; overflow: hidden; padding: 44px 24px 32px !important; }
+.functions-table__cell :is(h3, p) { position: relative; z-index: 1; max-width: 92%; }
+.functions-table__icon { position: absolute; top: -25px; right: -32px; width: 157px; height: 157px; color: #F0F0F0; pointer-events: none; }
+.functions-table__icon svg { width: 157px; height: 157px; stroke-width: 2.4; }
+@media (min-width: 1200px) {
+  .functions-table-wrap::before, .functions-table-wrap::after {
+    content: ""; position: absolute; z-index: -1; width: 213px; height: 143px; background: center / contain no-repeat;
+  }
+  .functions-table-wrap::before { left: 132px; top: -54px; background-image: url("/images/kv-Frame-152.png"); }
+  .functions-table-wrap::after { right: -81px; bottom: -22px; background-image: url("/images/kv-Frame-153.png"); }
+}
+@media (min-width: 1200px) { .functions-table-wrap { margin-top: 72px; } }
+@media (max-width: 767px) { .functions-table__cell:nth-last-child(2) { border-bottom: 1px solid #E6E6E6 !important; } }

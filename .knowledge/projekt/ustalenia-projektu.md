@@ -67,3 +67,8 @@ Ostatnia aktualizacja: 2026-11-24.
 
 ## 2026-11-25: system typografii KV (P59: a)
 - Typografia treści tylko przez klasy `.kv-*` i tokeny `--kv-*` (opis w `CLAUDE.md`, sekcja „System typografii KV”). Stan przed refaktorem: tag git `przed-refaktorem-kv`.
+
+## 2026-12-04: polityka prywatności, favicon, wersja z marca
+- Polityka prywatności: własna strona `/polityka-prywatnosci/`, treść skopiowana z polityki Sente z administratorem WiseB2B Sp. z o.o. CEO: treść Sente jest zweryfikowana, jest pisemna zgoda autora. Źródło tekstu: `.knowledge/teksty/polityka-prywatnosci.md`, strona generowana skryptem `python3 scripts/build-polityka.py`. Linki w stopce, newsletterze i formularzu demo prowadzą na tę stronę. Otwarte uwagi (IOD, Snitcher/GA a „brak profilowania”, regulamin newslettera, zgoda na cookies) są w komentarzu copy decku.
+- Ikona strony jak na wiseb2b.eu (kropla „B2B”, `public/favicon-150.png` i `favicon-300.png`). Stary `favicon.ico` usunięty (P1: a).
+- Wersja sprzed rebrandingu (marzec, żółty layout): commit `5787b87`, uruchamiana z worktree `.analiza-tmp/marzec-src` na porcie 4322.

@@ -4,6 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { getCollection, render } from 'astro:content';
 
+// Duże blade ikony w rogach komórek panelu 2x2 (jak na Dla dystrybutorów)
+const icon = (d: string) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11.2L21 7H6.2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+};
+
 const funkcjonalnosci = await getCollection('funkcjonalnosci');
 funkcjonalnosci.sort((a, b) => a.id.localeCompare(b.id));
 const renderedFunkcjonalnosci = await Promise.all(
@@ -101,24 +110,28 @@ const faq = [
     <div class="row">
       <div class="col-lg-10 offset-lg-1 col-xl-8 offset-xl-2 p-xl-0">
         <h2 class="functions-cards__heading lm-observer kv-h2">Skalowanie sprzedaży i zwiększanie wartości transakcji</h2>
-        <div class="functions-table lm-observer">
+        <div class="functions-table-wrap lm-observer"><div class="functions-table">
           <div class="functions-table__cell">
+            <span class="functions-table__icon" set:html={icon(I.cart)} />
             <h3 class="kv-title">Większa wartość zamówień od obecnych klientów</h3>
             <p class="kv-text">Twój Klient kupuje zawsze te same produkty o tej samej wartości? Wykorzystaj mechanizmy automatycznego reagowania na zachowania klienta w czasie rzeczywistym, dzięki którym zwiększysz wartość zamówień. Promocje celowane, oferty okresowe dostosowane do pogody, sezonowości czy nadzwyczajnych okazji to narzędzia, dzięki którym zmotywujesz klientów do większych zakupów. Promocje katalogowe i koszykowe są w każdym planie.</p>
           </div>
           <div class="functions-table__cell">
+            <span class="functions-table__icon" set:html={icon(I.tag)} />
             <h3 class="kv-title">Lepsza oferta dzięki optymalizacji procesu zakupowego</h3>
             <p class="kv-text">Co gdyby Twoi klienci kupowali więcej i częściej, jednocześnie oszczędzając możliwie dużo na każdej transakcji? Tak działa optymalizator zakupów w WiseB2B. Rozwiązanie dba o to, aby przy okazji każdego procesu zakupowego Twój klient mógł skorzystać z najlepszej dla siebie oferty, sugerując najkorzystniejsze promocje, ilości potrzebne do osiągnięcia lepszej ceny czy produkty komplementarne. Optymalizator możesz dodać w planie Enterprise.</p>
           </div>
           <div class="functions-table__cell">
+            <span class="functions-table__icon" set:html={icon(I.search)} />
             <h3 class="kv-title">Skuteczne dotarcie do nowych odbiorców</h3>
             <p class="kv-text">Ciągle szukasz nowych klientów. A oni szukają Twoich produktów, zwykle za pomocą wyszukiwarek internetowych. Pozwól im do siebie dotrzeć i zapoznać się z ofertą. Odpowiednio przygotowany pod kątem wyszukiwarek profil otwarty Twojej platformy B2B pozwoli Ci pozyskiwać nowych odbiorców w sposób pasywny. Prośby o rejestrację, które z niego przychodzą, możesz akceptować automatycznie.</p>
           </div>
           <div class="functions-table__cell">
+            <span class="functions-table__icon" set:html={icon(I.globe)} />
             <h3 class="kv-title">Platforma, która nadąży za rozwojem Twojego biznesu</h3>
             <p class="kv-text">Rozważasz wejście na nowe rynki, uruchomienie sprzedaży zagranicznej czy może zastanawiasz się nad wdrożeniem sprzedaży z oddziałów? Dzięki WiseB2B ewolucja Twojego modelu biznesowego znajdzie wierne odzwierciedlenie w kanale eCommerce. Kontrola VIES, cenniki w walutach i kilka sklepów na jednym zapleczu (MultiStore) to moduły tej samej platformy.</p>
           </div>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>

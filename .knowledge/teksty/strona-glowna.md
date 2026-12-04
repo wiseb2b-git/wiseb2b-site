@@ -13,7 +13,7 @@ rola_w_mapie: "Linia marki + kim jesteśmy + claim. Elementy stałe: 3 filary, b
 ## S1. Hero
 - **Pigułki nad nagłówkiem (dekoracja):** Panel Handlowca · [[Commerce B2B Platform]] (aktywna, z ikoną błyskawicy) · Agent AI · Otwarty kod · Integracja z ERP
 - **H1 (rotacja 3 haseł):**
-  1. Realizuj swoją strategię sprzedaży
+  1. Realizuj [[swoją]] strategię sprzedaży
   2. Skaluj swój biznes
   3. Wejdź na wyższy poziom eCommerce
   - stała druga linia: z [[#wiseB2B]]

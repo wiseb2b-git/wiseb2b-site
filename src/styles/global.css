@@ -6923,6 +6923,8 @@ p + .page-hero__actions { margin-top: 24px; }
 .bw-expert__text { color: #fff !important; max-width: 640px; margin: 0 auto; }
 @media (max-width: 1199px) { .bw-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 575px) { .bw-grid { grid-template-columns: 1fr; } }
+/* Sekcja „Mogą Cię zainteresować” z 3 artykułami (strona wpisu): rząd wyśrodkowany, karty tej samej szerokości co w rzędzie 4 */
+@media (min-width: 1200px) { .hp-blog .bw-grid:has(> .bw-card:nth-child(3):last-child) { grid-template-columns: repeat(3, calc((100% - 60px) / 4)); justify-content: center; } }
 
 /* Poprawki mobile po wdrożeniu copy decków */
 @media (max-width: 991px) {

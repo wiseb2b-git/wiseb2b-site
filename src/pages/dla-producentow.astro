@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCards from '../components/ArticleCards.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { getCollection } from 'astro:content';
 
@@ -208,28 +209,7 @@ const faq = [
   </section>
 
   <!-- BAZA WIEDZY -->
-  <section class="hp-blog">
-    <div class="container">
-      <h2 class="hp-section-title lm-observer kv-h2">Mogą Cię zainteresować</h2>
-      <p class="hp-section-subtitle lm-observer kv-text">Artykuły dla producentów, którzy planują sprzedaż B2B online</p>
-      <div class="hp-blog__grid">
-        {articles.map((article) => (
-          <a href={`/baza-wiedzy/${article.id}/`} class="hp-blog__card lm-observer">
-            <div class="hp-blog__card-img">
-              {article.data.image && <img src={article.data.image} alt={article.data.title} width="376" height="250" loading="lazy" />}
-              <span class="hp-blog__card-cat">{article.data.category}</span>
-            </div>
-            <div class="hp-blog__card-body">
-              <h3 class="kv-title">{article.data.title}</h3>
-            </div>
-          </a>
-        ))}
-      </div>
-      <div class="hp-blog__more">
-        <a href="/baza-wiedzy/" class="btn btn--dark">Sprawdź więcej</a>
-      </div>
-    </div>
-  </section>
+  <ArticleCards title="Mogą Cię zainteresować" subtitle="Artykuły dla producentów, którzy planują sprzedaż B2B online" buttonLabel="Sprawdź więcej" slugs={articles.map((a) => a.id)} />
 
   <!-- FAQ -->
   <section class="questions">

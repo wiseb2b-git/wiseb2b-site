@@ -1,14 +1,13 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCards from '../components/ArticleCards.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { getCollection } from 'astro:content';
 
 const articles = (await getCollection('baza-wiedzy'))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   .slice(0, 4);
-const fmtDate = (d: string) => d.split('-').reverse().join('.');
-const catLabel = (c: string) => c.charAt(0).toUpperCase() + c.slice(1).toLowerCase();
 // Tekst: .knowledge/teksty/wdrozenia.md (Figma 51:2). S3 to nowa sekcja spoza Figmy.
 ---
 
@@ -142,26 +141,7 @@ const catLabel = (c: string) => c.charAt(0).toUpperCase() + c.slice(1).toLowerCa
 </script>
 
 <!-- S5. MOGĄ CIĘ ZAINTERESOWAĆ -->
-<section class="hp-blog">
-  <div class="container">
-    <h2 class="hp-section-title lm-observer kv-h2">Mogą Cię zainteresować</h2>
-    <p class="hp-section-subtitle lm-observer kv-text">Artykuły o&nbsp;eCommerce B2B, wyborze platformy i&nbsp;korzyściach z&nbsp;wdrożenia.</p>
-
-    <div class="bw-grid">
-      {articles.map((article) => (
-        <a href={`/baza-wiedzy/${article.id}/`} class="bw-card lm-observer kv-on-dark">
-          {article.data.image && <img src={article.data.image} alt="" width="376" height="250" loading="lazy" class="bw-card__img" />}
-          <span class="bw-card__cat">{catLabel(article.data.category)}</span>
-          <span class="bw-card__date"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>
-          <h3 class="bw-card__title kv-title">{article.data.title}</h3>
-        </a>
-      ))}
-    </div>
-    <div class="hp-blog__more">
-      <a href="/baza-wiedzy/" class="btn btn--dark">Sprawdź więcej</a>
-    </div>
-  </div>
-</section>
+<ArticleCards title="Mogą Cię zainteresować" subtitle="Artykuły o&nbsp;eCommerce B2B, wyborze platformy i&nbsp;korzyściach z&nbsp;wdrożenia." buttonLabel="Sprawdź więcej" slugs={articles.map((a) => a.id)} />
 
 <!-- S6. NEWSLETTER -->
 <CtaBlock />

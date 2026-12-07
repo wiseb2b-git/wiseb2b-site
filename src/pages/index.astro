@@ -1,11 +1,9 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCards from '../components/ArticleCards.astro';
 import CtaBlock from '../components/CtaBlock.astro';
-import { getCollection } from 'astro:content';
 
-const articles = await getCollection('baza-wiedzy');
-const sortedArticles = articles.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()).slice(0, 4);
 ---
 
 <BaseLayout title="Platforma Commerce B2B z Panelem Handlowca i agentami AI" description="Platforma Commerce B2B dla dystrybutorów i producentów. Sklep B2B na warunkach z ERP, Panel Handlowca i agenci AI w jednym środowisku, bez opłat od obrotu.">
@@ -391,29 +389,7 @@ const sortedArticles = articles.sort((a, b) => new Date(b.data.date).getTime() -
   </script>
 
   <!-- BLOG -->
-  <section class="hp-blog">
-    <div class="container">
-      <h2 class="hp-section-title lm-observer kv-h2">Mogą Cię zainteresować</h2>
-      <p class="hp-section-subtitle lm-observer kv-text">Artykuły o eCommerce B2B i platformie WiseB2B</p>
-
-      <div class="hp-blog__grid">
-        {sortedArticles.map((article) => (
-          <a href={`/baza-wiedzy/${article.id}/`} class="hp-blog__card lm-observer">
-            <div class="hp-blog__card-img">
-              {article.data.image && <img src={article.data.image} alt={article.data.title} width="376" height="250" loading="lazy" />}
-              <span class="hp-blog__card-cat">{article.data.category}</span>
-            </div>
-            <div class="hp-blog__card-body">
-              <h3 class="kv-title">{article.data.title}</h3>
-            </div>
-          </a>
-        ))}
-      </div>
-      <div class="hp-blog__more">
-        <a href="/baza-wiedzy/" class="btn btn--dark">Wszystkie artykuły</a>
-      </div>
-    </div>
-  </section>
+  <ArticleCards title="Mogą Cię zainteresować" subtitle="Artykuły o eCommerce B2B i platformie WiseB2B" buttonLabel="Wszystkie artykuły" limit={4} />
 
   <!-- PARTNERSTWO -->
   <section class="hp-partner">

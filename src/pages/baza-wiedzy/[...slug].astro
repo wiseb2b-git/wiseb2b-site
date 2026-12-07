@@ -16,8 +16,6 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const { title, description, image, category, date, dateModified, author, authorJob, authorImage, authorBio } = article.data;
 
-const allArticles = await getCollection('baza-wiedzy');
-const otherSlugs = allArticles.filter((a) => a.id !== article.id).slice(0, 3).map((a) => a.id);
 
 const formattedDate = new Date(date).toLocaleDateString('pl-PL', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -94,7 +92,7 @@ const faqItems = extractFaq(article.body || '');
   </div>
 </div>
 
-<ArticleCards slugs={otherSlugs} showButton={true} />
+<ArticleCards exclude={article.id} buttonLabel="Wszystkie artykuły" />
 
 <section class="call-expert">
   <div class="container">

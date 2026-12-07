@@ -46,7 +46,7 @@ rola_w_mapie: O nas / Zespół. Wartości, ludzie, Sente w drugiej linii; liczby
 ## S5. Newsletter
 - **Tytuł:** Bądź na bieżąco z nowościami eCommerce i WiseB2B
 - **Pole:** E-mail...
-- **Zgoda:** Akceptuję politykę prywatności i regulamin *
+- **Zgoda:** Akceptuję politykę prywatności *
 - **Przycisk:** Zapisz się
 > Źródło: Figma, bez zmian.
 

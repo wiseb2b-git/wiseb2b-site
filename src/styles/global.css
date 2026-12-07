@@ -7105,3 +7105,6 @@ p + .page-hero__actions { margin-top: 24px; }
 /* Strona 404: lista działów pod przyciskami hero */
 .notfound-links { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
 .notfound-links a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Tekst tylko dla czytników ekranu i wyszukiwarek (np. pełne H1 przy rotatorze haseł) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -36,12 +36,14 @@ import CtaBlock from '../components/CtaBlock.astro';
           Integracja z ERP
         </span>
         <h1 class="hp-hero__title lm-observer">
-          <span class="hp-rotator" data-rotator>
+          <!-- Dla Google i czytników ekranu: trzy hasła w jednym zdaniu. Rotator poniżej to tylko warstwa wizualna (P27, 2026-12-07). -->
+          <span class="sr-only">Realizuj swoją strategię sprzedaży, skaluj swój biznes i wejdź na wyższy poziom eCommerce z WiseB2B</span>
+          <span class="hp-rotator" data-rotator aria-hidden="true">
             <span class="hp-rotator__item is-active">Realizuj <span>swoją</span> strategię sprzedaży</span>
             <span class="hp-rotator__item">Skaluj swój biznes</span>
             <span class="hp-rotator__item">Wejdź na wyższy poziom eCommerce</span>
           </span>
-          <span class="hp-hero__hashtag">z <span>#wiseB2B</span></span>
+          <span class="hp-hero__hashtag" aria-hidden="true">z <span>#wiseB2B</span></span>
         </h1>
         <p class="hp-hero__lead lm-observer kv-lead">Platforma eCommerce B2B dla firm handlowych i produkcyjnych, łącząca sklep B2B, Panel Handlowca i Agenta AI w jednym środowisku.</p>
         <div class="hp-hero__actions">

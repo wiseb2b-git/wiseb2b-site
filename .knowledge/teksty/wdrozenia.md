@@ -57,7 +57,7 @@ rola_w_mapie: Wdrożenia / case study. Bank dowodów: VMP (fashion, migracja), T
 ## S6. Newsletter
 - **Tytuł:** Bądź na bieżąco z nowościami eCommerce i WiseB2B
 - **Pole:** E-mail...
-- **Zgoda:** Akceptuję politykę prywatności i regulamin *
+- **Zgoda:** Akceptuję politykę prywatności *
 - **Przycisk:** Zapisz się
 > Źródło: Figma, bez zmian.
 

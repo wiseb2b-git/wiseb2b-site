@@ -71,7 +71,7 @@ rola_w_mapie: O nas / Zespół. Ludzie i model wsparcia (4 filary z marketing/01
 ## S8. Newsletter
 - **Tytuł:** Bądź na bieżąco z nowościami eCommerce i WiseB2B
 - **Pole:** E-mail...
-- **Zgoda:** Akceptuję politykę prywatności i regulamin *
+- **Zgoda:** Akceptuję politykę prywatności *
 - **Przycisk:** Zapisz się
 > Źródło: Figma, bez zmian.
 

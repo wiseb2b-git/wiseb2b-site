@@ -17,7 +17,7 @@ OTWARTE:
 2. E-mail do spraw danych: wstawiony kontakt@wiseb2b.eu (ze stopki). Potwierdzić.
 3. Pkt (8) „nie będzie profilowania”: serwis używa Snitcher (rozpoznawanie firm odwiedzających stronę po adresie IP), Google Analytics 4 i Google Tag Manager. Do oceny prawnika, czy to zdanie jest prawdziwe i czy trzeba wymienić te narzędzia (oraz przekazanie danych do USA w pkt 5).
 4. Cele (f)–(m) dotyczą działalności Sente (umowy, faktury, reklamacje, rekrutacja, zatrudnienie). Zostawione bez zmian zgodnie z decyzją „tylko podmień administratora”. Do decyzji, czy dotyczą WiseB2B.
-5. Formularz newslettera odsyła do „regulaminu”, którego serwis nie ma.
+5. Formularz newslettera odsyłał do „regulaminu”, którego serwis nie ma. Rozwiązane 2026-12-07 (P30 a): słowo usunięte.
 6. Pasek cookies tylko informuje; skrypty analityczne ładują się przed zgodą, a pkt (3d) mówi o zgodzie. Do uzgodnienia z prawnikiem.
 -->
 

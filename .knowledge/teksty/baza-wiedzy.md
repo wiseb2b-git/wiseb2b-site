@@ -34,7 +34,7 @@ rola_w_mapie: Brak osobnego wiersza w mapie §9. Strona zbiera artykuły, które
 ## S5. Newsletter
 - **Tytuł:** Bądź na bieżąco z nowościami eCommerce i WiseB2B
 - **Pole:** E-mail...
-- **Zgoda:** Akceptuję politykę prywatności i regulamin *
+- **Zgoda:** Akceptuję politykę prywatności *
 - **Przycisk:** Zapisz się
 > Źródło: Figma, bez zmian.
 

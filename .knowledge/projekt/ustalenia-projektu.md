@@ -81,3 +81,9 @@ Ostatnia aktualizacja: 2026-11-24.
 - Wpis WP „Panel Handlowca w B2B: dlaczego warto zainwestować…” (?p=1464) przeniesiony do Bazy wiedzy jako piąty artykuł (P24 a). Poprawki tylko słownikowe (eCommerce, Panel Handlowca, Agent Handlowca zamiast „Asystent AI”) i linki wewnętrzne.
 - Landing kampanijny `/lp/` nie jest przenoszony, przekierowuje na stronę główną (P25 a).
 - Audyt SEO przed przełączeniem domeny (P26 a): raporty w `.analiza-tmp/seo-audit/` (poza gitem). Od razu poprawione: ceny w danych strukturalnych (było 0 zł), okruszki z tytułami artykułów i case study, autor case study jako firma, `og:type` article, polska strona 404, `llms.txt` z aktualnymi adresami (generowany przy buildzie), `/sitemap.xml` → mapa strony (Caddy), tło hero w WebP (1,5 MB → 0,3 MB), etykieta pola newslettera, przycisk menu 44 px, tekst cookies `kv-small`.
+- Decyzje CEO do audytu SEO (2026-12-07):
+  - P27: H1 strony głównej zawiera dla Google i czytników ekranu jedno zdanie z trzema hasłami (`.sr-only`), rotator jest tylko warstwą wizualną (`aria-hidden`). Wygląd bez zmian.
+  - P28: „Jedyna platforma…” (własne badanie rynku CEO) i „średnio 80% obrotu” (własne badanie procesowe) zostają bez zmian.
+  - P29: GTM, tag Google `GT-P842WK5T` i Snitcher ładują się po pierwszej interakcji albo 4 s po załadowaniu strony. Tag GT zostaje, bo wysyła dane do drugiej usługi GA4 (G-RTM6MHPQ8W), której nie ma w kontenerze GTM.
+  - P30: z zgody newslettera usunięte słowo „regulamin”.
+  - P31: klucze Google dla pluginu claude-seo w `~/.config/claude-seo/` (poza repo).

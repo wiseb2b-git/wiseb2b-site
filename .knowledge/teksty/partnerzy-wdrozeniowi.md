@@ -59,7 +59,7 @@ rola_w_mapie: Partnerzy wdrożeniowi. Niezależność (filar 3): ścieżka partn
 ## S6. Newsletter
 - **Tytuł:** Bądź na bieżąco z nowościami eCommerce i WiseB2B
 - **Pole:** E-mail...
-- **Zgoda:** Akceptuję politykę prywatności i regulamin *
+- **Zgoda:** Akceptuję politykę prywatności *
 - **Przycisk:** Zapisz się
 > Źródło: Figma, bez zmian.
 

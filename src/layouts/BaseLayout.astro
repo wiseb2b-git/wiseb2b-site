@@ -298,33 +298,37 @@ const jsonLd = {
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Google Tag Manager -->
-    <script is:inline>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-T8FXB66');
-    </script>
-
-    <!-- Google Analytics GA4 -->
+    <!-- Analityka (GTM, tag Google, Snitcher). Kolejka dataLayer od razu, skrypty dopiero po pierwszej
+         interakcji albo 4 s po załadowaniu strony: nie blokują renderu na telefonie (audyt SEO 2026-12-07, P29). -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
       gtag("set","linker",{"domains":["wiseb2b.eu"]});
       gtag("js", new Date());
       gtag("set", "developer_id.dZTNiMT", true);
+      // GT-P842WK5T: druga usługa GA4 (G-RTM6MHPQ8W, dawniej Site Kit w WordPressie); jej gtag.js dociąga Google tag z GTM.
       gtag("config", "GT-P842WK5T");
-    </script>
-
-    <!-- Snitcher -->
-    <script is:inline>
-      !function(e){"use strict";var t=e&&e.namespace;if(t&&e.profileId&&e.cdn){var i=window[t];if(i&&Array.isArray(i)||(i=window[t]=[]),!i.initialized&&!i._loaded)if(i._loaded)console&&console.warn("[Radar] Duplicate initialization attempted");else{i._loaded=!0;["track","page","identify","group","alias","ready","debug","on","off","once","trackClick","trackSubmit","trackLink","trackForm","pageview","screen","reset","register","setAnonymousId","addSourceMiddleware","addIntegrationMiddleware","addDestinationMiddleware","giveCookieConsent"].forEach((function(e){var a;i[e]=(a=e,function(){var e=window[t];if(e.initialized)return e[a].apply(e,arguments);var i=[].slice.call(arguments);return i.unshift(a),e.push(i),e})})),-1===e.apiEndpoint.indexOf("http")&&(e.apiEndpoint="https://"+e.apiEndpoint),i.bootstrap=function(){var t,i=document.createElement("script");i.async=!0,i.type="text/javascript",i.id="__radar__",i.setAttribute("data-settings",JSON.stringify(e)),i.src=[-1!==(t=e.cdn).indexOf("http")?"":"https://",t,"/releases/latest/radar.min.js"].join("");var a=document.scripts[0];a.parentNode.insertBefore(i,a)},i.bootstrap()}}else"undefined"!=typeof console&&console.error("[Radar] Configuration incomplete")}({
+      function startSnitcher(){ !function(e){"use strict";var t=e&&e.namespace;if(t&&e.profileId&&e.cdn){var i=window[t];if(i&&Array.isArray(i)||(i=window[t]=[]),!i.initialized&&!i._loaded)if(i._loaded)console&&console.warn("[Radar] Duplicate initialization attempted");else{i._loaded=!0;["track","page","identify","group","alias","ready","debug","on","off","once","trackClick","trackSubmit","trackLink","trackForm","pageview","screen","reset","register","setAnonymousId","addSourceMiddleware","addIntegrationMiddleware","addDestinationMiddleware","giveCookieConsent"].forEach((function(e){var a;i[e]=(a=e,function(){var e=window[t];if(e.initialized)return e[a].apply(e,arguments);var i=[].slice.call(arguments);return i.unshift(a),e.push(i),e})})),-1===e.apiEndpoint.indexOf("http")&&(e.apiEndpoint="https://"+e.apiEndpoint),i.bootstrap=function(){var t,i=document.createElement("script");i.async=!0,i.type="text/javascript",i.id="__radar__",i.setAttribute("data-settings",JSON.stringify(e)),i.src=[-1!==(t=e.cdn).indexOf("http")?"":"https://",t,"/releases/latest/radar.min.js"].join("");var a=document.scripts[0];a.parentNode.insertBefore(i,a)},i.bootstrap()}}else"undefined"!=typeof console&&console.error("[Radar] Configuration incomplete")}({
         "apiEndpoint": "radar.snitcher.com",
         "cdn": "cdn.snitcher.com",
         "namespace": "Snitcher",
         "profileId": "s456jByNFe"
-      });
+      }); }
+      (function(){
+        var loaded = false;
+        function loadAnalytics(){
+          if (loaded) return; loaded = true;
+          var j = document.createElement('script'); j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T8FXB66';
+          document.head.appendChild(j);
+          startSnitcher();
+        }
+        ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){
+          window.addEventListener(e, loadAnalytics, {once: true, passive: true});
+        });
+        window.addEventListener('load', function(){ setTimeout(loadAnalytics, 4000); });
+      })();
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

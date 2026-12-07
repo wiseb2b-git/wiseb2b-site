@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
-const { title, description, image, category, date, dateModified, author, authorJob, authorImage, authorBio } = article.data;
+const { title, seoTitle, description, image, category, date, dateModified, author, authorJob, authorImage, authorBio } = article.data;
 
 
 const formattedDate = new Date(date).toLocaleDateString('pl-PL', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -28,7 +28,7 @@ function extractFaq(body: string): Array<{question: string; answer: string}> {
 const faqItems = extractFaq(article.body || '');
 ---
 
-<BaseLayout title={title} description={description} article={{ headline: title, image, datePublished: date, dateModified, authorName: author, authorJob, description }} faq={faqItems.length > 0 ? faqItems : undefined}>
+<BaseLayout title={seoTitle ?? title} breadcrumbName={title} description={description} article={{ headline: title, image, datePublished: date, dateModified, authorName: author, authorJob, description }} faq={faqItems.length > 0 ? faqItems : undefined}>
 
 <section class="single-hero kv-on-dark">
   <div class="container">

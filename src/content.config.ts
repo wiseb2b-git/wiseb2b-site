@@ -48,6 +48,7 @@ const bazaWiedzy = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/baza-wiedzy' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(), // <title>, gdy tytuł artykułu jest za długi dla Google
     description: z.string(),
     category: z.string(),
     image: z.string(),

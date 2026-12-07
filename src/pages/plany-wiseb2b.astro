@@ -3,9 +3,14 @@ export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { getCollection } from 'astro:content';
+import { CENY_PLANOW, formatCena } from '../data/ceny';
 
-// CENY PLANÓW: jedyne miejsce w serwisie (decyzja CEO 2026-12-04). Inne strony linkują do /plany-wiseb2b/ zamiast podawać kwoty.
-const CENA = { start: '1 990 zł', professional: '3 490 zł', enterprise: '6 990 zł' };
+// Ceny planów są w src/data/ceny.ts (jedyne miejsce w serwisie, decyzja CEO 2026-12-04).
+const CENA = {
+  start: formatCena(CENY_PLANOW.start.kwota),
+  professional: formatCena(CENY_PLANOW.professional.kwota),
+  enterprise: formatCena(CENY_PLANOW.enterprise.kwota),
+};
 
 const obszary = (await getCollection('obszary')).sort((a, b) => a.data.order - b.data.order);
 

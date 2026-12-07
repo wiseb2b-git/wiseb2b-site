@@ -45,7 +45,7 @@ Co zrobione:
 - Wszystkie strony istnieją pod nowymi flat URL-ami (21 stron .astro)
 - Redirecty 301 w `astro.config.mjs` (`redirects`, stare nested URL-e → nowe flat)
 - Header, Footer, CtaBlock, CookieBar, ArticleCards jako komponenty
-- Content Collections: baza-wiedzy (4), funkcjonalnosci (16), obszary (13), case-study (2), partnerzy (2)
+- Content Collections: baza-wiedzy (5), funkcjonalnosci (16), obszary (13), case-study (2), partnerzy (2)
 - CSS: `global.css` zawiera wszystkie style. Stare WP CSS (otree, theme-inline, styles.min) usunięte
 - Animacje: IntersectionObserver (`.lm-observer`) i Swiper.js zachowane, WOW.js usunięty
 
@@ -171,7 +171,7 @@ src/pages/baza-wiedzy/[...slug].astro /baza-wiedzy/[slug]/
 ```
 
 ### Content Collections
-- `src/content/baza-wiedzy/` (4 artykuły .md)
+- `src/content/baza-wiedzy/` (5 artykułów .md)
 - `src/content/funkcjonalnosci/` (16 wpisów, popup grid na `/funkcje/`)
 - `src/content/obszary/` (13 wpisów, tabela porównawcza na `/plany-wiseb2b/`)
 - `src/content/case-study/` (2: triplex, vmp)

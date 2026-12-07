@@ -910,6 +910,10 @@ section {
   padding: 0;
   position: relative;
   right: -4px;
+  min-width: 44px; /* pole dotyku min. 44 px (audyt mobile 2026-12-07) */
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 .header .mobile-menu-btn svg {
   width: 40px;
@@ -6244,7 +6248,7 @@ p + .page-hero__actions { margin-top: 24px; }
 :is(.text-logos, .supports-logos, .integrations-top, .page-hero, .demo-hero, .agent-ai-hero, .ph-hero, .case-study-hero) {
   margin: 0 20px !important;
   border-radius: 20px;
-  background: var(--kv-dark) url("/images/kv-background.png") center / cover no-repeat !important;
+  background: var(--kv-dark) url("/images/kv-background.webp") center / cover no-repeat !important;
   padding: 120px 0 !important;
   min-height: 536px;
   display: flex;
@@ -6398,7 +6402,7 @@ p + .page-hero__actions { margin-top: 24px; }
 /* Strona główna: H1 na telefonie jak na podstronach */
 @media (max-width: 480px) { .hp-hero h1 { font-size: 2.8rem !important; } }
 /* Artykuły: hero jako karta KV */
-.single-hero { margin: 0 20px !important; background: var(--kv-dark) url("/images/kv-background.png") center / cover no-repeat !important; border-radius: 20px; }
+.single-hero { margin: 0 20px !important; background: var(--kv-dark) url("/images/kv-background.webp") center / cover no-repeat !important; border-radius: 20px; }
 .single-hero__meta-pill { background: #fff !important; color: var(--kv-dark) !important; border: 0 !important; }
 @media (max-width: 767px) { .single-hero { margin: 0 10px !important; border-radius: 16px; } }
 
@@ -7097,3 +7101,7 @@ p + .page-hero__actions { margin-top: 24px; }
 .partner-grid .item .excerpt { margin-bottom: 32px; }
 .partner-grid .partner-card__cta { padding: 10px 20px; }
 @media (max-width: 767px) { .partner-grid .item { padding: 24px !important; } }
+
+/* Strona 404: lista działów pod przyciskami hero */
+.notfound-links { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
+.notfound-links a { text-decoration: underline; text-underline-offset: 4px; }

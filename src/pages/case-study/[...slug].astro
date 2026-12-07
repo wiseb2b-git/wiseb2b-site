@@ -39,7 +39,12 @@ const dateLabel = date.split('-').reverse().join('.');
   title={title}
   description={description}
   article={{ headline: h1, image: mainImage, datePublished: date, description, authorName: "WiseB2B" }}
-  review={quote ? { text: quote.text, author: quote.author, role: quote.role } : undefined}
+  breadcrumbName={h1}
+  review={quote ? {
+    text: quote.text, author: quote.author, role: quote.role,
+    // Do czasu autoryzacji cytatu VMP podpisem jest firma (NEED w vmp.md).
+    authorType: /group|sp\. z o\.o\.|s\.a\./i.test(quote.author) ? 'Organization' : 'Person',
+  } : undefined}
 >
 
 <article class="case-study-page">

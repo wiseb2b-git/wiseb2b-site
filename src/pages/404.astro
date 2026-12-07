@@ -1,0 +1,32 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Strona błędu 404: po polsku, w layoucie serwisu, bez indeksowania. Układ z hero „Zamów demo”.
+const linki = [
+  { href: '/platforma-commerce-b2b/', label: 'Platforma Commerce B2B' },
+  { href: '/funkcje/', label: 'Funkcje' },
+  { href: '/plany-wiseb2b/', label: 'Plany WiseB2B Cloud' },
+  { href: '/wdrozenia/', label: 'Wdrożenia' },
+  { href: '/baza-wiedzy/', label: 'Baza wiedzy' },
+];
+---
+
+<BaseLayout title="Nie znaleźliśmy tej strony" description="Strona, której szukasz, nie istnieje albo zmieniła adres." noindex>
+
+<section class="demo-hero kv-on-dark">
+  <div class="container">
+    <span class="demo-hero__badge">Błąd 404</span>
+    <h1 class="kv-h1">Nie znaleźliśmy <span>tej strony</span></h1>
+    <p class="demo-hero__lead kv-lead">Adres mógł się zmienić po przebudowie serwisu. Zacznij od strony głównej albo wybierz jeden z działów poniżej.</p>
+    <div class="demo-hero__actions">
+      <a href="/" class="btn btn--primary">Strona główna</a>
+      <a href="/zamow-demo/" class="btn btn--light">Zamów demo</a>
+    </div>
+    <ul class="notfound-links">
+      {linki.map((l) => <li><a href={l.href} class="kv-text">{l.label}</a></li>)}
+    </ul>
+  </div>
+</section>
+
+</BaseLayout>

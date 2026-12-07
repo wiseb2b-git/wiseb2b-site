@@ -21,6 +21,7 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   // 301 ze starych adresów WordPressa (dawniej public/_redirects w formacie Netlify)
   redirects: {
+    '/case-study/': { status: 301, destination: '/wdrozenia/' },
     '/platforma-b2b/': { status: 301, destination: '/platforma-commerce-b2b/' },
     '/platforma-b2b/agent-ai/': { status: 301, destination: '/agent-ai/' },
     '/platforma-b2b/panel-handlowca/': { status: 301, destination: '/panel-handlowca/' },

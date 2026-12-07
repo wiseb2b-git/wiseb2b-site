@@ -68,12 +68,12 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             <div class="plan__price">
               <div class="plan__price-product box">
                 <span class="label_regular kv-small">Produkty</span>
-                <span class="to">do</span>
+                <span class="to kv-label">do</span>
                 <span class="price p_semi_3">1 000</span>
               </div>
               <div class="plan__price-client box">
                 <span class="label_regular kv-small">Klienci</span>
-                <span class="to">do</span>
+                <span class="to kv-label">do</span>
                 <span class="price p_semi_3">2 000</span>
               </div>
             </div>
@@ -87,9 +87,9 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
               <li class="label_regular kv-small">Hosting w WiseB2B Cloud</li>
             </ul>
             <div class="plan__monthly-price">
-              <span class="plan__monthly-label">Cena od</span>
+              <span class="plan__monthly-label kv-small">Cena od</span>
               <span class="plan__monthly-amount">{CENA.start}</span>
-              <span class="plan__monthly-period">netto / miesiąc</span>
+              <span class="plan__monthly-period kv-small">netto / miesiąc</span>
             </div>
             <div class="price-list-plans__button">
               <a class="wise-button" href="#porownanie">Porównaj możliwości</a>
@@ -109,12 +109,12 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             <div class="plan__price">
               <div class="plan__price-product box">
                 <span class="label_regular kv-small">Produkty</span>
-                <span class="to">do</span>
+                <span class="to kv-label">do</span>
                 <span class="price p_semi_3">30 000</span>
               </div>
               <div class="plan__price-client box">
                 <span class="label_regular kv-small">Klienci</span>
-                <span class="to">do</span>
+                <span class="to kv-label">do</span>
                 <span class="price p_semi_3">10 000</span>
               </div>
             </div>
@@ -129,9 +129,9 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
               <li class="label_regular kv-small">Opcje: Panel Handlowca, Agent Klienta, kod źródłowy</li>
             </ul>
             <div class="plan__monthly-price">
-              <span class="plan__monthly-label">Cena od</span>
+              <span class="plan__monthly-label kv-small">Cena od</span>
               <span class="plan__monthly-amount">{CENA.professional}</span>
-              <span class="plan__monthly-period">netto / miesiąc</span>
+              <span class="plan__monthly-period kv-small">netto / miesiąc</span>
             </div>
             <div class="price-list-plans__button">
               <a class="wise-button" href="#porownanie">Porównaj możliwości</a>
@@ -170,9 +170,9 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
               <li class="label_regular kv-small">Dostęp do kodu źródłowego</li>
             </ul>
             <div class="plan__monthly-price">
-              <span class="plan__monthly-label">Cena od</span>
+              <span class="plan__monthly-label kv-small">Cena od</span>
               <span class="plan__monthly-amount">{CENA.enterprise}</span>
-              <span class="plan__monthly-period">netto / miesiąc</span>
+              <span class="plan__monthly-period kv-small">netto / miesiąc</span>
             </div>
             <div class="price-list-plans__button">
               <a class="wise-button" href="#porownanie">Porównaj możliwości</a>
@@ -206,7 +206,7 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             </div>
             <h5 class="kv-title">Środowisko produkcyjne</h5>
             <p class="kv-text">Hosting platformy w chmurze z automatyczną instalacją aktualizacji do nowych wersji. Skalowalna infrastruktura, backup danych i monitoring dostępności prowadzimy bez angażowania Twojego IT.</p>
-            <span class="cloud-includes__badge">Wszystkie plany</span>
+            <span class="cloud-includes__badge kv-label">Wszystkie plany</span>
           </div>
 
           <div class="cloud-includes__item lm-observer">
@@ -215,7 +215,7 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             </div>
             <h5 class="kv-title">Środowisko testowe</h5>
             <p class="kv-text">Osobna instancja platformy z danymi z produkcji, synchronizowanymi co noc. Bezpieczne testowanie nowych funkcji, konfiguracji i integracji bez ryzyka dla środowiska produkcyjnego.</p>
-            <span class="cloud-includes__badge">Professional i Enterprise</span>
+            <span class="cloud-includes__badge kv-label">Professional i Enterprise</span>
           </div>
 
           <div class="cloud-includes__item lm-observer">
@@ -224,7 +224,7 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             </div>
             <h5 class="kv-title">n8n: automatyzacja procesów</h5>
             <p class="kv-text">Wizualne środowisko do automatyzacji i synchronizacji platformy z systemami zewnętrznymi (ERP, CRM, e-mail, SMS), bez konieczności programowania.</p>
-            <span class="cloud-includes__badge">Professional i Enterprise, w Start opcja</span>
+            <span class="cloud-includes__badge kv-label">Professional i Enterprise, w Start opcja</span>
           </div>
 
           <div class="cloud-includes__item lm-observer">
@@ -233,7 +233,7 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             </div>
             <h5 class="kv-title">Aktualizacje i nowe wersje</h5>
             <p class="kv-text">Regularne aktualizacje platformy z nowymi funkcjami i poprawkami bezpieczeństwa. Dzięki architekturze pluginowej aktualizacja nie narusza Twoich indywidualnych modyfikacji.</p>
-            <span class="cloud-includes__badge">Wszystkie plany</span>
+            <span class="cloud-includes__badge kv-label">Wszystkie plany</span>
           </div>
 
           <div class="cloud-includes__item lm-observer">
@@ -242,7 +242,7 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             </div>
             <h5 class="kv-title">Bezpieczeństwo i SLA</h5>
             <p class="kv-text">Profesjonalne zarządzanie infrastrukturą, backup danych i monitoring 24/7. Parametry dostępności i czasy reakcji określa umowa. Brak opłat GMV: płacisz tylko za plan, niezależnie od obrotów.</p>
-            <span class="cloud-includes__badge">Wszystkie plany</span>
+            <span class="cloud-includes__badge kv-label">Wszystkie plany</span>
           </div>
 
           <div class="cloud-includes__item lm-observer">
@@ -251,7 +251,7 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             </div>
             <h5 class="kv-title">Cloud lub OnPremise</h5>
             <p class="kv-text">Sam wybierasz model korzystania z systemu. Możliwość instalacji lokalnej (OnPremise) dla firm z restrykcyjnymi wymaganiami bezpieczeństwa lub compliance.</p>
-            <span class="cloud-includes__badge">Professional i Enterprise</span>
+            <span class="cloud-includes__badge kv-label">Professional i Enterprise</span>
           </div>
 
         </div>
@@ -291,16 +291,16 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
             <div class="js_element">
               <div class="modules-table">
                 <div class="modules-table__header">
-                  <div class="modules-table__col modules-table__col--name">Moduł</div>
-                  <div class="modules-table__col modules-table__col--plan">Start</div>
-                  <div class="modules-table__col modules-table__col--plan">Profes&shy;sional</div>
-                  <div class="modules-table__col modules-table__col--plan">Enter&shy;prise</div>
+                  <div class="modules-table__col modules-table__col--name kv-label">Moduł</div>
+                  <div class="modules-table__col modules-table__col--plan kv-label">Start</div>
+                  <div class="modules-table__col modules-table__col--plan kv-label">Profes&shy;sional</div>
+                  <div class="modules-table__col modules-table__col--plan kv-label">Enter&shy;prise</div>
                 </div>
                 {obszar.data.modules.map((mod) => (
                 <div class="modules-table__row">
                   <div class="modules-table__col modules-table__col--name">
-                    <strong>{mod.name}</strong>
-                    <span class="modules-table__desc">{mod.description}</span>
+                    <strong class="kv-text kv-bold kv-strong">{mod.name}</strong>
+                    <span class="modules-table__desc kv-small">{mod.description}</span>
                   </div>
                   <div class="modules-table__col modules-table__col--plan"><span class={`plan-icon plan-icon--${mod.starter}`} title={statusLabel(mod.starter)}></span></div>
                   <div class="modules-table__col modules-table__col--plan"><span class={`plan-icon plan-icon--${mod.professional}`} title={statusLabel(mod.professional)}></span></div>

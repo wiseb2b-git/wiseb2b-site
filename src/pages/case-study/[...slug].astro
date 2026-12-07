@@ -58,7 +58,7 @@ const dateLabel = date.split('-').reverse().join('.');
         <div class="case-study-hero__logo">
           <img src={clientLogo} alt="Logo klienta" width={clientLogoDims.width} height={clientLogoDims.height} />
         </div>
-        <h1>{h1}</h1>
+        <h1 class="kv-h1">{h1}</h1>
         <p class="case-study-hero__date"><time datetime={date}>{dateLabel}</time></p>
       </div>
     </div>
@@ -139,7 +139,7 @@ const dateLabel = date.split('-').reverse().join('.');
         <div class="case-study-stats__grid lm-observer">
           {stats.map((stat) => (
             <div class="case-study-stats__item">
-              <span class="case-study-stats__value">{stat.value}</span>
+              <span class="case-study-stats__value kv-stat">{stat.value}</span>
               <span class="case-study-stats__label">{stat.label}</span>
             </div>
           ))}

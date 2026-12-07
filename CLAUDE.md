@@ -123,6 +123,8 @@ Stare pliki WP CSS zostały usunięte. Zostały tylko:
 ### System typografii KV (od 2026-11-25, ZASADA)
 - **Rozmiar, grubość, interlinię i kolor tekstu treści ustalają wyłącznie klasy `.kv-*`.** Wartości to tokeny `--kv-*` w `src/styles/tokens.css` (z Figmy, z wersją mobilną). Klasy są w bloku „SYSTEM TYPOGRAFII KV” na końcu `global.css`, w `@layer kv` z `!important`, więc wygrywają z każdą regułą komponentu.
 - Klasy: `kv-h1` (hero), `kv-h2` (sekcja), `kv-h3`, `kv-title-lg` (duża karta), `kv-title` (karta, FAQ), `kv-lead`, `kv-text`, `kv-small`, `kv-eyebrow`, `kv-stat`, `kv-num`.
+- Od 2026-12-07 także: `kv-label` (pigułka, odznaka, etykieta pola formularza, filtr; 14 px, kolor z komponentu), `kv-micro` (kategoria i data na zdjęciu karty, 12 px), `kv-prose` (kontener treści z Markdowna: artykuły). Teksty w środku klasy KV (link, wyróżnienie) dziedziczą jej rozmiar.
+- **Smoke test sprawdza rozmiar każdego tekstu na każdej stronie, także w ukrytych okienkach formularzy.** Tekst spoza skali `--kv-fs-*` to błąd („tekst poza skalą KV”). Jedyne wyjątki: hero strony głównej i cena planu. Nowy element bez klasy `.kv-*` nie przejdzie testu.
 - Kontekst tła: `kv-on-dark` na kontenerze z ciemnym tłem lub zdjęciem (biały tytuł, jasny tekst), `kv-on-accent` na fioletowym tle, `kv-on-light` na jasnej karcie wewnątrz ciemnej sekcji. Kolor nigdy nie jest ustawiany per komponent.
 - Style komponentów (`.box`, `.hp-why__card`…) ustalają tylko układ: odstępy, tła, siatki. **Nie dodajemy `font-size` w stylach komponentów ani stylów per strona.** Zmiana typografii = zmiana tokenu.
 - Stare klasy z WordPressa (`h2_semi`, `p_regular_3`, `p_semi_2`…) są usunięte; smoke test pilnuje, żeby nie wróciły. Wyjątek: `p_semi_3` (cena w Planach).

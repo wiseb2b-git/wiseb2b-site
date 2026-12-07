@@ -161,7 +161,7 @@ const benefits = [
         <ol class="ph-benefits__list">
           {benefits.map((b, n) => (
             <li class="ph-benefit">
-              <h3 class="kv-title"><span class="ph-benefit__number">{String(n + 1).padStart(2, '0')}</span><span set:html={b.t} /></h3>
+              <h3 class="kv-title"><span class="ph-benefit__number kv-label">{String(n + 1).padStart(2, '0')}</span><span set:html={b.t} /></h3>
               <p class="kv-text" set:html={b.d} />
             </li>
           ))}

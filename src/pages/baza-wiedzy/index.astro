@@ -32,10 +32,10 @@ const fmtDate = (d: string) => d.split('-').reverse().join('.');
       <div class="col-lg-12 col-xl-10 offset-xl-1">
         <div class="categories lm-observer">
           <ul class="categories__list">
-            <li class="active" data-slug="all">Wszystkie kategorie</li>
-            <li data-slug="dystrybucja-i-handel">Dystrybucja i handel</li>
-            <li data-slug="funkcje">Funkcje</li>
-            <li data-slug="korzysci">Korzyści</li>
+            <li class="kv-label active" data-slug="all">Wszystkie kategorie</li>
+            <li class="kv-label" data-slug="dystrybucja-i-handel">Dystrybucja i handel</li>
+            <li class="kv-label" data-slug="funkcje">Funkcje</li>
+            <li class="kv-label" data-slug="korzysci">Korzyści</li>
           </ul>
         </div>
       </div>
@@ -47,8 +47,8 @@ const fmtDate = (d: string) => d.split('-').reverse().join('.');
             {articles.map((article) => (
               <a class="bw-card lm-observer kv-on-dark" href={`/baza-wiedzy/${article.id}/`} data-category={catSlug(article.data.category)}>
                 <img loading="lazy" width="632" height="421" src={article.data.image} class="bw-card__img" alt="" />
-                <span class="bw-card__cat">{catLabel(article.data.category)}</span>
-                <span class="bw-card__date"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>
+                <span class="bw-card__cat kv-micro">{catLabel(article.data.category)}</span>
+                <span class="bw-card__date kv-micro"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>
                 <h2 class="bw-card__title kv-title">{article.data.title}</h2>
               </a>
             ))}

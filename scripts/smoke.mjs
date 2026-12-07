@@ -97,11 +97,22 @@ for (const vp of VIEWPORTS) {
           if (overflow.length > 4) break;
         }
       }
+      // Typografia: każdy tekst (także w ukrytych okienkach formularzy) ma rozmiar ze skali KV (--kv-fs-*).
+      // Wyjątki z decyzji projektu: hero strony głównej (hasła w jednej linii) i cena planu (p_semi_3).
+      const rootCs = getComputedStyle(document.documentElement);
+      const scale = new Set(['h1', 'h2', 'h3', 'title-lg', 'title', 'lead', 'text', 'small', 'micro'].map((k) => rootCs.getPropertyValue('--kv-fs-' + k).trim()));
+      const offScale = new Map();
+      for (const el of document.querySelectorAll('body *')) {
+        if (el.closest('svg, script, style, noscript, .hp-hero__title, .plan__monthly-amount, [aria-hidden="true"], .sr-only')) continue;
+        if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const fs = getComputedStyle(el).fontSize;
+        if (!scale.has(fs)) { const k = `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} ${fs}`; if (!offScale.has(k)) offScale.set(k, el.textContent.trim().slice(0, 30)); }
+      }
       const hrefs = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
       const emptyLinks = [...document.querySelectorAll('a[href]')].filter((a) => !a.textContent.trim() && !a.querySelector('img,svg') && !a.getAttribute('aria-label')).length;
       return {
         title: document.title, meta, h1: h1.length, broken, noAlt,
-        scrollW: document.documentElement.scrollWidth, vw, overflow, hrefs, emptyLinks,
+        scrollW: document.documentElement.scrollWidth, vw, overflow, hrefs, emptyLinks, offScale: [...offScale].map(([k, t]) => `${k} "${t}"`),
         // Cytaty klientów zostają dosłowne, więc nie sprawdzamy w nich stylu.
         text: (() => {
           const quotes = [...document.querySelectorAll('.hp-testimonials__card, .case-study-quote, .about-us-opinion, blockquote, q')];
@@ -134,6 +145,7 @@ for (const vp of VIEWPORTS) {
     if (info.noAlt) add(url, vp.name, `obrazy bez alt: ${info.noAlt}`);
     if (info.scrollW > info.vw + 1) add(url, vp.name, `poziomy scroll ${info.scrollW}>${info.vw}: ${info.overflow.join(', ')}`);
     if (info.emptyLinks) add(url, vp.name, `linki bez tekstu: ${info.emptyLinks}`);
+    for (const o of info.offScale) add(url, vp.name, `tekst poza skalą KV (dodaj klasę .kv-*): ${o}`);
     for (const [re, label] of FORBIDDEN) {
       const m = info.text.match(re);
       if (m) {

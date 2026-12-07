@@ -7008,6 +7008,10 @@ p + .page-hero__actions { margin-top: 24px; }
      .kv-num       numer etapu (01, 02…)              32 / 26 px, fiolet
      .kv-stat      liczba w statystyce (25 lat, 80%)  32 / 26 px, fiolet, pogrubiona
      .kv-eyebrow   etykieta nad nagłówkiem            14 px, wersaliki, fiolet
+     .kv-label     etykieta w pigułce/odznace, data,  14 px, półgruba; KOLOR z komponentu
+                   pole formularza, filtr               (odznaka fioletowa, biała pigułka itd.)
+     .kv-micro     kategoria i data na zdjęciu karty  12 px, gruba; KOLOR z komponentu
+     .kv-prose     kontener treści z Markdowna (artykuły): p/li 16 px, h2 = h3, h3 = title
      .kv-accent    modyfikator: kolor akcentu (np. kv-small kv-accent dla kategorii)
    Kontekst:
      .kv-on-dark   na kontenerze z ciemnym tłem: tytuły białe, tekst jasny.
@@ -7050,6 +7054,16 @@ p + .page-hero__actions { margin-top: 24px; }
   .kv-stat { font-size: var(--kv-fs-h2) !important; line-height: 1.1 !important; font-weight: 700 !important; color: var(--kv-c-accent) !important; font-family: var(--font-family) !important; }
   .kv-eyebrow { font-size: var(--kv-fs-small) !important; line-height: 1.4 !important; font-weight: 700 !important; color: var(--kv-c-accent) !important; letter-spacing: .08em !important; text-transform: uppercase; font-family: var(--font-family) !important; }
   .kv-num { font-size: var(--kv-fs-h2) !important; line-height: 1 !important; font-weight: 400 !important; color: var(--kv-c-accent) !important; }
+  .kv-micro { font-size: var(--kv-fs-micro) !important; line-height: 1.3 !important; font-weight: 800 !important; }
+  .kv-label { font-size: var(--kv-fs-small) !important; line-height: 1.4 !important; font-weight: 600 !important; }
+  /* Wnętrze tekstu KV (link, wyróżnienie, gwiazdka) ma rozmiar rodzica, nie własny ze starego CSS */
+  :is(.kv-h1, .kv-h2, .kv-h3, .kv-title-lg, .kv-title, .kv-lead, .kv-text, .kv-small, .kv-label, .kv-micro, .kv-eyebrow, .kv-stat) :is(a, span, strong, em, b, i, time, label):not([class*="kv-"]) { font-size: inherit !important; line-height: inherit !important; }
+  /* Treść z Markdowna nie ma klas, więc rozmiary dostaje od kontenera .kv-prose */
+  .kv-prose :is(p, li, blockquote, td, th) { font-size: var(--kv-fs-text) !important; line-height: var(--kv-lh-text) !important; }
+  .kv-prose :is(p, li) { color: var(--kv-c-body) !important; }
+  .kv-prose :is(strong, em, a, span, code, b, i) { font-size: inherit !important; }
+  .kv-prose h2 { font-size: var(--kv-fs-h3) !important; line-height: var(--kv-lh-h3) !important; font-weight: 700 !important; color: var(--kv-c-strong) !important; }
+  .kv-prose h3 { font-size: var(--kv-fs-title) !important; line-height: var(--kv-lh-title) !important; font-weight: 700 !important; color: var(--kv-c-strong) !important; }
   /* Modyfikator: kolor akcentu (kategoria, podpis w opinii) */
   .kv-accent { color: var(--kv-c-accent) !important; }
   /* Modyfikator: pogrubienie (tagi kategorii, np. specjalizacje partnerów) */

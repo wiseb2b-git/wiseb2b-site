@@ -41,8 +41,8 @@ const catLabel = (c: string) => c.charAt(0).toUpperCase() + c.slice(1).toLowerCa
       {articles.map((article) => (
         <a href={`/baza-wiedzy/${article.id}/`} class="bw-card lm-observer kv-on-dark">
           {article.data.image && <img src={article.data.image} alt="" width="376" height="250" loading="lazy" class="bw-card__img" />}
-          <span class="bw-card__cat">{catLabel(article.data.category)}</span>
-          <span class="bw-card__date"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>
+          <span class="bw-card__cat kv-micro">{catLabel(article.data.category)}</span>
+          <span class="bw-card__date kv-micro"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>
           <h3 class="bw-card__title kv-title">{article.data.title}</h3>
         </a>
       ))}

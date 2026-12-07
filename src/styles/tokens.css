@@ -57,6 +57,7 @@
   --kv-fs-lead: 18px;    --kv-lh-lead: 1.55;
   --kv-fs-text: 16px;    --kv-lh-text: 1.6;
   --kv-fs-small: 14px;   --kv-lh-small: 1.5;
+  --kv-fs-micro: 12px;   /* tylko etykiety na zdjęciach kart (kategoria, data), Figma 12/800 */
   /* Kolory tekstu (na jasnym tle). .kv-on-dark podmienia je dla ciemnych sekcji. */
   --kv-c-strong: #20262E;
   --kv-c-body: #4D5158;

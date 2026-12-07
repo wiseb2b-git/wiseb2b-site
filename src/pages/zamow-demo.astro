@@ -90,7 +90,7 @@ import CtaBlock from '../components/CtaBlock.astro';
 
 <!-- S5: Formularz (popup) -->
 <div class="presentation-form__popup">
-  <h3>Zarezerwuj prezentację:</h3>
+  <h3 class="kv-title-lg">Zarezerwuj prezentację:</h3>
   <form id="presentation-form__popup" name="contact" method="POST" action="/api/contact/">
     <input type="hidden" name="form_name" id="presentation-form-name" />
     <p style="display:none;"><label>Nie wypełniaj: <input name="bot-field" /></label></p>
@@ -101,25 +101,25 @@ import CtaBlock from '../components/CtaBlock.astro';
 
     <div class="presentation-form__fields">
       <div class="form-field">
-        <label>Imię i nazwisko</label>
+        <label class="kv-label">Imię i nazwisko</label>
         <input type="text" name="name" placeholder="np. Adam Kowalski" autocomplete="name" />
-        <span class="form-field__error">To pole jest wymagane</span>
+        <span class="form-field__error kv-small">To pole jest wymagane</span>
       </div>
       <div class="form-field">
-        <label>Adres e-mail<span>*</span></label>
+        <label class="kv-label">Adres e-mail<span>*</span></label>
         <input type="email" name="email" placeholder="przykład@mail.pl" autocomplete="email" />
-        <span class="form-field__error">To pole jest wymagane</span>
+        <span class="form-field__error kv-small">To pole jest wymagane</span>
       </div>
       <div class="form-field">
-        <label>Telefon</label>
+        <label class="kv-label">Telefon</label>
         <input type="tel" name="phone" placeholder="np. +48 500 001 002" autocomplete="tel" />
       </div>
       <div class="form-field form-field--checkbox">
         <label>
           <input type="checkbox" name="policy" />
-          <span>Zapoznałem się z <a href="/polityka-prywatnosci/" target="_blank">polityką prywatności</a> i wyrażam zgodę na przetwarzanie moich danych osobowych<span>*</span></span>
+          <span class="kv-small">Zapoznałem się z <a href="/polityka-prywatnosci/" target="_blank">polityką prywatności</a> i wyrażam zgodę na przetwarzanie moich danych osobowych<span>*</span></span>
         </label>
-        <span class="form-field__error">To pole jest wymagane</span>
+        <span class="form-field__error kv-small">To pole jest wymagane</span>
       </div>
       <button type="submit" class="btn btn--primary">Porozmawiajmy</button>
       <div class="form-response">

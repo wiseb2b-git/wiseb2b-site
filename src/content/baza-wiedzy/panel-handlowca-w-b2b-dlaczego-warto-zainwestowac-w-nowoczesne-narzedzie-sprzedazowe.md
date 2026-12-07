@@ -3,7 +3,7 @@ title: "Panel Handlowca w B2B: dlaczego warto zainwestować w nowoczesne narzęd
 seoTitle: "Panel Handlowca w B2B: dlaczego warto w niego zainwestować"
 description: "Czym jest Panel Handlowca w sprzedaży B2B, co daje handlowcom i jak przyspiesza ofertowanie, obsługę klientów i realizację planów sprzedażowych."
 category: "Funkcje"
-image: "/images/Dashboard-1.png"
+image: "/images/panel-handlowca-artykul.jpg"
 date: "2026-05-27"
 dateModified: "2026-12-07"
 author: "Julia Wlazło"

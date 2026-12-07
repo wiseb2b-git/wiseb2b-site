@@ -129,6 +129,8 @@ Stare pliki WP CSS zostały usunięte. Zostały tylko:
 - Style komponentów (`.box`, `.hp-why__card`…) ustalają tylko układ: odstępy, tła, siatki. **Nie dodajemy `font-size` w stylach komponentów ani stylów per strona.** Zmiana typografii = zmiana tokenu.
 - Stare klasy z WordPressa (`h2_semi`, `p_regular_3`, `p_semi_2`…) są usunięte; smoke test pilnuje, żeby nie wróciły. Wyjątek: `p_semi_3` (cena w Planach).
 - Akcent w nagłówku: `<span>` wewnątrz `kv-h*` (kolor ze stylu sekcji).
+- **Domyślne style elementów (od 2026-12-07).** Tekst bez klasy w `<main>` wygląda jak tekst serwisu: `p` i `li` = `kv-text`, `h1` = `kv-h1`, `h2` = `kv-h2`, `h3` = `kv-h3`, `h4` = `kv-title`, `small` = `kv-small`, z kolorami z `--kv-c-*` (więc działają konteksty `kv-on-dark`, `kv-on-accent`, `kv-on-light`). Reguły są na początku `@layer kv`, bez `!important` i z zerową specyficznością (`:where(main) …`), więc każda klasa `.kv-*` wygrywa. Pomijają wnętrze elementu z rolą KV (dziedziczy po nim), formularze, hero strony głównej i cenę planu. Nagłówek strony i stopka są poza `<main>`, więc ich nie dotyczą. Uwaga: reguła komponentu spoza warstwy wygrywa z domyślnym stylem, dlatego style komponentów nie ustalają typografii.
+- Stare reguły typografii z WordPressa w stylach komponentów zostały usunięte tam, gdzie nie zmieniały wyglądu (sprawdzone automatycznie na wszystkich stronach w 1440 i 390 px). Zostały świadome wyjątki: nagłówek strony, menu, stopka, przyciski `.btn`, formularze, hero strony głównej (`.hp-hero__title`, rotator haseł) i cena planu (`.plan__monthly-amount`, `p_semi_3`).
 
 `global.css` importowany przez Astro pojawia się w `<head>` PO linkach do CSS. Nie definiować `.container` (robi to bootstrap-grid).
 

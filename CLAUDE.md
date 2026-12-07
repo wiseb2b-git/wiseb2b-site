@@ -231,6 +231,7 @@ npm start        # serwer Node z buildu: HOST=0.0.0.0 PORT=4321 npm start (TUTAJ
 - **Sticky header**: osobne overrides dla `.header--sticky`
 
 ## Zasady pracy
+- **Długie zadania nie blokują sesji (prośba CEO 2026-12-07):** smoke test, audyty, pomiary Lighthouse, czekanie na DNS i podobne uruchamiamy w tle albo przez subagenta. W tym czasie sesja odpowiada na pytania, a o starcie i wyniku informujemy od razu.
 - **Push na `main` = wdrożenie na produkcję** (serwer sam pobiera nową wersję w ciągu ok. 2 minut, od 2026-12-07). Dlatego przed każdym pushem: build, smoke test na stronie testowej (port 4321) bez problemów.
 - Nowe style dodawać do `src/styles/global.css`, nie tworzyć nowych plików CSS
 - Typografia tylko przez klasy `.kv-*` i tokeny `--kv-*`. Błąd wizualny poprawiamy we wzorcu (token, klasa), nie na pojedynczej stronie, i sprawdzamy go na wszystkich stronach

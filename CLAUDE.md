@@ -231,7 +231,7 @@ npm start        # serwer Node z buildu: HOST=0.0.0.0 PORT=4321 npm start (TUTAJ
 - **Sticky header**: osobne overrides dla `.header--sticky`
 
 ## Zasady pracy
-- **Nie pushować automatycznie na git** — zawsze najpierw testować lokalnie
+- **Push na `main` = wdrożenie na produkcję** (serwer sam pobiera nową wersję w ciągu ok. 2 minut, od 2026-12-07). Dlatego przed każdym pushem: build, smoke test na stronie testowej (port 4321) bez problemów.
 - Nowe style dodawać do `src/styles/global.css`, nie tworzyć nowych plików CSS
 - Typografia tylko przez klasy `.kv-*` i tokeny `--kv-*`. Błąd wizualny poprawiamy we wzorcu (token, klasa), nie na pojedynczej stronie, i sprawdzamy go na wszystkich stronach
 - Przy pracy nad stroną: porównywać z Figma (konwertować node do JSON/PNG) i z WP (curl HTML)

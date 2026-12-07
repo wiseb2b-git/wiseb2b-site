@@ -1,7 +1,7 @@
 ---
 name: "Satisfly"
 logo: "/images/partnerzy/satisfly-logo.svg"
-website: "https://www.satisfly.co"
+website: "https://satisfly.co"
 phone: "+48 665 442 183"
 email: "hello@satisfly.co"
 linkedin: "https://www.linkedin.com/company/satisfly"

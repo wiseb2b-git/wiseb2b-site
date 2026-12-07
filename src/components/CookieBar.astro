@@ -1,33 +1,40 @@
----
----
-
-<div class="cookie-info" id="cookieBar">
-  <div class="cookie-info-inner">
-    <div class="cookie-info-header">
-      <div class="cookie-info-header-title kv-label">Pliki cookie</div>
-      <div class="cookie-info-header-close"><a href="#" id="cookieClose" class="kv-label">zamknij <span class="cookie-x">[x]</span></a></div>
-    </div>
-    <div class="cookie-info-content kv-small kv-on-dark">
-      Strona korzysta z plików cookies. Są one wykorzystywane w celu jak najlepszego świadczenia usług i dostosowania strony do Państwa potrzeb.
-    </div>
+<!-- Zgoda na cookies analityczne (decyzja CEO 2026-12-07, P36). Google Analytics ładuje się dopiero po „Akceptuję”
+     (loader window.wbAnalytics w BaseLayout). „Odrzucam” jest tak samo widoczne jak „Akceptuję” (RODO).
+     Decyzję można zmienić linkiem „Ustawienia cookies” w stopce (data-cookie-settings). -->
+<div class="cookie-info" id="cookieBar" role="dialog" aria-live="polite" aria-label="Zgoda na pliki cookies">
+  <div class="cookie-info-content kv-small kv-on-dark">
+    Za Twoją zgodą używamy plików cookies Google Analytics, żeby wiedzieć, które treści są przydatne. Bez zgody strona działa tak samo. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.
+  </div>
+  <div class="cookie-info-actions">
+    <button type="button" class="btn btn--primary kv-label" data-consent="granted">Akceptuję</button>
+    <button type="button" class="btn btn--outline-light kv-label" data-consent="denied">Odrzucam</button>
   </div>
 </div>
 
-<script>
-  const bar = document.getElementById('cookieBar');
-  const closeBtn = document.getElementById('cookieClose');
+<script is:inline>
+  (function () {
+    var KEY = 'wb-consent';
+    var bar = document.getElementById('cookieBar');
+    if (!bar) return;
+    var show = function () { bar.style.display = 'block'; };
+    var hide = function () { bar.style.display = 'none'; };
+    var choice = localStorage.getItem(KEY);
+    if (choice !== 'granted' && choice !== 'denied') show();
 
-  if (localStorage.getItem('cookiesAccepted')) {
-    bar?.remove();
-  } else {
-    if (bar) bar.style.display = 'block';
-  }
+    bar.querySelectorAll('[data-consent]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var prev = localStorage.getItem(KEY);
+        var value = btn.getAttribute('data-consent');
+        localStorage.setItem(KEY, value);
+        hide();
+        if (value === 'granted' && window.wbAnalytics) window.wbAnalytics();
+        // Cofnięcie zgody: Analytics już działa na tej stronie, więc przeładowanie go wyłącza.
+        if (value === 'denied' && prev === 'granted') location.reload();
+      });
+    });
 
-  closeBtn?.addEventListener('click', (e) => {
-    e.preventDefault();
-    localStorage.setItem('cookiesAccepted', 'true');
-    bar?.remove();
-  });
+    document.querySelectorAll('[data-cookie-settings]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); show(); });
+    });
+  })();
 </script>
-
-<!-- Styles handled by theme-inline.css (body .cookie-info) -->

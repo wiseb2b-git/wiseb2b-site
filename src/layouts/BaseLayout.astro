@@ -300,7 +300,7 @@ const jsonLd = {
 
     <!-- Analityka: Google Analytics 4 (licznik G-RTM6MHPQ8W, usługa 515271773 na koncie WiseB2B).
          Tylko to, co potrzebne do badania ruchu i SEO: bez GTM i bez Snitchera (decyzja CEO 2026-12-07, P35). Kolejka dataLayer od razu, skrypty dopiero po pierwszej
-         interakcji albo 4 s po załadowaniu strony: nie blokują renderu na telefonie (P29). -->
+         interakcji albo 4 s po załadowaniu strony (P29), i tylko po zgodzie na cookies (P36, CookieBar). -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -309,16 +309,20 @@ const jsonLd = {
       gtag("config", "G-RTM6MHPQ8W");
       (function(){
         var loaded = false;
-        function loadAnalytics(){
+        // Wywoływane też przez CookieBar po kliknięciu „Akceptuję” (P36).
+        window.wbAnalytics = function(){
           if (loaded) return; loaded = true;
           var j = document.createElement('script'); j.async = true;
           j.src = 'https://www.googletagmanager.com/gtag/js?id=G-RTM6MHPQ8W';
           document.head.appendChild(j);
-        }
+        };
+        // Bez zgody (wb-consent = granted) licznik w ogóle się nie ładuje.
+        var consent = null; try { consent = localStorage.getItem('wb-consent'); } catch (e) {}
+        if (consent !== 'granted') return;
         ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){
-          window.addEventListener(e, loadAnalytics, {once: true, passive: true});
+          window.addEventListener(e, window.wbAnalytics, {once: true, passive: true});
         });
-        window.addEventListener('load', function(){ setTimeout(loadAnalytics, 4000); });
+        window.addEventListener('load', function(){ setTimeout(window.wbAnalytics, 4000); });
       })();
     </script>
 

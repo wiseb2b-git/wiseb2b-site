@@ -164,15 +164,24 @@ for (const vp of VIEWPORTS) {
 
   // Interakcje
   const page = await ctx.newPage();
+  const gaReq = [];
+  page.on('request', (r) => { if (/googletagmanager|google-analytics|analytics\.google/.test(r.url())) gaReq.push(r.url()); });
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  // Zgoda na cookies (P36): bez decyzji i po „Odrzucam” Google Analytics nie może się załadować.
   const cookieVisible = await page.locator('#cookieBar').isVisible();
-  if (!cookieVisible) add('/', vp.name, 'cookie bar niewidoczny przy pierwszej wizycie');
+  if (!cookieVisible) add('/', vp.name, 'baner zgody niewidoczny przy pierwszej wizycie');
   else {
-    await page.click('#cookieClose');
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(4500);
+    if (gaReq.length) add('/', vp.name, 'Google Analytics ładuje się bez zgody');
+    await page.click('[data-consent="denied"]');
     await page.waitForTimeout(200);
-    if (await page.locator('#cookieBar').isVisible()) add('/', vp.name, 'cookie bar nie zamyka się');
+    if (await page.locator('#cookieBar').isVisible()) add('/', vp.name, 'baner zgody nie znika po „Odrzucam”');
     await page.reload({ waitUntil: 'networkidle' });
-    if (await page.locator('#cookieBar').isVisible()) add('/', vp.name, 'cookie bar wraca po zamknięciu');
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(4500);
+    if (await page.locator('#cookieBar').isVisible()) add('/', vp.name, 'baner zgody wraca po odrzuceniu');
+    if (gaReq.length) add('/', vp.name, 'Google Analytics ładuje się po odrzuceniu zgody');
   }
   const r0 = await page.$eval('.hp-rotator__item.is-active', (e) => e.textContent);
   await page.waitForTimeout(4400);

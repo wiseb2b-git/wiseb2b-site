@@ -18,7 +18,7 @@ OTWARTE:
 3. Pkt (8) „nie będzie profilowania”: serwis używa Google Analytics 4 (Snitcher i Google Tag Manager usunięte 2026-12-07). Do oceny prawnika, czy to zdanie jest prawdziwe i czy trzeba wymienić te narzędzia (oraz przekazanie danych do USA w pkt 5).
 4. Cele (f)–(m) dotyczą działalności Sente (umowy, faktury, reklamacje, rekrutacja, zatrudnienie). Zostawione bez zmian zgodnie z decyzją „tylko podmień administratora”. Do decyzji, czy dotyczą WiseB2B.
 5. Formularz newslettera odsyłał do „regulaminu”, którego serwis nie ma. Rozwiązane 2026-12-07 (P30 a): słowo usunięte.
-6. Pasek cookies tylko informuje; skrypty analityczne ładują się przed zgodą, a pkt (3d) mówi o zgodzie. Do uzgodnienia z prawnikiem.
+6. Pasek cookies tylko informował, a analityka ładowała się przed zgodą. Rozwiązane 2026-12-07 (P36 a): baner z „Akceptuję” / „Odrzucam”, Google Analytics dopiero po zgodzie, „Ustawienia cookies” w stopce. Treść polityki (pkt 3d, opis GA) nadal do przeglądu przez prawnika.
 -->
 
 Zgodnie z wymaganiami Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych) (Dz. Urz. UE L 119 z 04.05.2016, str. 1, ze zmianą ogłoszoną w Dz. Urz. UE L 127 z 23.05.2018, str. 2), zwanego dalej „RODO”, informujemy, że:

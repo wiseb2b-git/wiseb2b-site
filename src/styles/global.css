@@ -1128,6 +1128,12 @@ section {
 .cookie-info-header-close a:hover {
   background-color: var(--color-primary-400);
 }
+/* Zgoda na cookies (P36): tekst i dwa równorzędne przyciski */
+.cookie-info { width: 400px; padding: 18px 20px; }
+.cookie-info .cookie-info-content { display: block; }
+.cookie-info .cookie-info-content a { color: inherit; text-decoration: underline; }
+.cookie-info-actions { display: flex; gap: 10px; margin-top: 14px; }
+.cookie-info-actions .btn { flex: 1; justify-content: center; padding: 10px 16px; }
 @media (max-width: 420px) {
   .cookie-info {
     width: calc(100% - 40px);
@@ -1683,7 +1689,7 @@ section {
 
   /* Compact cookie bar on mobile to keep hero CTA above the fold */
   .cookie-info {
-    padding: 6px 8px;
+    padding: 12px 14px;
     font-size: 1.1rem;
     margin-bottom: 8px;
     margin-right: 8px;

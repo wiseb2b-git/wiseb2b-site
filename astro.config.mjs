@@ -13,6 +13,7 @@ export default defineConfig({
     allowedDomains: [
       { hostname: 'wiseb2b.eu', protocol: 'https' },
       { hostname: 'www.wiseb2b.eu', protocol: 'https' },
+      { hostname: 'nowa.wiseb2b.eu', protocol: 'https' }, // próba generalna przed przełączeniem (P38)
       { hostname: '213.32.66.251', protocol: 'http', port: '4321' }, // serwer testowy
       { hostname: '213.32.66.251', protocol: 'http', port: '8001' }, // produkcja przez Caddy do czasu przełączenia DNS
     ],

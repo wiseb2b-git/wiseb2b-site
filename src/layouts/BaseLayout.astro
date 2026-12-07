@@ -298,31 +298,22 @@ const jsonLd = {
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Analityka (GTM, tag Google, Snitcher). Kolejka dataLayer od razu, skrypty dopiero po pierwszej
-         interakcji albo 4 s po załadowaniu strony: nie blokują renderu na telefonie (audyt SEO 2026-12-07, P29). -->
+    <!-- Analityka: Google Analytics 4 (licznik G-RTM6MHPQ8W, usługa 515271773 na koncie WiseB2B).
+         Tylko to, co potrzebne do badania ruchu i SEO: bez GTM i bez Snitchera (decyzja CEO 2026-12-07, P35). Kolejka dataLayer od razu, skrypty dopiero po pierwszej
+         interakcji albo 4 s po załadowaniu strony: nie blokują renderu na telefonie (P29). -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
       gtag("set","linker",{"domains":["wiseb2b.eu"]});
       gtag("js", new Date());
-      gtag("set", "developer_id.dZTNiMT", true);
-      // GT-P842WK5T: druga usługa GA4 (G-RTM6MHPQ8W, dawniej Site Kit w WordPressie); jej gtag.js dociąga Google tag z GTM.
-      gtag("config", "GT-P842WK5T");
-      function startSnitcher(){ !function(e){"use strict";var t=e&&e.namespace;if(t&&e.profileId&&e.cdn){var i=window[t];if(i&&Array.isArray(i)||(i=window[t]=[]),!i.initialized&&!i._loaded)if(i._loaded)console&&console.warn("[Radar] Duplicate initialization attempted");else{i._loaded=!0;["track","page","identify","group","alias","ready","debug","on","off","once","trackClick","trackSubmit","trackLink","trackForm","pageview","screen","reset","register","setAnonymousId","addSourceMiddleware","addIntegrationMiddleware","addDestinationMiddleware","giveCookieConsent"].forEach((function(e){var a;i[e]=(a=e,function(){var e=window[t];if(e.initialized)return e[a].apply(e,arguments);var i=[].slice.call(arguments);return i.unshift(a),e.push(i),e})})),-1===e.apiEndpoint.indexOf("http")&&(e.apiEndpoint="https://"+e.apiEndpoint),i.bootstrap=function(){var t,i=document.createElement("script");i.async=!0,i.type="text/javascript",i.id="__radar__",i.setAttribute("data-settings",JSON.stringify(e)),i.src=[-1!==(t=e.cdn).indexOf("http")?"":"https://",t,"/releases/latest/radar.min.js"].join("");var a=document.scripts[0];a.parentNode.insertBefore(i,a)},i.bootstrap()}}else"undefined"!=typeof console&&console.error("[Radar] Configuration incomplete")}({
-        "apiEndpoint": "radar.snitcher.com",
-        "cdn": "cdn.snitcher.com",
-        "namespace": "Snitcher",
-        "profileId": "s456jByNFe"
-      }); }
+      gtag("config", "G-RTM6MHPQ8W");
       (function(){
         var loaded = false;
         function loadAnalytics(){
           if (loaded) return; loaded = true;
           var j = document.createElement('script'); j.async = true;
-          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T8FXB66';
+          j.src = 'https://www.googletagmanager.com/gtag/js?id=G-RTM6MHPQ8W';
           document.head.appendChild(j);
-          startSnitcher();
         }
         ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){
           window.addEventListener(e, loadAnalytics, {once: true, passive: true});
@@ -342,8 +333,6 @@ const jsonLd = {
     <title>{fullTitle}</title>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8FXB66" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <Header />
     <main>

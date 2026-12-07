@@ -84,6 +84,6 @@ Ostatnia aktualizacja: 2026-11-24.
 - Decyzje CEO do audytu SEO (2026-12-07):
   - P27: H1 strony głównej zawiera dla Google i czytników ekranu jedno zdanie z trzema hasłami (`.sr-only`), rotator jest tylko warstwą wizualną (`aria-hidden`). Wygląd bez zmian.
   - P28: „Jedyna platforma…” (własne badanie rynku CEO) i „średnio 80% obrotu” (własne badanie procesowe) zostają bez zmian.
-  - P29: GTM, tag Google `GT-P842WK5T` i Snitcher ładują się po pierwszej interakcji albo 4 s po załadowaniu strony. Tag GT zostaje, bo wysyła dane do drugiej usługi GA4 (G-RTM6MHPQ8W), której nie ma w kontenerze GTM.
+  - P29/P35: na stronie jest tylko Google Analytics 4, licznik `G-RTM6MHPQ8W` (usługa 515271773 na koncie Analytics „WiseB2B”, do którego CEO ma dostęp). Ładuje się po pierwszej interakcji albo 4 s po załadowaniu strony. Usunięte: stary kontener GTM-T8FXB66 (z Universal Analytics) i Snitcher. Obecny WordPress używa GTM-TKXZ75TP (G-YPPW0JQE70 i Google Ads) na koncie, do którego CEO nie ma dostępu; świadomie nie przenosimy go na nową stronę (statystyki starej usługi i konwersje Ads skończą się w dniu przełączenia domeny).
   - P30: z zgody newslettera usunięte słowo „regulamin”.
   - P31: klucze Google dla pluginu claude-seo w `~/.config/claude-seo/` (poza repo).

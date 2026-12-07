@@ -36,6 +36,8 @@ export default defineConfig({
     '/dla-kogo/dla-producentow/': { status: 301, destination: '/dla-producentow/' },
     '/wsparcie/': { status: 301, destination: '/zespol-wiseb2b/' },
     '/partnerzy/': { status: 301, destination: '/partnerzy-wdrozeniowi/' },
+    '/partnerzy/sente/': { status: 301, destination: '/partnerzy-wdrozeniowi/' },
+    '/partnerzy/satisfly/': { status: 301, destination: '/partnerzy-wdrozeniowi/' },
     '/prezentacja-produktowa/': { status: 301, destination: '/zamow-demo/' },
     '/case-study-triplex/': { status: 301, destination: '/case-study/triplex/' },
     '/case-study-vmp/': { status: 301, destination: '/case-study/vmp/' }

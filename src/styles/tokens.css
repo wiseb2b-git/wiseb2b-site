@@ -15,7 +15,7 @@
   --color-dark-50: #e9e9ea;
   --color-dark-100: #babcbe;
   --color-dark-200: #989b9f;
-  --color-dark-300: #6a6e73;
+  --color-dark-300: #686c71; /* 4,56:1 na #EEEEEE (WCAG AA); do 2026-12-08 #6a6e73 = 4,42:1 */
   --color-dark-400: #4d5158;
   --color-dark-500: #20262e;
   --color-dark-600: #1d232a;
@@ -39,6 +39,7 @@
   --color-white: #ffffff;
   --color-border: #cccfd5;
   --color-success: #61ce70;
+  --color-muted-on-dark: #8c8f93; /* drugorzędny tekst na ciemnym tle #20262E (stopka, „lub” w hero): kontrast 4,7:1 (WCAG AA) */
 
   /* Typography */
   --font-family: 'Manrope', sans-serif;
@@ -61,7 +62,7 @@
   /* Kolory tekstu (na jasnym tle). .kv-on-dark podmienia je dla ciemnych sekcji. */
   --kv-c-strong: #20262E;
   --kv-c-body: #4D5158;
-  --kv-c-muted: #6A6E73;
+  --kv-c-muted: #686C71; /* 4,56:1 na kafelku #EEEEEE (WCAG AA); do 2026-12-08 #6A6E73 = 4,42:1 */
   --kv-c-accent: #512DA8;
 
   /* System boxów KV (Figma, ramka 1600 px). Jedyne źródło szerokości, odstępów, teł

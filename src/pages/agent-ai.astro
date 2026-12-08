@@ -27,9 +27,19 @@ const faq = [
   { q: 'Jak AI pomaga handlowcom w sprzedaży B2B?', a: 'Agent Handlowca przygotowuje ofertę na podstawie zapytania, które klient przysłał mailem lub wiadomością. Rano podpowiada handlowcowi, czym się dziś zająć, a w trakcie sprawy proponuje kolejne kroki. Pracuje na tych samych cenach i warunkach co sklep i Panel Handlowca. Handlowiec spędza mniej czasu na przepisywaniu zapytań, a więcej na rozmowach z klientami.' },
   { q: 'Czy AI napisze opisy produktów i tłumaczenia w sklepie B2B?', a: 'Tak, służy do tego automatyzacja generowania AI w WiseB2B. Dla każdego pola dowolnego elementu systemu ustawiasz schemat, według którego AI generuje wartość: opis produktu, tytuł, meta opis SEO albo tłumaczenie. Przy katalogu z tysiącami indeksów dział produktu sprawdza gotowe teksty, zamiast pisać je od zera. Cenniki, promocje i kategorie zmienia masowo Agent Administratora.' },
 ];
+
+// Film na stronie (VideoObject w JSON-LD). Tytuł, data premiery i rozdziały z YouTube
+// (kanał WiseB2B Commerce Platform, film -l65_JZ0HVg, sprawdzone 2026-12-08).
+const VIDEO = {
+  name: 'Agent AI wspierający zakupy w B2B',
+  description: 'Film pokazuje Agenta AI na platformie B2B: wyszukiwanie produktów, kompletowanie zestawu, szukanie produktów alternatywnych, zakup i obsługę zamówień z maili.',
+  thumbnailUrl: 'https://i.ytimg.com/vi/-l65_JZ0HVg/maxresdefault.jpg',
+  uploadDate: '2026-01-28',
+  embedUrl: 'https://www.youtube.com/embed/-l65_JZ0HVg',
+};
 ---
 
-<BaseLayout title="Agent AI w eCommerce B2B: Email-2-Cart i trzech agentów" description="Agent Klienta składa koszyk z maila, PDF-a lub Excela. Agent Handlowca przygotowuje oferty, a Agent Administratora wykonuje operacje masowe. Zobacz na demo." faq={faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g, '') }))}>
+<BaseLayout video={VIDEO} title="Agent AI w eCommerce B2B: Email-2-Cart i trzech agentów" description="Agent Klienta składa koszyk z maila, PDF-a lub Excela. Agent Handlowca przygotowuje oferty, a Agent Administratora wykonuje operacje masowe. Zobacz na demo." faq={faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g, '') }))}>
 
 <!-- S1: Hero -->
 <div class="agent-ai-hero kv-on-dark">
@@ -59,6 +69,8 @@ const faq = [
           <div class="agent-ai-video__embed kv-media" id="yt-player-wrapper">
             <img
               src="https://img.youtube.com/vi/-l65_JZ0HVg/maxresdefault.jpg"
+              width="1280"
+              height="720"
               alt="Agent AI WiseB2B, prezentacja wideo"
               class="agent-ai-video__poster"
               id="yt-poster"
@@ -120,7 +132,7 @@ const faq = [
             <p class="kv-text">Zaawansowane wyszukiwanie kontekstowe i&nbsp;doradztwo techniczne. Klient precyzuje wymagania (np. „tylko akumulatorowe”, „zestaw od jednego producenta”), a&nbsp;Agent błyskawicznie generuje zestawienia w&nbsp;czytelnej formie tabelarycznej. Wybrane pozycje dodaje do koszyka na prośbę klienta.</p>
           </div>
           <div class="agent-ai-usecase__visual">
-            <img class="agent-ai-mockup-img" src="/images/agent-ai-mockup-02.png" alt="Agent AI: zestawienie produktów w tabeli według wymagań klienta" loading="lazy" />
+            <img class="agent-ai-mockup-img" src="/images/agent-ai-mockup-02.webp" width="1200" height="917" srcset="/images/agent-ai-mockup-02-800.webp 800w, /images/agent-ai-mockup-02.webp 1200w" sizes="(max-width: 480px) 100vw, 1200px" alt="Agent AI: zestawienie produktów w tabeli według wymagań klienta" loading="lazy" />
           </div>
         </div>
 
@@ -131,7 +143,7 @@ const faq = [
             <p class="kv-text">Przetwarzanie niestrukturyzowanych zapytań i&nbsp;zamówień przesyłanych drogą mailową. Agent analizuje treść maila lub załącznika (PDF, Excel), identyfikuje indeksy (nawet przy błędnych nazwach) i&nbsp;automatycznie tworzy gotowy koszyk zakupowy na warunkach tego klienta. Eliminacja ręcznego wprowadzania zamówień.</p>
           </div>
           <div class="agent-ai-usecase__visual">
-            <img class="agent-ai-mockup-img" src="/images/agent-ai-email-to-cart.png" alt="Email-2-Cart: mail z zamówieniem i koszyk przygotowany przez Agenta AI" loading="lazy" />
+            <img class="agent-ai-mockup-img" src="/images/agent-ai-email-to-cart.webp" width="1800" height="750" srcset="/images/agent-ai-email-to-cart-800.webp 800w, /images/agent-ai-email-to-cart.webp 1800w" sizes="(max-width: 480px) 100vw, 1800px" alt="Email-2-Cart: mail z zamówieniem i koszyk przygotowany przez Agenta AI" loading="lazy" />
           </div>
         </div>
 
@@ -214,7 +226,7 @@ const faq = [
   <div class="container">
     <div class="agent-ai-showcase__grid lm-observer">
       <div class="agent-ai-showcase__visual">
-        <img class="agent-ai-mockup-img" src="/images/agent-ai-01.png" alt="Agent AI WiseB2B w sklepie B2B: okno „Witaj w Agencie AI”" loading="lazy" />
+        <img class="agent-ai-mockup-img" src="/images/agent-ai-01.webp" width="1526" height="757" srcset="/images/agent-ai-01-800.webp 800w, /images/agent-ai-01.webp 1526w" sizes="(max-width: 480px) 100vw, 1526px" alt="Agent AI WiseB2B w sklepie B2B: okno „Witaj w Agencie AI”" loading="lazy" />
       </div>
       <div class="agent-ai-showcase__text">
         <div class="agent-ai-showcase__block">

@@ -2,10 +2,54 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+
+// Mapa strony: lastmod to prawdziwa data ostatniej zmiany strony, nie data builda.
+// Artykuły: dateModified (albo date) z frontmattera. Pozostałe strony: data ostatniego commita
+// pliku strony i danych, z których korzysta. Bez gita (albo dla nowego pliku) lastmod pomijamy.
+const SITE = 'https://wiseb2b.eu';
+/** Dodatkowe źródła treści strony (poza jej plikiem .astro). */
+const SITEMAP_DEPS = {
+  '/': ['src/data/firma.ts'],
+  '/funkcje/': ['src/content/funkcjonalnosci'],
+  '/plany-wiseb2b/': ['src/content/obszary', 'src/data/ceny.ts'],
+  '/partnerzy-wdrozeniowi/': ['src/content/partnerzy'],
+  '/wdrozenia/': ['src/content/case-study'],
+  '/baza-wiedzy/': ['src/content/baza-wiedzy'],
+};
+function gitDate(paths) {
+  const existing = paths.filter((p) => existsSync(p));
+  if (!existing.length) return undefined;
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...existing], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return out ? new Date(out).toISOString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+function frontmatterDate(file) {
+  if (!existsSync(file)) return undefined;
+  const fm = readFileSync(file, 'utf8').split(/^---\s*$/m)[1] || '';
+  const get = (key) => fm.match(new RegExp('^' + key + ':\\s*"?(\\d{4}-\\d{2}-\\d{2})', 'm'))?.[1];
+  return get('dateModified') || get('date');
+}
+function pageLastmod(url) {
+  const route = new URL(url).pathname;
+  const slug = route.replace(/^\/|\/$/g, '');
+  const article = slug.match(/^baza-wiedzy\/(.+)$/);
+  if (article) return frontmatterDate(`src/content/baza-wiedzy/${article[1]}.md`);
+  const study = slug.match(/^case-study\/(.+)$/);
+  if (study) return gitDate([`src/content/case-study/${study[1]}.md`]);
+  const page = slug === '' ? 'src/pages/index.astro' : [`src/pages/${slug}.astro`, `src/pages/${slug}/index.astro`].find((p) => existsSync(p));
+  return gitDate([page, ...(SITEMAP_DEPS[route] || [])].filter(Boolean));
+}
+// Strony z noindex nie trafiają do mapy (lista musi zgadzać się z atrybutem noindex w plikach stron).
+const SITEMAP_EXCLUDE = ['/prezentacja-produktowa/', '/fundusze-europejskie/', '/polityka-prywatnosci/'];
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://wiseb2b.eu',
+  site: SITE,
   trailingSlash: 'always',
   output: 'server',
   // Domeny, pod którymi działa serwer (za Caddy). Bez tego Astro odrzuca POST formularzy jako cross-site.
@@ -45,11 +89,11 @@ export default defineConfig({
     '/case-study-vmp/': { status: 301, destination: '/case-study/vmp/' }
   },
   integrations: [sitemap({
-    filter: (page) =>
-      !page.includes('/prezentacja-produktowa/') &&
-      !page.includes('/fundusze-europejskie/'),
+    filter: (page) => !SITEMAP_EXCLUDE.some((p) => page.includes(p)),
     serialize(item) {
-      item.lastmod = new Date().toISOString();
+      const lastmod = pageLastmod(item.url);
+      if (lastmod) item.lastmod = lastmod;
+      else delete item.lastmod;
       return item;
     },
   })],

@@ -3,6 +3,7 @@ export const prerender = true;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { getCollection } from 'astro:content';
+import { webp } from '../../lib/images';
 
 // Tekst: .knowledge/teksty/baza-wiedzy.md (Figma 160:3209).
 const articles = (await getCollection('baza-wiedzy'))
@@ -46,7 +47,7 @@ const fmtDate = (d: string) => d.split('-').reverse().join('.');
           <div class="bw-grid">
             {articles.map((article) => (
               <a class="bw-card kv-card kv-card--flush kv-card--dark lm-observer kv-on-dark" href={`/baza-wiedzy/${article.id}/`} data-category={catSlug(article.data.category)}>
-                <img loading="lazy" width="632" height="421" src={article.data.image} class="bw-card__img" alt="" />
+                <img loading="lazy" width="632" height="421" src={webp(article.data.image)} class="bw-card__img" alt="" />
                 <span class="bw-card__cat kv-micro">{catLabel(article.data.category)}</span>
                 <span class="bw-card__date kv-micro"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>
                 <h2 class="bw-card__title kv-title">{article.data.title}</h2>

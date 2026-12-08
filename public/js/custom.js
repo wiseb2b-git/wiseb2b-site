@@ -106,6 +106,9 @@ believeBoxAll.forEach((desc) => {
     });
 
 
+// Karuzele ze starego motywu (.myCaseStudy, .myCategory, .myPosts). Swiper ładuje się tylko na stronach
+// z karuzelą (BaseLayout, prop swiper), więc bez niego ten blok pomijamy.
+if (typeof Swiper !== "undefined") {
 //swiper case study
 var swiper = new Swiper(".myCaseStudy", {
     slidesPerView: 1,
@@ -196,6 +199,7 @@ let posts = {
 }
 
 var swiperPost = new Swiper(".myPosts", posts); 
+}
 
 // btn filter category in posts'
 

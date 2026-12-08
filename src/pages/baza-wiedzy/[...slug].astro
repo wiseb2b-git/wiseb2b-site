@@ -3,6 +3,7 @@ export const prerender = true;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import ArticleCards from '../../components/ArticleCards.astro';
+import { webp } from '../../lib/images';
 
 export async function getStaticPaths() {
   const articles = await getCollection('baza-wiedzy');
@@ -68,7 +69,7 @@ const faqItems = extractFaq(article.body || '');
         <!-- Featured image -->
         <div class="single-image">
           <div class="image">
-            <img width="800" height="533" src={image} alt={title} />
+            <img width="800" height="533" src={webp(image)} alt={title} />
           </div>
         </div>
 

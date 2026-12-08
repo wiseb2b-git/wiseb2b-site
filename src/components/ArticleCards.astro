@@ -2,6 +2,7 @@
 // Sekcja „Mogą Cię zainteresować”: jedna karta artykułu dla całego serwisu (bw-card, Figma 160:4016 / 160:5034).
 // Strony podają tylko teksty i listę artykułów; wygląd karty jest w global.css (.bw-card).
 import { getCollection } from 'astro:content';
+import { webp } from '../lib/images';
 
 interface Props {
   slugs?: string[];      // konkretne artykuły w podanej kolejności
@@ -40,7 +41,7 @@ const catLabel = (c: string) => c.charAt(0).toUpperCase() + c.slice(1).toLowerCa
     <div class="bw-grid">
       {articles.map((article) => (
         <a href={`/baza-wiedzy/${article.id}/`} class="bw-card kv-card kv-card--flush kv-card--dark lm-observer kv-on-dark">
-          {article.data.image && <img src={article.data.image} alt="" width="376" height="250" loading="lazy" class="bw-card__img" />}
+          {article.data.image && <img src={webp(article.data.image)} alt="" width="376" height="250" loading="lazy" class="bw-card__img" />}
           <span class="bw-card__cat kv-micro">{catLabel(article.data.category)}</span>
           <span class="bw-card__date kv-micro"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>
           <h3 class="bw-card__title kv-title">{article.data.title}</h3>

@@ -29,6 +29,8 @@ const faq = [
   { q: 'Jak wygląda wdrożenie platformy WiseB2B i ile kosztuje?', a: 'Wdrożenie WiseB2B obejmuje analizę potrzeb, konfigurację platformy, integrację z ERP, migrację danych i szkolenia użytkowników. Zaczyna się od sprintu analitycznego (1&ndash;4 tygodnie), po którym znasz zakres, czas i budżet wdrożenia, a całość trwa zwykle od 2 do 6 miesięcy. Dzięki gotowym modułom i integracjom czas wdrożenia jest znacznie krótszy niż przy dedykowanych rozwiązaniach. Każdy klient otrzymuje środowisko produkcyjne, a w planach Professional i Enterprise także testowe, co pozwala bezpiecznie weryfikować konfigurację przed uruchomieniem. Koszt wdrożenia możesz rozłożyć w subskrypcji: abonament z wdrożeniem to zwykle 50&ndash;100% miesięcznej pensji jednego handlowca.' },
 ];
 const faqSchema = faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g, '').replace(/&ndash;/g, '–') }));
+// Porównanie planów to siatka <div> z rolami ARIA (table, row, columnheader, rowheader, cell), nie <table>:
+// na telefonie wiersz zmienia się w kartę z etykietami planów, czego <table> nie odda bez zmiany wyglądu.
 // Kolekcja obszary trzyma dostępność w polu `starter` (schemat w content.config.ts); na stronie etykieta planu to „Start”.
 const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'optional' ? 'Opcja dodatkowa' : 'Niedostępny';
 ---
@@ -289,22 +291,22 @@ const statusLabel = (st: string) => st === 'included' ? 'W pakiecie' : st === 'o
               </svg>
             </h5>
             <div class="js_element">
-              <div class="modules-table">
-                <div class="modules-table__header">
-                  <div class="modules-table__col modules-table__col--name kv-label">Moduł</div>
-                  <div class="modules-table__col modules-table__col--plan kv-label">Start</div>
-                  <div class="modules-table__col modules-table__col--plan kv-label">Profes&shy;sional</div>
-                  <div class="modules-table__col modules-table__col--plan kv-label">Enter&shy;prise</div>
+              <div class="modules-table" role="table" aria-label={`Porównanie planów, obszar: ${obszar.data.title}`}>
+                <div class="modules-table__header" role="row">
+                  <div class="modules-table__col modules-table__col--name kv-label" role="columnheader">Moduł</div>
+                  <div class="modules-table__col modules-table__col--plan kv-label" role="columnheader">Start</div>
+                  <div class="modules-table__col modules-table__col--plan kv-label" role="columnheader" aria-label="Professional">Profes&shy;sional</div>
+                  <div class="modules-table__col modules-table__col--plan kv-label" role="columnheader" aria-label="Enterprise">Enter&shy;prise</div>
                 </div>
                 {obszar.data.modules.map((mod) => (
-                <div class="modules-table__row">
-                  <div class="modules-table__col modules-table__col--name">
+                <div class="modules-table__row" role="row">
+                  <div class="modules-table__col modules-table__col--name" role="rowheader">
                     <strong class="kv-text kv-bold kv-strong">{mod.name}</strong>
                     <span class="modules-table__desc kv-small">{mod.description}</span>
                   </div>
-                  <div class="modules-table__col modules-table__col--plan"><span class={`plan-icon plan-icon--${mod.starter}`} title={statusLabel(mod.starter)}></span></div>
-                  <div class="modules-table__col modules-table__col--plan"><span class={`plan-icon plan-icon--${mod.professional}`} title={statusLabel(mod.professional)}></span></div>
-                  <div class="modules-table__col modules-table__col--plan"><span class={`plan-icon plan-icon--${mod.enterprise}`} title={statusLabel(mod.enterprise)}></span></div>
+                  <div class="modules-table__col modules-table__col--plan" role="cell"><span class={`plan-icon plan-icon--${mod.starter}`} role="img" aria-label={`Start: ${statusLabel(mod.starter)}`} title={statusLabel(mod.starter)}></span></div>
+                  <div class="modules-table__col modules-table__col--plan" role="cell"><span class={`plan-icon plan-icon--${mod.professional}`} role="img" aria-label={`Professional: ${statusLabel(mod.professional)}`} title={statusLabel(mod.professional)}></span></div>
+                  <div class="modules-table__col modules-table__col--plan" role="cell"><span class={`plan-icon plan-icon--${mod.enterprise}`} role="img" aria-label={`Enterprise: ${statusLabel(mod.enterprise)}`} title={statusLabel(mod.enterprise)}></span></div>
                 </div>
                 ))}
               </div>

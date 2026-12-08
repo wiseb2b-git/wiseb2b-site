@@ -3,6 +3,7 @@ export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCards from '../components/ArticleCards.astro';
 import CtaBlock from '../components/CtaBlock.astro';
+import { DEFINICJA_WISEB2B } from '../data/firma';
 
 ---
 
@@ -389,6 +390,20 @@ import CtaBlock from '../components/CtaBlock.astro';
       });
     });
   </script>
+
+  <!-- CZYM JEST WISEB2B: zdanie definiujące (P51, 2026-12-08). Tekst w src/data/firma.ts, ten sam co w llms.txt i Organization. -->
+  <section class="hp-about kv-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="hp-about__panel kv-panel kv-panel--narrow lm-observer">
+            <h2 class="kv-h3">Czym jest WiseB2B?</h2>
+            <p class="kv-text">{DEFINICJA_WISEB2B}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- BLOG -->
   <ArticleCards title="Mogą Cię zainteresować" subtitle="Artykuły o eCommerce B2B i platformie WiseB2B" buttonLabel="Wszystkie artykuły" limit={4} />

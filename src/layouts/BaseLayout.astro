@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBar from '../components/CookieBar.astro';
 import { CENY_PLANOW } from '../data/ceny';
-import { FIRMA } from '../data/firma';
+import { FIRMA, DEFINICJA_WISEB2B } from '../data/firma';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -117,7 +117,8 @@ const graph: any[] = [
     "name": FIRMA.nazwa,
     "legalName": FIRMA.nazwaPrawna,
     "url": siteUrl + "/",
-    "description": "Platforma Commerce B2B dla dystrybutorów i producentów. W jednym środowisku łączy samoobsługę klienta, Panel Handlowca i agentów AI.",
+    "description": DEFINICJA_WISEB2B,
+    "foundingDate": FIRMA.dataZalozenia,
     "logo": {
       "@type": "ImageObject",
       "url": siteUrl + "/svg/logo-wiseb2b_black.svg",

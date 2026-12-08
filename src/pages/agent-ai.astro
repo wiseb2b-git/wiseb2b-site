@@ -17,9 +17,19 @@ const I = {
   sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   code: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
 };
+
+// FAQ: tekst z copy decku (.knowledge/teksty/agent-ai.md), zatwierdzony przez CEO 2026-12-08. Z tej tablicy powstają też dane FAQPage.
+const faq = [
+  { q: 'Co potrafi agent AI w platformie B2B WiseB2B?', a: 'Agent AI w WiseB2B wykonuje operacje w platformie za użytkownika, na jego danych i z jego uprawnieniami. Pracują trzej agenci. Agent Klienta wyszukuje produkty, składa koszyk i sprawdza status zamówienia. Agent Handlowca przygotowuje oferty i podpowiada kolejne kroki. Agent Administratora wykonuje operacje masowe, np. zmianę cennika dla grupy produktów. Wszyscy pracują na cennikach, stanach magazynowych i warunkach handlowych z ERP.' },
+  { q: 'Czy AI może zamienić zamówienie z maila albo Excela w koszyk?', a: 'Tak, tak działa Email-2-Cart w WiseB2B. Klient wkleja treść maila albo dodaje załącznik w PDF-ie lub Excelu, a Agent Klienta rozpoznaje indeksy, nawet przy błędnych nazwach, i tworzy gotowy koszyk na cenach i warunkach tego klienta. Pozycji nie trzeba przepisywać ręcznie. VMP Group po przejściu na WiseB2B ma o 45% mniej zapytań do BOK; to wynik całej platformy, nie samego Agenta.' },
+  { q: 'Czy agent AI w sklepie B2B sam złoży zamówienie?', a: 'Tak, jeśli klient mu to zleci. Agent Klienta może przygotować zamówienie i zostawić je klientowi do zatwierdzenia albo, na jego polecenie, złożyć je sam. Potrafi też wszystko inne, co klient robi w sklepie: dodaje produkty do koszyka, porównuje je, korzysta z list zakupowych i sprawdza stan realizacji zamówienia. Przy kompletacji doradza: klient precyzuje wymagania, np. „tylko akumulatorowe” albo „zestaw od jednego producenta”, a Agent przygotowuje zestawienie w tabeli.' },
+  { q: 'Czy agent AI ma dostęp do wszystkich danych mojej firmy?', a: 'Nie. Agent AI ma dostęp tylko do tych danych i operacji, które może wykonać użytkownik, w którego imieniu działa. Korzysta z tych samych metod co interfejs aplikacji i realizuje operacje, symulując działanie tego użytkownika. Agent pracujący dla klienta widzi więc ceny, stany i warunki tego klienta, a Agent Administratora działa w granicach uprawnień administratora.' },
+  { q: 'Jak AI pomaga handlowcom w sprzedaży B2B?', a: 'Agent Handlowca przygotowuje ofertę na podstawie zapytania, które klient przysłał mailem lub wiadomością. Rano podpowiada handlowcowi, czym się dziś zająć, a w trakcie sprawy proponuje kolejne kroki. Pracuje na tych samych cenach i warunkach co sklep i Panel Handlowca. Handlowiec spędza mniej czasu na przepisywaniu zapytań, a więcej na rozmowach z klientami.' },
+  { q: 'Czy AI napisze opisy produktów i tłumaczenia w sklepie B2B?', a: 'Tak, służy do tego automatyzacja generowania AI w WiseB2B. Dla każdego pola dowolnego elementu systemu ustawiasz schemat, według którego AI generuje wartość: opis produktu, tytuł, meta opis SEO albo tłumaczenie. Przy katalogu z tysiącami indeksów dział produktu sprawdza gotowe teksty, zamiast pisać je od zera. Cenniki, promocje i kategorie zmienia masowo Agent Administratora.' },
+];
 ---
 
-<BaseLayout title="Agent AI w eCommerce B2B: Email-2-Cart i trzech agentów" description="Agent Klienta składa koszyk z maila, PDF-a lub Excela. Agent Handlowca przygotowuje oferty, a Agent Administratora wykonuje operacje masowe. Zobacz na demo.">
+<BaseLayout title="Agent AI w eCommerce B2B: Email-2-Cart i trzech agentów" description="Agent Klienta składa koszyk z maila, PDF-a lub Excela. Agent Handlowca przygotowuje oferty, a Agent Administratora wykonuje operacje masowe. Zobacz na demo." faq={faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g, '') }))}>
 
 <!-- S1: Hero -->
 <div class="agent-ai-hero kv-on-dark">
@@ -225,6 +235,35 @@ const I = {
     </div>
   </div>
 </div>
+
+<!-- FAQ -->
+<section class="questions kv-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="questions__items kv-panel kv-panel--narrow">
+          <div class="questions__wrapper">
+            <h2 class="kv-h3">Najczęściej zadawane pytania</h2>
+          </div>
+          {faq.map(f => (
+            <div class="item">
+              <h3 class="kv-title">{f.q}</h3>
+              <p class="kv-text" set:html={f.a} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.questions__items .item h3').forEach(h2 => {
+  h2.addEventListener('click', () => {
+    h2.closest('.item').classList.toggle('show');
+  });
+});
+</script>
 
 <!-- S8: Ekspert -->
 <section class="call-expert kv-section">

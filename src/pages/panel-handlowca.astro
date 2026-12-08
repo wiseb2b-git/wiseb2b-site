@@ -33,9 +33,19 @@ const benefits = [
   { t: 'Automatyzacje', d: 'Automatyzacja rutynowych działań i&nbsp;ergonomia codziennego użycia uwolnią 20&ndash;30% czasu handlowca na budowanie relacji. U&nbsp;dystrybutora części do maszyn rolniczych 42% zamówień przechodzi bez weryfikacji handlowca. Handlowcy sprzedają, zamiast przepisywać maile.' },
   { t: 'Profil klienta', d: 'Profil klienta z&nbsp;kontekstem eCommerce pokazuje aktywności na witrynie, czym klient jest zainteresowany i&nbsp;jakich zakupów nie dokonał.' },
 ];
+
+// FAQ: tekst z copy decku (.knowledge/teksty/panel-handlowca.md), zatwierdzony przez CEO 2026-12-08. Z tej tablicy powstają też dane FAQPage.
+const faq = [
+  { q: 'Czym jest Panel Handlowca w platformie B2B?', a: 'Panel Handlowca to Sales CRM wbudowany w platformę eCommerce B2B WiseB2B. Handlowiec pracuje w nim na tych samych cenach, warunkach i stanach z ERP, które klient widzi w sklepie. Panel ma osiem obszarów pracy: kalendarz i zadania, ofertowanie i negocjacje, sprawy handlowe, obsługę zamówień, komunikację z klientem, opiekę nad klientem, dashboard oraz profil klienta 360°.' },
+  { q: 'Czy przy sklepie B2B potrzebuję osobnego CRM dla handlowców?', a: 'Nie, Panel Handlowca zastępuje osobny CRM w pracy handlowca B2B. Oferty, sprawy handlowe z lejkami sprzedażowymi, zadania, kalendarz i historia kontaktu z klientem są w tej samej platformie co sklep. Firma ma jeden system mniej do integrowania z ERP, mniej licencji i szkoleń, a handlowiec nie przełącza się między CRM, mailem i ERP-em.' },
+  { q: 'Czy handlowiec może złożyć zamówienie za klienta w sklepie B2B?', a: 'Tak. Gdy klient dzwoni zamiast zamówić sam, handlowiec loguje się na jego konto i składa zamówienie w sklepie z cennikiem i warunkami handlowymi tego klienta. W Panelu Handlowca może też edytować zamówienia już złożone, zgodnie z zasadami Twojego ERP. Zamówienie trafia do ERP tą samą drogą, co zamówienie złożone przez klienta.' },
+  { q: 'Jak wychwycić klienta B2B, który zaczyna kupować mniej?', a: 'Panel Handlowca wskazuje takich klientów sam. Ustawiasz polityki monitoringu, np. spadek zakupów albo brak aktywności, a handlowiec dostaje alert, zanim klient odejdzie do konkurencji. W profilu klienta 360° widzi jego zakupy online i offline, częstotliwość zamówień, aktywność na witrynie i produkty, którymi klient się interesował, ale ich nie kupił.' },
+  { q: 'Jak szybko handlowiec przygotuje ofertę dla klienta B2B?', a: 'Ofertę tworzy w kilka minut, z poziomu karty klienta. Ma w niej dane kontaktowe, warunki handlowe, historię zakupów i listę produktów, więc nie szuka informacji w trzech systemach. Klient widzi ofertę w swoim panelu i może ją od razu zaakceptować. Zapytanie przysłane przez klienta mailem lub wiadomością może zamienić w ofertę Agent Handlowca.' },
+  { q: 'Ile czasu handlowca można odzyskać dzięki Panelowi Handlowca?', a: 'Panel Handlowca może uwolnić nawet 20 do 30% czasu handlowca, czyli mniej więcej tyle, ile dziś zajmuje mu obsługa transakcyjna. Pomagają w tym automatyzacja rutynowych działań i ergonomia codziennego użycia, a odzyskany czas handlowiec może przeznaczyć na budowanie relacji. U dystrybutora części do maszyn rolniczych 42% zamówień przechodzi przez platformę bez weryfikacji handlowca, bo platforma sama wycenia dostawę gabarytów, szkła i opon.' },
+];
 ---
 
-<BaseLayout title="Panel Handlowca: Sales CRM wbudowany w eCommerce B2B" description="Panel Handlowca WiseB2B to 8 obszarów pracy handlowca w platformie eCommerce B2B: oferty, sprawy, zamówienia i karta klienta 360°, bez osobnego CRM.">
+<BaseLayout title="Panel Handlowca: Sales CRM wbudowany w eCommerce B2B" description="Panel Handlowca WiseB2B to 8 obszarów pracy handlowca w platformie eCommerce B2B: oferty, sprawy, zamówienia i karta klienta 360°, bez osobnego CRM." faq={faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g, '') }))}>
 
 <!-- S1: Hero -->
 <div class="ph-hero kv-on-dark">
@@ -170,6 +180,35 @@ const benefits = [
     </div>
   </div>
 </div>
+
+<!-- FAQ -->
+<section class="questions kv-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="questions__items kv-panel kv-panel--narrow">
+          <div class="questions__wrapper">
+            <h2 class="kv-h3">Najczęściej zadawane pytania</h2>
+          </div>
+          {faq.map(f => (
+            <div class="item">
+              <h3 class="kv-title">{f.q}</h3>
+              <p class="kv-text" set:html={f.a} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.questions__items .item h3').forEach(h2 => {
+  h2.addEventListener('click', () => {
+    h2.closest('.item').classList.toggle('show');
+  });
+});
+</script>
 
 <!-- S6: Ekspert -->
 <section class="call-expert kv-section">

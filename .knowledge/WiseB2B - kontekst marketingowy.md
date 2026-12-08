@@ -153,7 +153,7 @@ W komunikacji zewnętrznej nie rozstrzygamy ścieżki: mówimy „sprawdzona met
 **Key differentiators:**
 - **B2B-first:** 37 modułów w 13 obszarach w standardzie; warunki z ERP 1:1 (cenniki z hierarchią, ceny per magazyn/opakowanie/próg, kredyt kupiecki, sub-konta, akceptacje, MPK, miejsca odbioru).
 - **Commerce Platform:** eCommerce + Panel Handlowca w jednym środowisku, bez osobnego CRM.
-- **AI-Native, agenci wykonujący operacje:** Agent Klienta (Email-2-Cart, kompletacja z doradztwem), Agent Handlowca (oferty z otrzymanych komunikatów, „czym się dziś zająć”, kolejne kroki), Agent Administratora (operacje masowe), automatyzacja generowania AI (opisy, SEO, tłumaczenia), DevStudio (pluginy tworzone z AI).
+- **AI-Native, agenci wykonujący operacje:** Agent Klienta (Email-2-Cart, kompletacja z doradztwem; może przygotować zamówienie do zatwierdzenia przez klienta albo, na jego polecenie, złożyć je sam: potwierdzone przez CEO 2026-12-08), Agent Handlowca (oferty z otrzymanych komunikatów, „czym się dziś zająć”, kolejne kroki), Agent Administratora (operacje masowe), automatyzacja generowania AI (opisy, SEO, tłumaczenia), DevStudio (pluginy tworzone z AI).
 - **Client API:** klienci integrują swoje systemy zakupowe z platformą sprzedawcy (marka deklaruje to jako unikalne).
 - **Niezależność:** kod źródłowy, OnPremise / chmura publiczna, brak GMV, Customization Studio, Sieć Partnerów.
 - **Gwarancja zgodności prawnej:** GPSR, RODO, Omnibus, SUP, wymogi fakturowania po stronie WiseB2B.

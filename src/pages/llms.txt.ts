@@ -1,6 +1,7 @@
 // llms.txt generowany przy buildzie, żeby ceny brać z src/data/ceny.ts (jedno miejsce na ceny).
 import type { APIRoute } from 'astro';
 import { CENY_PLANOW, formatCena } from '../data/ceny';
+import { DEFINICJA_WISEB2B } from '../data/firma';
 
 export const prerender = true;
 
@@ -8,7 +9,7 @@ const plany = Object.values(CENY_PLANOW).map((p) => `${p.nazwa} od ${formatCena(
 
 const tresc = `# WiseB2B
 
-> WiseB2B to platforma Commerce B2B dla dystrybutorów, hurtowni i producentów. W jednym środowisku łączy sklep eCommerce B2B, Panel Handlowca (Sales CRM) i agentów AI, działających na danych z ERP. Dostępna w chmurze (WiseB2B Cloud) oraz OnPremise z dostępem do kodu źródłowego. Producent: WiseB2B Sp. z o.o., Wrocław.
+> ${DEFINICJA_WISEB2B} Producent: WiseB2B Sp. z o.o., Wrocław.
 
 ## Główne elementy platformy
 

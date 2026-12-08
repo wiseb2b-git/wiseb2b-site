@@ -658,7 +658,8 @@ section {
   margin-bottom: 0 !important;
 }
 .questions__items .item.show p {
-  max-height: 300px;
+  /* Zapas na długie odpowiedzi w telefonie: przy 300px odpowiedzi powyżej ok. 11 wierszy były ucinane (2026-12-08). */
+  max-height: 1200px;
   opacity: 1;
   margin-top: 14px !important;
   margin-bottom: -7px !important;
@@ -2923,6 +2924,13 @@ button[aria-busy="true"] {
 }
 @media (max-width: 575px) {
   .box-posts--4col { grid-template-columns: 1fr; }
+}
+
+/* --- Strona główna: blok „Czym jest WiseB2B?” (tylko układ, wygląd z kv-panel--narrow) --- */
+.hp-about__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 /* --- questions (FAQ) section wrapper --- */

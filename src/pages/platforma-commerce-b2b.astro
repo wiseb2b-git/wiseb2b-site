@@ -157,7 +157,7 @@ const faqSchema = faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g,
         <div class="col-lg-10 offset-lg-1 col-xl-8 offset-xl-2 p-xl-0">
           <div class="functions-box-white-bg__wrap">
             <h2 class="lm-observer kv-h2" style="text-align:center;">
-              Co więcej w <img src="/svg/logo-wiseb2b.svg" alt="WiseB2B" style="height:1em; width:auto; display:inline-block; vertical-align:middle; position:relative; top:-0.05em;" />?
+              Co więcej w <span class="sr-only">WiseB2B</span><img src="/svg/logo-wiseb2b.svg" alt="" aria-hidden="true" style="height:1em; width:auto; display:inline-block; vertical-align:middle; position:relative; top:-0.05em;" />?
             </h2>
           </div>
           <div class="wise-more-table">
@@ -390,11 +390,11 @@ const faqSchema = faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g,
         <div class="col-12">
           <div class="questions__items kv-panel kv-panel--narrow">
             <div class="questions__wrapper">
-            <h3 class="kv-h3">Najczęściej zadawane pytania</h3>
+            <h2 class="kv-h3">Najczęściej zadawane pytania</h2>
           </div>
             {faq.map(f => (
               <div class="item">
-                <h2 class="kv-title">{f.q}</h2>
+                <h3 class="kv-title">{f.q}</h3>
                 <p class="kv-text" set:html={f.a} />
               </div>
             ))}
@@ -425,7 +425,7 @@ const faqSchema = faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g,
 <CtaBlock />
 
 <script>
-document.querySelectorAll('.questions__items .item h2').forEach(h => {
+document.querySelectorAll('.questions__items .item h3').forEach(h => {
   h.addEventListener('click', () => {
     h.closest('.item').classList.toggle('show');
   });

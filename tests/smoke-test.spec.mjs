@@ -102,7 +102,7 @@ test('FAQ accordion works on dla-dystrybutorow', async ({ page }) => {
   const faqItem = page.locator('.questions__items .item').first();
   const wasHidden = !(await faqItem.evaluate(el => el.classList.contains('show')));
   expect(wasHidden).toBe(true);
-  await faqItem.locator('h2').click();
+  await faqItem.locator('h3').click();
   const isShown = await faqItem.evaluate(el => el.classList.contains('show'));
   expect(isShown).toBe(true);
 });
@@ -110,7 +110,7 @@ test('FAQ accordion works on dla-dystrybutorow', async ({ page }) => {
 test('FAQ accordion works on dla-producentow', async ({ page }) => {
   await page.goto(BASE + '/dla-producentow/', { waitUntil: 'load' });
   const faqItem = page.locator('.questions__items .item').first();
-  await faqItem.locator('h2').click();
+  await faqItem.locator('h3').click();
   const isShown = await faqItem.evaluate(el => el.classList.contains('show'));
   expect(isShown).toBe(true);
 });

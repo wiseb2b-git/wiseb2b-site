@@ -17,7 +17,9 @@ const { Content } = await render(article);
 const { title, seoTitle, description, image, category, date, dateModified, author, authorJob, authorImage, authorBio } = article.data;
 
 
-const formattedDate = new Date(date).toLocaleDateString('pl-PL', { year: 'numeric', month: 'long', day: 'numeric' });
+// Daty z frontmattera (RRRR-MM-DD) pokazujemy jako dd.mm.rrrr. Bez obiektu Date, żeby strefa czasowa nie przesunęła dnia.
+const formatDate = (iso: string) => iso.slice(0, 10).split('-').reverse().join('.');
+const updated = dateModified && dateModified.slice(0, 10) !== date.slice(0, 10) ? dateModified : undefined;
 
 function extractFaq(body: string): Array<{question: string; answer: string}> {
   const faqSection = body.split(/^## Najcz[eę]stsze pytania/m)[1];
@@ -45,8 +47,14 @@ const faqItems = extractFaq(article.body || '');
       )}
       <span class="single-hero__meta-pill kv-label">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v2H5a2 2 0 0 0-2 2v2h18V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM3 10v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10H3z"/></svg>
-        {formattedDate}
+        <span>Opublikowano <time datetime={date}>{formatDate(date)}</time></span>
       </span>
+      {updated && (
+        <span class="single-hero__meta-pill kv-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5.46 5.32A9.95 9.95 0 0 1 12 2.9c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 18.42 2 12.9h2a8 8 0 1 0 2.84-6.11L9 8.9H3V2.9l2.46 2.42zM13 7.9v4.59l3.2 3.2-1.42 1.41L11 13.31V7.9h2z"/></svg>
+          <span>Aktualizacja <time datetime={updated}>{formatDate(updated)}</time></span>
+        </span>
+      )}
     </div>
     <h1 class="single-hero__title lm-observer kv-h1">{title}</h1>
   </div>

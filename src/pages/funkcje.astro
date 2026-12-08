@@ -246,11 +246,11 @@ const faq = [
       <div class="col-12">
         <div class="questions__items kv-panel kv-panel--narrow">
             <div class="questions__wrapper">
-          <h3 class="kv-h3">Najczęściej zadawane pytania</h3>
+          <h2 class="kv-h3">Najczęściej zadawane pytania</h2>
         </div>
           {faq.map(f => (
             <div class="item">
-              <h2 class="kv-title">{f.q}</h2>
+              <h3 class="kv-title">{f.q}</h3>
               <p class="kv-text" set:html={f.a} />
             </div>
           ))}
@@ -324,7 +324,7 @@ const faq = [
 })();
 </script>
 <script>
-document.querySelectorAll('.questions__items .item h2').forEach(h2 => {
+document.querySelectorAll('.questions__items .item h3').forEach(h2 => {
   h2.addEventListener('click', () => {
     h2.closest('.item').classList.toggle('show');
   });

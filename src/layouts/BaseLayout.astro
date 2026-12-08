@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBar from '../components/CookieBar.astro';
 import { CENY_PLANOW } from '../data/ceny';
+import { FIRMA } from '../data/firma';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -113,24 +114,41 @@ const graph: any[] = [
   {
     "@type": "Organization",
     "@id": siteUrl + "/#organization",
-    "name": "WiseB2B",
-    "legalName": "WiseB2B Sp. z o.o.",
+    "name": FIRMA.nazwa,
+    "legalName": FIRMA.nazwaPrawna,
     "url": siteUrl + "/",
     "description": "Platforma Commerce B2B dla dystrybutorów i producentów. W jednym środowisku łączy samoobsługę klienta, Panel Handlowca i agentów AI.",
     "logo": {
       "@type": "ImageObject",
       "url": siteUrl + "/svg/logo-wiseb2b_black.svg",
     },
+    // Dane rejestrowe z src/data/firma.ts (te same co w stopce).
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": FIRMA.ulica,
+      "postalCode": FIRMA.kodPocztowy,
+      "addressLocality": FIRMA.miasto,
+      "addressCountry": FIRMA.kraj,
+    },
+    "taxID": FIRMA.nip,
+    "identifier": [
+      { "@type": "PropertyValue", "propertyID": "KRS", "value": FIRMA.krs },
+      { "@type": "PropertyValue", "propertyID": "REGON", "value": FIRMA.regon },
+      { "@type": "PropertyValue", "propertyID": "NIP", "value": FIRMA.nip },
+    ],
+    "email": FIRMA.email,
+    "telephone": FIRMA.telefon,
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "sales",
-      "telephone": "+48717847933",
+      "telephone": FIRMA.telefon,
+      "email": FIRMA.email,
       "url": siteUrl + "/zamow-demo/",
-      "availableLanguage": "Polish",
+      "availableLanguage": ["Polish"],
     },
     "sameAs": [
-      "https://www.linkedin.com/company/wiseb2b/",
-      "https://www.facebook.com/wiseb2b",
+      FIRMA.linkedin,
+      FIRMA.facebook,
     ],
   },
   {

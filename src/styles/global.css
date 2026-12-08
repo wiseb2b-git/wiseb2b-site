@@ -632,7 +632,7 @@ section {
 }
 
 /* === FAQ accordion === */
-.questions__items .item h2:after {
+.questions__items .item h3:after {
   background-image: none !important;
   content: "+" !important;
   font-size: 28px;
@@ -644,7 +644,7 @@ section {
   line-height: 1;
   transition: transform 0.3s ease;
 }
-.questions__items .item.show h2:after {
+.questions__items .item.show h3:after {
   content: "−" !important;
   background-image: none !important;
 }
@@ -2938,7 +2938,7 @@ button[aria-busy="true"] {
 .questions__items .item:last-child {
   border-bottom: none;
 }
-.questions__items .item h2 {
+.questions__items .item h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -5673,7 +5673,9 @@ p + .page-hero__actions { margin-top: 24px; }
 .ph-benefits--kv .ph-benefits__heading { margin-bottom: 40px; }
 .ph-benefits__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 36px; }
 .ph-benefits--kv .ph-benefit { display: block; }
-.ph-benefits--kv .ph-benefit h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+/* Numer poza nagłówkiem (aria-hidden), żeby tytuł karty był czystym tekstem dla botów i czytników; odstęp 12 px jak .kv-title przed .kv-text */
+.ph-benefits--kv .ph-benefit__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ph-benefits--kv .ph-benefit__head h3 { margin: 0; }
 .ph-benefits--kv .ph-benefit__number { width: 26px; height: 26px; }
 .ph-benefits--kv .ph-benefit p { margin: 0; }
 @media (max-width: 991px) {

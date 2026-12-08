@@ -1,4 +1,5 @@
 ---
+import { FIRMA } from '../data/firma';
 ---
 
 <footer id="footer" class="footer" role="contentinfo">
@@ -10,14 +11,14 @@
         </a>
         <p class="footer__tagline">Precyzyjne dopasowanie do specyfiki Twojego biznesu.</p>
         <div class="footer__socials">
-          <a href="https://www.linkedin.com/company/wiseb2b/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a href={FIRMA.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="48" height="48" rx="8" fill="var(--color-dark-500)"/>
               <path d="M18.3 17.05C18.3 18.17 17.45 19.08 16.11 19.08C14.83 19.08 13.97 18.17 14 17.05C13.97 15.88 14.83 15 16.13 15C17.44 15 18.27 15.88 18.3 17.05ZM14.11 33.73V20.68H18.16V33.73H14.11Z" fill="white"/>
               <path d="M21.41 24.85C21.41 23.22 21.36 21.83 21.31 20.68H24.83L25.02 22.47H25.1C25.63 21.64 26.96 20.39 29.12 20.39C31.79 20.39 33.79 22.15 33.79 25.99V33.73H29.74V26.5C29.74 24.82 29.15 23.67 27.68 23.67C26.56 23.67 25.9 24.45 25.63 25.19C25.52 25.46 25.47 25.83 25.47 26.21V33.73H21.41V24.85Z" fill="white"/>
             </svg>
           </a>
-          <a href="https://www.facebook.com/wiseb2b" target="_blank" rel="noopener" aria-label="Facebook">
+          <a href={FIRMA.facebook} target="_blank" rel="noopener" aria-label="Facebook">
             <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="48" height="48" rx="8" fill="var(--color-dark-500)"/>
               <path d="M28.79 21.37C28.26 21.27 27.54 21.19 27.09 21.19C25.87 21.19 25.79 21.72 25.79 22.57V24.08H28.84L28.58 27.22H25.79V36.75H21.97V27.22H20V24.08H21.97V22.14C21.97 19.49 23.21 18 26.35 18C27.44 18 28.23 18.16 29.27 18.37L28.79 21.37Z" fill="white"/>
@@ -73,13 +74,13 @@
       <div class="footer__col">
         <p class="footer__col-title">Kontakt</p>
         <div class="footer__contact">
-          <a href="tel:+48717847933" class="footer__contact-item">
+          <a href={`tel:${FIRMA.telefon}`} class="footer__contact-item">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.384 17.752a2.108 2.108 0 01-1.53 1.53 12.05 12.05 0 01-5.577.034c-6.201-1.876-9.747-5.422-11.623-11.623a12.05 12.05 0 01.034-5.577A2.108 2.108 0 014.218 .586l2.59.644a1 1 0 01.745.764l.574 3.16a1 1 0 01-.283.884L6.16 7.722a14.97 14.97 0 0010.118 10.118l1.684-1.684a1 1 0 01.884-.283l3.16.574a1 1 0 01.764.745l.644 2.59z"/></svg>
-            +48 71 78 47 933
+            {FIRMA.telefonWidoczny}
           </a>
-          <a href="mailto:kontakt@wiseb2b.eu" class="footer__contact-item">
+          <a href={`mailto:${FIRMA.email}`} class="footer__contact-item">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1zm9.06 8.683L5.648 6.238 4.353 7.762l7.72 6.555 7.581-6.56-1.308-1.513-6.286 5.44z"/></svg>
-            kontakt@wiseb2b.eu
+            {FIRMA.email}
           </a>
         </div>
       </div>
@@ -87,12 +88,12 @@
       <div class="footer__col">
         <p class="footer__col-title">Dane spółki</p>
         <div class="footer__company-data">
-          <p>WiseB2B Sp. z o.o.</p>
-          <p>ul. Legnicka 51-53,</p>
-          <p>54-203 Wrocław</p>
-          <p>NIP: 8982279515</p>
-          <p>Regon: 522441987</p>
-          <p>KRS: 0000979851</p>
+          <p>{FIRMA.nazwaPrawna}</p>
+          <p>{FIRMA.ulica},</p>
+          <p>{FIRMA.kodPocztowy} {FIRMA.miasto}</p>
+          <p>NIP: {FIRMA.nip}</p>
+          <p>Regon: {FIRMA.regon}</p>
+          <p>KRS: {FIRMA.krs}</p>
         </div>
       </div>
     </div>

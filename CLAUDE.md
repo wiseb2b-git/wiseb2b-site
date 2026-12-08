@@ -60,6 +60,7 @@ Co wymaga pracy:
 - GitHub: `https://github.com/wiseb2b-git/wiseb2b-site.git` (publiczne)
 - Hosting: własny serwer z Caddy (HTTPS, reverse proxy po subdomenach). Strona działa jako serwer Node (`@astrojs/node`, tryb standalone, wersja przypięta do 10.0.2 pod Astro 6.0.4). Netlify nieużywany od 2026-11.
 - Formularze (`/api/contact/`) wysyłają maile przez SMTP: zmienne `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`, `MAIL_FROM` w środowisku procesu. Domeny, z których przyjmujemy POST, są w `security.allowedDomains` w `astro.config.mjs` (nowa domena = wpis tam).
+- Antyspam formularzy (od 2026-12-08): honeypot `bot-field`, niewidoczny widget ALTCHA (`src/components/AltchaGuard.astro`, proof of work, bez cookies), wyzwanie z `/api/altcha/`, weryfikacja w `src/lib/altcha.ts` (podpis HMAC, minimum 3 s od wydania wyzwania, jednorazowe rozwiązanie). Klucz w zmiennej `ALTCHA_HMAC_KEY` (bez niej proces używa losowego klucza i ostrzega w logu). Odrzucone zgłoszenie dostaje 200 jak przy honeypocie, a w logu jest linia `Form rejected as spam` z powodem. Każdy nowy formularz do `/api/contact/` musi mieć `<AltchaGuard />` i przed wysyłką `await window.wiseAltcha.ready(form)`.
 - Aktualna strona WP: `https://wiseb2b.eu`
 
 ## Zasoby do pracy (LOKALNE, nie używaj MCP)

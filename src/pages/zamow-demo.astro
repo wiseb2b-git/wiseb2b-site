@@ -2,9 +2,10 @@
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
+import AltchaGuard from '../components/AltchaGuard.astro';
 
 // Tekst: .knowledge/teksty/zamow-demo.md (copy deck CEO), układ: Figma 160:2284.
-// Formularz, popup, pola, akcja /api/contact/ i skrypt bez zmian logiki.
+// Formularz, popup, pola i akcja /api/contact/ jak w WP; antyspam: AltchaGuard (ALTCHA + minimalny czas).
 ---
 
 <BaseLayout title="Zamów demo WiseB2B: pokaz platformy na żywo" description="Zarezerwuj około 60 minut. Pokażemy WiseB2B na żywo, na scenariuszach z Twojej sprzedaży: sklep B2B, Panel Handlowca, Agenta AI i integrację z ERP." webPageType="ContactPage">
@@ -94,6 +95,7 @@ import CtaBlock from '../components/CtaBlock.astro';
   <form id="presentation-form__popup" name="contact" method="POST" action="/api/contact/">
     <input type="hidden" name="form_name" id="presentation-form-name" />
     <p style="display:none;"><label>Nie wypełniaj: <input name="bot-field" /></label></p>
+    <AltchaGuard />
 
     <button type="button" class="presentation-form__close" aria-label="Zamknij">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
@@ -185,8 +187,17 @@ import CtaBlock from '../components/CtaBlock.astro';
           valid = false;
         }
 
-        if (valid) {
-          fetch('/api/contact/', { method: 'POST', body: new FormData(form) })
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (valid && !btn?.disabled) {
+          btn?.setAttribute('aria-busy', 'true');
+          if (btn) btn.disabled = true;
+          // Czekamy na rozwiązanie ALTCHA i minimalny czas (AltchaGuard.astro), dopiero potem wysyłamy.
+          const guard = (window as any).wiseAltcha;
+          (guard ? guard.ready(form) : Promise.resolve(true))
+            .then((ok: boolean) => {
+              if (!ok) throw new Error('altcha');
+              return fetch('/api/contact/', { method: 'POST', body: new FormData(form) });
+            })
             .then(r => {
               if (r.ok) {
                 form.querySelector('.form-response__ok').textContent = 'Dziękujemy. Odezwiemy się, żeby ustalić termin spotkania.';
@@ -200,6 +211,11 @@ import CtaBlock from '../components/CtaBlock.astro';
             .catch(() => {
               form.querySelector('.form-response__error').textContent = 'Wystąpił błąd. Spróbuj ponownie później.';
               form.querySelector('.form-response__error').style.display = 'block';
+            })
+            .finally(() => {
+              btn?.removeAttribute('aria-busy');
+              if (btn) btn.disabled = false;
+              guard?.reset(form);
             });
         }
       });

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
+import { rejectReason } from '../../lib/altcha';
 
 export const prerender = false;
 
@@ -19,8 +20,10 @@ export const POST: APIRoute = async ({ request }) => {
     const formName = clean(formData.get('form_name'), 80) || 'Formularz kontaktowy';
     const botField = formData.get('bot-field')?.toString() || '';
 
-    // Honeypot check
-    if (botField) {
+    // Spam (honeypot, ALTCHA, za szybko, token użyty ponownie): udajemy sukces, mail nie wychodzi.
+    const spamReason = botField ? 'honeypot filled' : await rejectReason(formData.get('altcha')?.toString() || '');
+    if (spamReason) {
+      console.log(`Form rejected as spam (${formName}): ${spamReason}`);
       return new Response(JSON.stringify({ ok: true }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },

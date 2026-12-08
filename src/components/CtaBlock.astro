@@ -1,4 +1,6 @@
 ---
+import AltchaGuard from './AltchaGuard.astro';
+
 interface Props {
   showPresentation?: boolean;
   presentationTriggersPopup?: boolean;
@@ -38,6 +40,7 @@ const { showPresentation = false, presentationTriggersPopup = false } = Astro.pr
           <span>Akceptuję <a href="/polityka-prywatnosci/">politykę prywatności</a></span>
         </label>
         <input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off" />
+        <AltchaGuard />
       </form>
       <p class="cta-newsletter__success" style="display:none">Dziękujemy za zapisanie się!</p>
     </div>
@@ -48,15 +51,31 @@ const { showPresentation = false, presentationTriggersPopup = false } = Astro.pr
 document.querySelectorAll('[data-form="newsletter"]').forEach(function(form) {
   form.addEventListener('submit', function(e) {
     e.preventDefault();
-    var fd = new FormData(this);
-    fd.append('form_name', 'Newsletter');
-    fetch('/api/contact/', { method: 'POST', body: fd })
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    // Czekamy na rozwiązanie ALTCHA i minimalny czas (AltchaGuard.astro), dopiero potem wysyłamy.
+    var guard = window.wiseAltcha;
+    (guard ? guard.ready(form) : Promise.resolve(true))
+      .then(function(ok) {
+        if (!ok) throw new Error('altcha');
+        var fd = new FormData(form);
+        fd.append('form_name', 'Newsletter');
+        return fetch('/api/contact/', { method: 'POST', body: fd });
+      })
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data.ok) {
           form.style.display = 'none';
           form.parentElement.querySelector('.cta-newsletter__success').style.display = 'block';
         }
+      })
+      .catch(function() {})
+      .finally(function() {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        if (guard) guard.reset(form);
       });
   });
 });

@@ -1390,6 +1390,13 @@ section {
   font-size: 1.8rem;
   color: var(--color-white);
 }
+/* Ochrona antyspamowa ALTCHA (AltchaGuard.astro): działa w tle, nic nie pokazuje */
+.altcha-guard {
+  display: none !important;
+}
+button[aria-busy="true"] {
+  cursor: progress;
+}
 @media (max-width: 767px) {
   .cta-newsletter__inner {
     padding: 32px 20px;

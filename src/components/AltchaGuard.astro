@@ -1,0 +1,113 @@
+---
+// Niewidoczna ochrona formularza przed robotami (ALTCHA, proof of work, bez cookies).
+// Wstawiamy do środka <form>. Widget liczy rozwiązanie w tle przy pierwszym kontakcie z formularzem
+// i dokłada ukryte pole `altcha`. Przed wysyłką formularz woła: await window.wiseAltcha.ready(form).
+// Serwer: src/lib/altcha.ts (podpis, czas od wydania wyzwania, jednorazowość).
+---
+<div class="altcha-guard kv-small" aria-hidden="true">
+  <altcha-widget
+    challenge="/api/altcha/"
+    auto="onfocus"
+    display="invisible"
+    name="altcha"
+    configuration='{"hideFooter":true,"hideLogo":true,"humanInteractionSignature":false,"workers":4}'
+  ></altcha-widget>
+</div>
+
+<script>
+  // Wersja `external`: bez wstrzykiwanych stylów i bez workerów z blob:, worker to osobny plik z naszej domeny.
+  import 'altcha/external';
+  import Pbkdf2Worker from 'altcha/workers/pbkdf2?worker';
+
+  type Widget = HTMLElement & {
+    configure(o: Record<string, unknown>): void;
+    getState(): string;
+    reset(): void;
+    verify(): Promise<unknown>;
+  };
+
+  // Serwer odrzuca zgłoszenie wysłane szybciej niż 3 s od wydania wyzwania; czekamy z zapasem.
+  const MIN_WAIT_MS = 3300;
+  const g = (globalThis as any).$altcha;
+  g.algorithms.set('PBKDF2/SHA-256', () => new Pbkdf2Worker());
+
+  // Moment odebrania wyzwania (serwer wydał je wcześniej), osobno dla każdego widgetu.
+  const challengeAt = new WeakMap<Widget, number>();
+
+  function setup(w: Widget) {
+    w.configure({
+      fetch: (url: RequestInfo, init?: RequestInit) =>
+        fetch(url, init).then((r) => {
+          challengeAt.set(w, performance.now());
+          return r;
+        }),
+    });
+  }
+  document.querySelectorAll<Widget>('altcha-widget').forEach((w) => {
+    if (typeof w.configure === 'function') {
+      try { setup(w); return; } catch { /* jeszcze niezamontowany */ }
+    }
+    w.addEventListener('load', () => setup(w), { once: true });
+  });
+
+  function waitVerified(w: Widget): Promise<boolean> {
+    return new Promise((resolve) => {
+      const done = (ok: boolean) => { w.removeEventListener('statechange', on); clearTimeout(t); resolve(ok); };
+      const on = (e: Event) => {
+        const s = (e as CustomEvent).detail?.state;
+        if (s === 'verified') done(true);
+        else if (s === 'error' || s === 'expired') done(false);
+      };
+      const t = setTimeout(() => done(w.getState() === 'verified'), 60_000);
+      w.addEventListener('statechange', on);
+    });
+  }
+
+  async function ready(form: HTMLFormElement): Promise<boolean> {
+    const w = form.querySelector<Widget>('altcha-widget');
+    if (!w || typeof w.getState !== 'function') return true;
+    for (let attempt = 0; attempt < 2 && w.getState() !== 'verified'; attempt++) {
+      const state = w.getState();
+      if (state !== 'verifying') {
+        if (state !== 'unverified') w.reset();
+        w.verify();
+      }
+      if (!(await waitVerified(w)) && attempt === 1) return false;
+    }
+    const left = MIN_WAIT_MS - (performance.now() - (challengeAt.get(w) ?? 0));
+    if (left > 0) await new Promise((r) => setTimeout(r, left));
+    return w.getState() === 'verified';
+  }
+
+  // Po wysyłce rozwiązanie jest zużyte: kolejna wysyłka dostanie nowe.
+  function reset(form: HTMLFormElement) {
+    const w = form.querySelector<Widget>('altcha-widget');
+    if (w && typeof w.reset === 'function') w.reset();
+  }
+
+  (window as any).wiseAltcha = { ready, reset };
+
+  // W trakcie liczenia ukryty checkbox widgetu jest `required`, więc natywna walidacja blokuje wysyłkę.
+  // Nie gubimy kliknięcia: gdy to jedyne niespełnione pole, czekamy na rozwiązanie i wysyłamy ponownie.
+  const pending = new WeakSet<HTMLFormElement>();
+  document.querySelectorAll<HTMLElement>('.altcha-guard').forEach((guard) => {
+    guard.addEventListener('invalid', (e) => {
+      const cb = e.target as HTMLInputElement;
+      const form = cb.form;
+      if (!form) return;
+      e.preventDefault();
+      const othersInvalid = [...form.elements].some(
+        (el) => !guard.contains(el) && 'validity' in el && !(el as HTMLInputElement).validity.valid,
+      );
+      if (othersInvalid || pending.has(form)) return;
+      pending.add(form);
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      btn?.setAttribute('aria-busy', 'true');
+      ready(form).then((ok) => {
+        pending.delete(form);
+        btn?.removeAttribute('aria-busy');
+        if (ok) form.requestSubmit(btn ?? undefined);
+      });
+    }, true);
+  });
+</script>

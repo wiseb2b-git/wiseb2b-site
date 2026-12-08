@@ -4,6 +4,8 @@ import Footer from '../components/Footer.astro';
 import CookieBar from '../components/CookieBar.astro';
 import { CENY_PLANOW } from '../data/ceny';
 import { FIRMA, DEFINICJA_WISEB2B } from '../data/firma';
+// Kolejność importów = kolejność w jednym pliku CSS: siatka bootstrapa, tokeny, style strony.
+import '../styles/bootstrap-grid.min.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -12,6 +14,17 @@ interface Props {
   description?: string;
   ogImage?: string;
   noindex?: boolean;
+  swiper?: boolean; // strona ma karuzelę Swiper (ładuje swiper-bundle CSS i JS); domyślnie nie
+  heroBg?: boolean; // hero z tłem kv-hero-bg.webp (preload obrazu LCP); domyślnie tak, strona główna i strony bez hero: false
+  video?: { // film na stronie (VideoObject w JSON-LD)
+    name: string;
+    description: string;
+    thumbnailUrl: string;
+    uploadDate: string;
+    embedUrl: string;
+    contentUrl?: string;
+    duration?: string;
+  };
   webPageType?: string;
   breadcrumbName?: string; // nazwa ostatniego okruszka (np. tytuł artykułu); domyślnie z breadcrumbLabels
   article?: {
@@ -42,6 +55,9 @@ const {
   description = 'Platforma Commerce B2B dla dystrybutorów i producentów. Samoobsługa klienta, Panel Handlowca i agenci AI na danych z ERP.',
   ogImage = '/images/wiseb2b-og.png',
   noindex = false,
+  swiper = false,
+  heroBg = true,
+  video,
   webPageType,
   breadcrumbName,
   article,
@@ -119,9 +135,12 @@ const graph: any[] = [
     "url": siteUrl + "/",
     "description": DEFINICJA_WISEB2B,
     "foundingDate": FIRMA.dataZalozenia,
+    // PNG 512 x 512 (Google nie przyjmuje SVG jako logo); plik generuje scripts/generate-brand-assets.mjs.
     "logo": {
       "@type": "ImageObject",
-      "url": siteUrl + "/svg/logo-wiseb2b_black.svg",
+      "url": siteUrl + "/images/logo-wiseb2b-512.png",
+      "width": 512,
+      "height": 512,
     },
     // Dane rejestrowe z src/data/firma.ts (te same co w stopce).
     "address": {
@@ -280,6 +299,22 @@ if (service) {
   });
 }
 
+if (video) {
+  graph.push({
+    "@type": "VideoObject",
+    "@id": canonicalUrl + "#video",
+    "name": video.name,
+    "description": video.description,
+    "thumbnailUrl": video.thumbnailUrl,
+    "uploadDate": video.uploadDate,
+    "embedUrl": video.embedUrl,
+    ...(video.contentUrl ? { "contentUrl": video.contentUrl } : {}),
+    ...(video.duration ? { "duration": video.duration } : {}),
+    "inLanguage": "pl-PL",
+    "publisher": { "@id": siteUrl + "/#organization" },
+  });
+}
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": graph,
@@ -345,14 +380,14 @@ const jsonLd = {
       })();
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Font Manrope z własnego serwera (public/fonts, zmienny 400-800, latin + latin-ext); @font-face w global.css -->
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    {heroBg && <link rel="preload" as="image" href="/images/kv-hero-bg.webp" type="image/webp" fetchpriority="high" />}
     <link rel="icon" type="image/png" href="/favicon-150.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon-300.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/favicon-300.png" />
-    <link rel="stylesheet" href="/css/bootstrap-grid.min.css" />
-    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    {swiper && <link rel="stylesheet" href="/css/swiper-bundle.min.css" />}
     <title>{fullTitle}</title>
   </head>
   <body>
@@ -377,7 +412,7 @@ const jsonLd = {
         lmObserver.observe(el);
       });
     </script>
-    <script defer src="/js/swiper-bundle.min.js"></script>
-    <script defer src="/js/custom.js"></script>
+    {swiper && <script defer src="/js/swiper-bundle.min.js"></script>}
+    <script defer src="/js/custom.js?v=2"></script>
   </body>
 </html>

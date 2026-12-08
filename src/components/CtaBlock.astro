@@ -32,14 +32,14 @@ const { showPresentation = false, presentationTriggersPopup = false } = Astro.pr
       <h3 class="cta-newsletter__title kv-h3">Bądź na bieżąco z nowościami <br>eCommerce i WiseB2B</h3>
       <form class="cta-newsletter__form" data-form="newsletter">
         <div class="cta-newsletter__row">
-          <input type="email" name="email" placeholder="E-mail..." aria-label="Adres e-mail do newslettera" autocomplete="email" required class="cta-newsletter__input" />
+          <input type="email" name="email" id="newsletter-email" placeholder="E-mail..." aria-label="Adres e-mail do newslettera" autocomplete="email" required class="cta-newsletter__input" />
           <button type="submit" class="cta-newsletter__submit">Zapisz się</button>
         </div>
-        <label class="cta-newsletter__consent kv-small">
-          <input type="checkbox" name="consent" required />
+        <label class="cta-newsletter__consent kv-small" for="newsletter-consent">
+          <input type="checkbox" name="consent" id="newsletter-consent" required />
           <span>Akceptuję <a href="/polityka-prywatnosci/">politykę prywatności</a></span>
         </label>
-        <input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off" />
+        <input type="text" name="bot-field" id="newsletter-bot-field" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <AltchaGuard />
       </form>
       <p class="cta-newsletter__success" style="display:none">Dziękujemy za zapisanie się!</p>

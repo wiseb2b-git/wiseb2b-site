@@ -108,14 +108,14 @@ Katalog `.knowledge/` zawiera materiały o marce, ofercie i zasadach komunikacji
 - **Astro 6** z SSR (`output: 'server'`, adapter `@astrojs/node`), strony mają `export const prerender = true`, w SSR działa tylko `/api/contact/`
 - **Astro Content Collections** (5 kolekcji, patrz niżej)
 - Czysty HTML/CSS, skrypty inline, brak frameworka JS
-- Font: **Manrope** (Google Fonts, wagi 400, 500, 600, 700, 800)
+- Font: **Manrope** z własnego serwera (od 2026-12-08, bez Google Fonts): `public/fonts/manrope-latin.woff2` i `manrope-latin-ext.woff2` (plik zmienny, wagi 400 do 800), `@font-face` z `font-display: swap` na początku `global.css`, preload obu plików w `BaseLayout.astro`
 - Node.js >= 22.12.0
 
 ## Architektura CSS
 Stare pliki WP CSS zostały usunięte. Zostały tylko:
 
-1. `public/css/bootstrap-grid.min.css` — grid, `.container` (max-width via `--container-max-width: 1140px`)
-2. `public/css/swiper-bundle.min.css` — karuzele Swiper.js
+1. `src/styles/bootstrap-grid.min.css` — grid, `.container` (max-width via `--container-max-width: 1140px`). Od 2026-12-08 importowany w `BaseLayout.astro` przed tokenami, więc trafia do tego samego pliku CSS co `global.css` (jedno żądanie blokujące render zamiast trzech)
+2. `public/css/swiper-bundle.min.css` — karuzele Swiper.js. Ładowany tylko na stronach z karuzelą: `<BaseLayout swiper>` (dziś strona główna i `/wdrozenia/`)
 3. `src/styles/tokens.css` — design tokens (kolory, fonty, spacing, radius, shadows, z-index)
 4. `src/styles/global.css` — wszystkie style strony: reset, header, footer, sekcje stron, komponenty, responsive
 
@@ -143,12 +143,19 @@ Stare pliki WP CSS zostały usunięte. Zostały tylko:
 - Style komponentów ustalają tylko układ wewnątrz (siatki, kolumny, obrazy). **Nie dodajemy w komponentach `background`, `border-radius`, `padding`, `border`, `box-shadow` ani szerokości dla sekcji i kart.** Zmiana wyglądu boxów = zmiana tokenu.
 - **Smoke test zgłasza box spoza systemu:** sekcję w `<main>` pod hero bez `kv-section`/`kv-band`/`kv-panel` oraz element (min. 160 x 60 px) z własnym widocznym tłem, pełną ramką lub cieniem bez klasy wzorca. Wyjątki (lista `BOX_ALLOW` w `scripts/smoke.mjs`): pasek newslettera, tabela „Dlaczego Agent AI”, schemat Client/Admin API.
 
-`global.css` importowany przez Astro pojawia się w `<head>` PO linkach do CSS. Nie definiować `.container` (robi to bootstrap-grid).
+Kolejność w wynikowym pliku CSS wynika z kolejności importów w `BaseLayout.astro`: bootstrap-grid, tokeny, `global.css`. Nie definiować `.container` (robi to bootstrap-grid).
+
+## Obrazy, mapa strony, hero (od 2026-12-08)
+- **Obrazy rastrowe na stronie podajemy w WebP.** Konwersja: `node scripts/optimize-images.mjs` (lista plików i jakość w skrypcie). Każdy `<img>` ma `width` i `height`, poniżej pierwszego ekranu `loading="lazy"`, szerokie zrzuty mają `srcset` z wariantem `-800.webp`. W szablonach z frontmattera używamy `webp()` i `webpSrcset()` z `src/lib/images.ts`; frontmatter, `og:image` i JSON-LD zostają przy PNG/JPG.
+- **Tło hero podstron:** `public/images/kv-hero-bg.webp` (25 KB, bez kanału alfa), preload w `BaseLayout.astro` (`heroBg`, domyślnie włączony; strona główna podaje `heroBg={false}`).
+- **Mapa strony:** `lastmod` to data ostatniego commita pliku strony i jej danych (lista `SITEMAP_DEPS` w `astro.config.mjs`), a dla artykułów `dateModified` z frontmattera. Strona z `noindex` musi być dopisana do `SITEMAP_EXCLUDE`.
+- **Favicon i logo do danych strukturalnych:** `public/favicon.ico` i `public/images/logo-wiseb2b-512.png` generuje `node scripts/generate-brand-assets.mjs`.
+- **Formularze:** każde pole ma etykietę powiązaną przez `for`/`id` albo `aria-label`; id z prefiksem formularza (`demo-`, `newsletter-`), żeby były unikalne na stronie.
 
 ## Animacje
 - **IntersectionObserver** — klasa `.lm-observer` (opacity 0→1), skrypt w `BaseLayout.astro`
-- **Swiper.js** — karuzele testimoniali, bloga (`public/js/swiper-bundle.min.js`)
-- `public/js/custom.js` — showText, animacje hero
+- **Swiper.js** — karuzele na stronie głównej i `/wdrozenia/` (`public/js/swiper-bundle.min.js`). CSS i JS ładują się tylko tam, gdzie strona poda `<BaseLayout swiper>`; nowa strona z karuzelą musi dodać ten atrybut
+- `public/js/custom.js` — skrypt ze starego motywu (jego karuzele działają tylko, gdy Swiper jest załadowany)
 
 ## Struktura plików
 

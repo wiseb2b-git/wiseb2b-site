@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { getCollection } from 'astro:content';
+import { webp, webpSrcset } from '../../lib/images';
 
 export async function getStaticPaths() {
   async function getImageDims(src: string) {
@@ -56,7 +57,7 @@ const dateLabel = date.split('-').reverse().join('.');
           Case study
         </span>
         <div class="case-study-hero__logo">
-          <img src={clientLogo} alt="Logo klienta" width={clientLogoDims.width} height={clientLogoDims.height} />
+          <img src={webp(clientLogo)} alt="Logo klienta" width={clientLogoDims.width} height={clientLogoDims.height} />
         </div>
         <h1 class="kv-h1">{h1}</h1>
         <p class="case-study-hero__date"><time datetime={date}>{dateLabel}</time></p>
@@ -84,13 +85,15 @@ const dateLabel = date.split('-').reverse().join('.');
   <section class="case-study-images kv-section">
     <div class="container">
       <div class="case-study-images__main lm-observer">
-        <img src={mainImage} alt={`Zrzut ekranu platformy WiseB2B: ${h1}`} width={mainImageDims.width} height={mainImageDims.height} />
+        <img src={webp(mainImage)} srcset={webpSrcset(mainImage, mainImageDims.width)} sizes={webpSrcset(mainImage, mainImageDims.width) && `(max-width: 480px) 100vw, ${mainImageDims.width}px`} alt={`Zrzut ekranu platformy WiseB2B: ${h1}`} width={mainImageDims.width} height={mainImageDims.height} />
       </div>
       {galleryImages && galleryImages.length > 0 && (
         <div class="case-study-images__gallery">
           {galleryImages.map((img, i) => (
             <img
-              src={img}
+              src={webp(img)}
+              srcset={webpSrcset(img, galleryImageDims[i].width)}
+              sizes={webpSrcset(img, galleryImageDims[i].width) && `(max-width: 480px) 100vw, ${galleryImageDims[i].width}px`}
               alt={`Zrzut ekranu ${i + 1}: ${h1}`}
               width={galleryImageDims[i].width}
               height={galleryImageDims[i].height}

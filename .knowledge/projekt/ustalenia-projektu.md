@@ -110,3 +110,4 @@ Numery P51 do P57 to pytania z sesji 2026-12-08 (audyt GEO), nie pozycje P51 do 
 - **P56: data założenia w danych strukturalnych.** `foundingDate: "2022-06-07"` w `Organization` (data umowy spółki wg KRS 0000979851; wpis do KRS 30.06.2022). Wartość w `src/data/firma.ts`.
 - **P57 b: bez relacji z Sente w danych strukturalnych.**
 - FAQ po 6 pytań wdrożone na `/panel-handlowca/` (po „Korzyści dla firmy”, przed ekspertem) i `/agent-ai/` (po demo, przed ekspertem), tym samym wzorcem co na pozostałych stronach, z danymi `FAQPage`. Copy decki oznaczone „ZATWIERDZONE przez CEO 2026-12-08”.
+- **Drugi audyt SEO na wiseb2b.eu (2026-12-08):** wynik 82/100 (poprzednio 77), bez problemów krytycznych; wydajność mobile 88 (było 48), dane strukturalne 88, wyszukiwarki AI 80, gotowość na agentów AI 84. Plan: `.analiza-tmp/seo-audit-2/ACTION-PLAN.md`.

@@ -131,6 +131,18 @@ Stare pliki WP CSS zostały usunięte. Zostały tylko:
 - **Domyślne style elementów (od 2026-12-07).** Tekst bez klasy w `<main>` wygląda jak tekst serwisu: `p` i `li` = `kv-text`, `h1` = `kv-h1`, `h2` = `kv-h2`, `h3` = `kv-h3`, `h4` = `kv-title`, `small` = `kv-small`, z kolorami z `--kv-c-*` (więc działają konteksty `kv-on-dark`, `kv-on-accent`, `kv-on-light`). Reguły są na początku `@layer kv`, bez `!important` i z zerową specyficznością (`:where(main) …`), więc każda klasa `.kv-*` wygrywa. Pomijają wnętrze elementu z rolą KV (dziedziczy po nim), formularze, hero strony głównej i cenę planu. Nagłówek strony i stopka są poza `<main>`, więc ich nie dotyczą. Uwaga: reguła komponentu spoza warstwy wygrywa z domyślnym stylem, dlatego style komponentów nie ustalają typografii.
 - Stare reguły typografii z WordPressa w stylach komponentów zostały usunięte tam, gdzie nie zmieniały wyglądu (sprawdzone automatycznie na wszystkich stronach w 1440 i 390 px). Zostały świadome wyjątki: nagłówek strony, menu, stopka, przyciski `.btn`, formularze, hero strony głównej (`.hp-hero__title`, rotator haseł) i cena planu (`.plan__monthly-amount`, `p_semi_3`).
 
+### System boxów KV (od 2026-12-08, ZASADA)
+- **Szerokość, marginesy boczne, tło, zaokrąglenie, wewnętrzne odstępy, ramkę i cień sekcji, paneli i kart pod hero ustalają wyłącznie klasy wzorców.** Wartości to tokeny w `src/styles/tokens.css` (blok „System boxów KV”, z Figmy, ramka 1600 px), klasy są w bloku „SYSTEM BOXÓW KV” na końcu `global.css`, w `@layer kv` z `!important`, tak jak typografia.
+- Wzorce (Figma: panel 1480 px z wcięciem 60 px, promień 20, odstęp między blokami 120 px):
+  - `kv-section`: sekcja na białym tle; rytm pionowy (połowa `--kv-space` u góry i u dołu), kontener treści `--kv-wide` (1480) z wcięciem `--kv-gutter` (60 / 40 / 20 px).
+  - `kv-band` (`--gray`, `--dark`): pas na całą szerokość okna, bez zaokrągleń, tło #FBFBFB / #F3F3F3 / #20262E.
+  - `kv-panel` (`--dark`, `--narrow`, `--accent`): zaokrąglony panel #FBFBFB / #20262E, szerokość 1480 z wcięciem od okna, odstęp 60 / 60 (wąski 980 px: FAQ, cytat).
+  - `kv-card` (`--lg`, `--outline`, `--flush`, `--dark`, `--accent`): karta #F6F6F6, promień 20, odstęp 28, bez ramki i cienia; w ciemnym panelu lub pasie #262E38.
+  - `kv-tile` (`--light`): mały kafelek (wiersz statystyki, element listy), #EEEEEE, promień 10. `kv-cell`: komórka połączonej siatki (Dla kogo, Funkcje). `kv-media`: ramka zdjęcia lub wideo (promień 20).
+- Pierwszy blok pod hero ma pełny odstęp `--kv-space` (120 px). Ciemny panel i pas same ustawiają kolory tekstu jak `kv-on-dark`.
+- Style komponentów ustalają tylko układ wewnątrz (siatki, kolumny, obrazy). **Nie dodajemy w komponentach `background`, `border-radius`, `padding`, `border`, `box-shadow` ani szerokości dla sekcji i kart.** Zmiana wyglądu boxów = zmiana tokenu.
+- **Smoke test zgłasza box spoza systemu:** sekcję w `<main>` pod hero bez `kv-section`/`kv-band`/`kv-panel` oraz element (min. 160 x 60 px) z własnym widocznym tłem, pełną ramką lub cieniem bez klasy wzorca. Wyjątki (lista `BOX_ALLOW` w `scripts/smoke.mjs`): pasek newslettera, tabela „Dlaczego Agent AI”, schemat Client/Admin API.
+
 `global.css` importowany przez Astro pojawia się w `<head>` PO linkach do CSS. Nie definiować `.container` (robi to bootstrap-grid).
 
 ## Animacje
@@ -211,8 +223,8 @@ Baza wiedzy                 → /baza-wiedzy/
 - Header: biały, logo wise + B2B (wersja kolorowa `logo-wiseb2b.svg`), nawigacja ciemna (`#20262e`), CTA "Zamów demo" w `#512da8`
 - Hero sekcje: ciemne tło z dekoracyjnym SVG (siatka linii), biały tekst, fioletowy CTA pill, badge "Commerce B2B Platform" z ikoną błyskawicy, screenshot dashboardu na dole
 - Font: Manrope (jak w Figmie; od 2026-11-24 także w tokenach)
-- Karty: `#F6F6F6`, bez ramki, border-radius 20px; ikona w kafelku `#EEEAF6` (blok „KV z Figmy” w `global.css`). Typografia: tylko klasy `.kv-*` (sekcja „System typografii KV”)
-- Sekcje na ciemnym tle: `#20262e`, border-radius 20px
+- Karty: `#F6F6F6`, bez ramki, border-radius 20px; ikona w kafelku `#EEEAF6` (blok „KV z Figmy” w `global.css`). Typografia: tylko klasy `.kv-*` (sekcja „System typografii KV”), boxy: tylko klasy wzorców (sekcja „System boxów KV”)
+- Panele: jasny `#FBFBFB` i ciemny `#20262e`, border-radius 20px, 1480 px z wcięciem 60 px
 - Newsletter/CTA bar: gradient fioletowy
 - Footer: ciemny, 4 kolumny, ikony LinkedIn+Facebook
 - Pasek funduszy EU na górze strony: zachowany

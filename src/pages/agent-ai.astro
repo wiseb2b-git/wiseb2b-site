@@ -41,12 +41,12 @@ const I = {
 </div>
 
 <!-- Film YouTube (poza Figmą, zachowany) -->
-<div class="agent-ai-video">
+<div class="agent-ai-video kv-section">
   <div class="container">
     <div class="row">
       <div class="col-lg-10 offset-lg-1 col-xl-8 offset-xl-2 p-xl-0">
         <div class="agent-ai-video__wrapper lm-observer">
-          <div class="agent-ai-video__embed" id="yt-player-wrapper">
+          <div class="agent-ai-video__embed kv-media" id="yt-player-wrapper">
             <img
               src="https://img.youtube.com/vi/-l65_JZ0HVg/maxresdefault.jpg"
               alt="Agent AI WiseB2B, prezentacja wideo"
@@ -68,24 +68,24 @@ const I = {
 </div>
 
 <!-- S2: AI, które rozumie Twój biznes -->
-<div class="agent-ai-features agent-ai-features--white">
+<div class="agent-ai-features agent-ai-features--white kv-section">
   <div class="container">
     <div class="row">
       <div class="col-xl-10 offset-xl-1">
         <h2 class="agent-ai-features__heading lm-observer kv-h2">AI, które rozumie Twój biznes</h2>
         <p class="agent-ai-features__subheading lm-observer kv-lead">Agenci AI w&nbsp;WiseB2B pracują wewnątrz platformy, na Twoich danych i&nbsp;z&nbsp;uprawnieniami użytkownika, w&nbsp;którego imieniu działają.</p>
         <div class="agent-ai-features__grid">
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.gear)} />
             <h3 class="kv-title">Zintegrowany, nie doklejony</h3>
             <p class="kv-text">Agent AI to natywny moduł WiseB2B, który operuje na rzeczywistych danych: Twoich cennikach, stanach magazynowych i&nbsp;indywidualnych warunkach handlowych.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.layout)} />
             <h3 class="kv-title">Nowy interfejs pracy dla użytkownika</h3>
             <p class="kv-text">Narzędzie nie tylko odpowiada na pytania, ale realizuje faktyczne procesy biznesowe, zdejmując ciężar operacyjny z&nbsp;Twojego zespołu.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.heart)} />
             <h3 class="kv-title">Wsparcie BOK i&nbsp;handlowców</h3>
             <p class="kv-text">Redukcja liczby zapytań o&nbsp;dostępność i&nbsp;proste ofertowanie pozwalają Twoim ludziom skupić się na budowaniu relacji, a&nbsp;nie na obsłudze transakcji.</p>
@@ -97,7 +97,7 @@ const I = {
 </div>
 
 <!-- S3: Przykładowe scenariusze efektywności -->
-<div class="agent-ai-usecases agent-ai-usecases--kv">
+<div class="agent-ai-usecases agent-ai-usecases--kv kv-band">
   <div class="container">
     <div class="row">
       <div class="col-xl-10 offset-xl-1">
@@ -131,36 +131,36 @@ const I = {
 </div>
 
 <!-- S4: Agent dla klienta, handlowca i administratora (nowa sekcja, poza Figmą) -->
-<div class="agent-ai-features">
+<div class="agent-ai-features kv-section">
   <div class="container">
     <div class="row">
       <div class="col-xl-10 offset-xl-1">
         <h2 class="agent-ai-features__heading lm-observer kv-h2">Agent dla klienta, handlowca i&nbsp;administratora</h2>
         <p class="agent-ai-features__subheading lm-observer kv-lead">Każdy agent ma uprawnienia swojej roli i&nbsp;wykonuje operacje w&nbsp;platformie. Klient zamawia szybciej, handlowiec ma przygotowaną ofertę, a&nbsp;administrator nie zmienia rekordów po kolei.</p>
         <div class="agent-ai-features__grid">
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.user)} />
             <h3 class="kv-title">Agent Klienta</h3>
             <p class="kv-text">Wyszukuje i&nbsp;porównuje produkty, składa koszyk z&nbsp;maila, PDF-a lub Excela i&nbsp;sprawdza status zamówienia. Klient pisze tak, jak napisałby do handlowca, np. „dodaj 50 sztuk pozycji z&nbsp;mojego ostatniego zamówienia plus 20 paczek z&nbsp;tej oferty”.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.briefcase)} />
             <h3 class="kv-title">Agent Handlowca</h3>
             <p class="kv-text">Przygotowuje ofertę na podstawie zapytania, które klient przysłał mailem lub wiadomością. Rano podpowiada handlowcowi, czym się dziś zająć, a&nbsp;w&nbsp;trakcie sprawy proponuje kolejne kroki i&nbsp;treść odpowiedzi do klienta. Pracuje na tych samych cenach i&nbsp;warunkach co sklep i&nbsp;Panel Handlowca.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.sliders)} />
             <h3 class="kv-title">Agent Administratora</h3>
             <p class="kv-text">Pomaga konfigurować system i&nbsp;wykonuje operacje masowe: zmianę cennika dla grupy produktów, nową promocję, porządki w&nbsp;kategoriach. Administrator opisuje zadanie jednym zdaniem, a&nbsp;Agent wykonuje je w&nbsp;panelu administracyjnym.</p>
           </div>
         </div>
         <div class="agent-ai-features__grid agent-ai-features__grid--2">
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.sparkle)} />
             <h3 class="kv-title">Automatyzacja generowania AI</h3>
             <p class="kv-text">Dla każdego pola dowolnego elementu systemu ustawiasz schemat, według którego AI generuje wartość: opis produktu, tytuł, meta opis SEO, tłumaczenie. Przy katalogu z&nbsp;tysiącami indeksów dział produktu sprawdza gotowe teksty, zamiast pisać je od zera.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.code)} />
             <h3 class="kv-title">AI w&nbsp;tworzeniu pluginów</h3>
             <p class="kv-text">Architektura WiseB2B jest projektowana pod wsparcie AI w&nbsp;rozwoju rozszerzeń. Nowe pluginy powstają w&nbsp;WiseB2B DevStudio, w&nbsp;odseparowanym kodzie, więc kolejne aktualizacje platformy instalujesz bez przeszkód. Koszty rozwoju i&nbsp;adaptacji jeszcze nigdy nie były tak niskie.</p>
@@ -175,7 +175,7 @@ const I = {
 </div>
 
 <!-- S5: Dlaczego Agent AI od WiseB2B? -->
-<div class="agent-ai-why agent-ai-why--dark kv-on-dark">
+<div class="agent-ai-why agent-ai-why--dark kv-panel kv-panel--dark kv-on-dark">
   <div class="container">
     <div class="row">
       <div class="col-lg-10 offset-lg-1 col-xl-8 offset-xl-2 p-xl-0">
@@ -200,7 +200,7 @@ const I = {
 </div>
 
 <!-- S6 + S7: Potwierdzona skuteczność, Zobacz Agenta AI w działaniu -->
-<div class="agent-ai-showcase agent-ai-showcase--dark kv-on-dark">
+<div class="agent-ai-showcase agent-ai-showcase--dark kv-band kv-band--gray kv-on-dark">
   <div class="container">
     <div class="agent-ai-showcase__grid lm-observer">
       <div class="agent-ai-showcase__visual">
@@ -227,11 +227,11 @@ const I = {
 </div>
 
 <!-- S8: Ekspert -->
-<section class="call-expert">
+<section class="call-expert kv-section">
   <div class="container">
     <div class="row">
-      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-        <div class="call-expert__wrapper kv-on-dark">
+      <div class="col-12">
+        <div class="call-expert__wrapper kv-panel kv-panel--dark kv-on-dark">
           <h2 class="kv-h2">Potrzebujesz szczegółowych informacji?</h2>
           <p class="job kv-text">Porozmawiaj z&nbsp;nami</p>
           <p class="name kv-title">Jakub Czyżkowski</p>

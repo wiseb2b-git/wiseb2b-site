@@ -57,7 +57,7 @@ const benefits = [
 </div>
 
 <!-- S2: Czym jest Panel Handlowca? -->
-<div class="ph-intro">
+<div class="ph-intro kv-section">
   <div class="container">
     <div class="row">
       <div class="col-xl-10 offset-xl-1">
@@ -66,17 +66,17 @@ const benefits = [
           <p class="kv-text">Skuteczna sprzedaż B2B wymaga odpowiedniego połączenia pracy handlowców z&nbsp;cyfrową obsługą klienta. Panel Handlowca to moduł WiseB2B, który daje handlowcom pełne narzędzie do zarządzania relacjami, ofertami i&nbsp;zamówieniami, wbudowane bezpośrednio w&nbsp;platformę eCommerce.</p>
         </div>
         <div class="ph-goals lm-observer">
-          <div class="ph-goal">
+          <div class="ph-goal kv-card">
             <div class="ph-goal__icon" set:html={icon(I.monitor)} />
             <h3 class="kv-title">Jedno środowisko</h3>
             <p class="kv-text">Wspólna komunikacja, budowanie dedykowanych ofert i&nbsp;uzgadnianie warunków współpracy w&nbsp;jednym miejscu.</p>
           </div>
-          <div class="ph-goal">
+          <div class="ph-goal kv-card">
             <div class="ph-goal__icon" set:html={icon(I.refresh)} />
             <h3 class="kv-title">Pewność spójności</h3>
             <p class="kv-text">Jedne zasady ofertowania, wyceny i&nbsp;dostępności. Handlowiec widzi te same ceny, warunki i&nbsp;stany z&nbsp;ERP co klient w&nbsp;sklepie. Pełna współpraca handlowca i&nbsp;klienta w&nbsp;jednym procesie zakupowym.</p>
           </div>
-          <div class="ph-goal">
+          <div class="ph-goal kv-card">
             <div class="ph-goal__icon" set:html={icon(I.bookmark)} />
             <h3 class="kv-title">Użyteczna wiedza</h3>
             <p class="kv-text">Widok 360° to lepsza wiedza o&nbsp;potrzebach klienta i&nbsp;jego aktywności oraz okazja do nowej sprzedaży.</p>
@@ -88,14 +88,14 @@ const benefits = [
 </div>
 
 <!-- S3: Obszary funkcjonalne -->
-<div class="ph-areas ph-areas--kv kv-on-dark">
+<div class="ph-areas ph-areas--kv kv-band kv-band--dark kv-on-dark">
   <div class="container">
     <h2 class="ph-areas__heading lm-observer kv-h2">Obszary funkcjonalne</h2>
     <p class="ph-areas__eyebrow lm-observer kv-eyebrow">Funkcjonalności WiseB2B</p>
     <p class="ph-areas__lead lm-observer kv-text">Panel Handlowca ma osiem obszarów pracy. Dashboard, ofertowanie z&nbsp;kontekstem klienta i&nbsp;profil klienta 360° pokazujemy szerzej w&nbsp;następnej sekcji.</p>
     <div class="ph-areas__grid">
       {areas.map(a => (
-        <div class="ph-area-card lm-observer">
+        <div class="ph-area-card kv-card lm-observer">
           <div class="ph-area-card__icon" set:html={icon(a.i)} />
           <h3 class="kv-title" set:html={a.t} />
           <p class="kv-text" set:html={a.d} />
@@ -106,7 +106,7 @@ const benefits = [
 </div>
 
 <!-- S4: Panel Handlowca w praktyce -->
-<div class="ph-usecases">
+<div class="ph-usecases kv-section">
   <div class="container">
     <div class="row">
       <div class="col-xl-10 offset-xl-1">
@@ -150,13 +150,13 @@ const benefits = [
 </div>
 
 <!-- S5: Korzyści dla firmy -->
-<div class="ph-benefits ph-benefits--kv">
+<div class="ph-benefits ph-benefits--kv kv-section">
   <div class="container">
     <div class="ph-benefits__layout">
       <div class="ph-benefits__image lm-observer">
         <img src="/images/mockup-of-a-man-using-a-macbook-on-a-wooden-desk.png" alt="Handlowiec pracuje w platformie WiseB2B na laptopie" loading="lazy" />
       </div>
-      <div class="ph-benefits__card lm-observer">
+      <div class="ph-benefits__card kv-card kv-card--lg lm-observer">
         <h2 class="ph-benefits__heading kv-h2">Korzyści dla firmy</h2>
         <ol class="ph-benefits__list">
           {benefits.map((b, n) => (
@@ -172,11 +172,11 @@ const benefits = [
 </div>
 
 <!-- S6: Ekspert -->
-<section class="call-expert">
+<section class="call-expert kv-section">
   <div class="container">
     <div class="row">
-      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-        <div class="call-expert__wrapper kv-on-dark">
+      <div class="col-12">
+        <div class="call-expert__wrapper kv-panel kv-panel--dark kv-on-dark">
           <h2 class="kv-h2">Porozmawiajmy o&nbsp;Panelu Handlowca</h2>
           <p class="job kv-text">Porozmawiaj z&nbsp;nami</p>
           <p class="name kv-title">Jakub Czyżkowski</p>

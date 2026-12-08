@@ -64,7 +64,7 @@ const dateLabel = date.split('-').reverse().join('.');
     </div>
   </section>
 
-  <section class="case-study-info">
+  <section class="case-study-info kv-section">
     <div class="container">
       <div class="case-study-info__grid lm-observer">
         {info.map((item) => (
@@ -81,7 +81,7 @@ const dateLabel = date.split('-').reverse().join('.');
     </div>
   </section>
 
-  <section class="case-study-images">
+  <section class="case-study-images kv-section">
     <div class="container">
       <div class="case-study-images__main lm-observer">
         <img src={mainImage} alt={`Zrzut ekranu platformy WiseB2B: ${h1}`} width={mainImageDims.width} height={mainImageDims.height} />
@@ -103,7 +103,7 @@ const dateLabel = date.split('-').reverse().join('.');
     </div>
   </section>
 
-  <section class="case-study-about">
+  <section class="case-study-about kv-band">
     <div class="container">
       <div class="case-study-about__inner lm-observer">
         <h2 class="kv-h3">{about.heading}</h2>
@@ -118,12 +118,12 @@ const dateLabel = date.split('-').reverse().join('.');
     </div>
   </section>
 
-  <section class="case-study-functions">
+  <section class="case-study-functions kv-section">
     <div class="container">
       <h2 class="lm-observer kv-h2">{functionsHeading ?? 'Co uruchomiliśmy'}</h2>
       <div class="case-study-functions__grid">
         {functions.map((fn) => (
-          <div class="case-study-functions__item lm-observer">
+          <div class="case-study-functions__item kv-card lm-observer">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="var(--color-success)"/><path d="M8.6 14.8L4.3 10.5 6.6 8.2 8.6 10.5 14.2 5.9 15.8 7.6 8.6 14.8Z" fill="white"/></svg>
             <p class="case-study-functions__name kv-title">{fn.name}</p>
             <p class="case-study-functions__desc kv-text">{fn.description}</p>
@@ -134,11 +134,11 @@ const dateLabel = date.split('-').reverse().join('.');
   </section>
 
   {stats && stats.length > 0 && (
-    <section class="case-study-stats">
+    <section class="case-study-stats kv-section">
       <div class="container">
         <div class="case-study-stats__grid lm-observer">
           {stats.map((stat) => (
-            <div class="case-study-stats__item">
+            <div class="case-study-stats__item kv-card">
               <span class="case-study-stats__value kv-stat">{stat.value}</span>
               <span class="case-study-stats__label">{stat.label}</span>
             </div>
@@ -149,9 +149,9 @@ const dateLabel = date.split('-').reverse().join('.');
   )}
 
   {quote && (
-    <section class="case-study-quote">
+    <section class="case-study-quote kv-section">
       <div class="container">
-        <div class="case-study-quote__card lm-observer kv-on-dark">
+        <div class="case-study-quote__card kv-panel kv-panel--dark kv-panel--narrow lm-observer kv-on-dark">
           <img src="/svg/double-quotes-r.svg" alt="" class="case-study-quote__mark case-study-quote__mark--right" width="60" height="60" />
           <blockquote class="kv-lead">{quote.text}</blockquote>
           <p class="case-study-quote__author kv-title">{quote.author}</p>
@@ -163,9 +163,9 @@ const dateLabel = date.split('-').reverse().join('.');
   )}
 </article>
 
-<section class="hp-final kv-on-accent">
+<section class="hp-final kv-section kv-on-accent">
   <div class="container">
-    <div class="hp-final__card lm-observer">
+    <div class="hp-final__card kv-panel kv-panel--accent lm-observer">
       <h2 class="kv-h2">{cta?.title ?? 'Dowiedz się więcej o WiseB2B'}</h2>
       <p class="kv-text">{cta?.text ?? 'Pokażemy Ci platformę na żywo, na scenariuszach z Twojej firmy. Demo trwa około 60 minut.'}</p>
       <a href="/zamow-demo/" class="btn btn--light">Zamów demo</a>

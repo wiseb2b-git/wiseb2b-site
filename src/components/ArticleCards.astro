@@ -33,13 +33,13 @@ const fmtDate = (d: string) => d.split('-').reverse().join('.');
 const catLabel = (c: string) => c.charAt(0).toUpperCase() + c.slice(1).toLowerCase();
 ---
 
-<section class="hp-blog">
+<section class="hp-blog kv-section">
   <div class="container">
     <h2 class="hp-section-title lm-observer kv-h2">{title}</h2>
     {subtitle && <p class="hp-section-subtitle lm-observer kv-text" set:html={subtitle} />}
     <div class="bw-grid">
       {articles.map((article) => (
-        <a href={`/baza-wiedzy/${article.id}/`} class="bw-card lm-observer kv-on-dark">
+        <a href={`/baza-wiedzy/${article.id}/`} class="bw-card kv-card kv-card--flush kv-card--dark lm-observer kv-on-dark">
           {article.data.image && <img src={article.data.image} alt="" width="376" height="250" loading="lazy" class="bw-card__img" />}
           <span class="bw-card__cat kv-micro">{catLabel(article.data.category)}</span>
           <span class="bw-card__date kv-micro"><time datetime={article.data.date}>{fmtDate(article.data.date)}</time></span>

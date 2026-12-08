@@ -64,6 +64,34 @@
   --kv-c-muted: #6A6E73;
   --kv-c-accent: #512DA8;
 
+  /* System boxów KV (Figma, ramka 1600 px). Jedyne źródło szerokości, odstępów, teł
+     i zaokrągleń sekcji, paneli i kart pod hero. Używane przez klasy .kv-section,
+     .kv-band, .kv-panel, .kv-card, .kv-cell (blok „SYSTEM BOXÓW KV” w global.css). */
+  --kv-wide: 1480px;          /* szerokość panelu i treści sekcji (Figma: 1480, wcięcie 60 przy 1600) */
+  --kv-narrow: 980px;         /* wąski panel: FAQ, treść artykułu (Figma: 980) */
+  --kv-gutter: 60px;          /* margines boczny treści i paneli od krawędzi okna */
+  --kv-space: 120px;          /* odstęp między blokami (sekcja, panel, pas) i od hero */
+  --kv-radius: 20px;          /* zaokrąglenie panelu i karty */
+  --kv-panel-py: 60px;        /* wewnętrzny odstęp panelu i pasa: góra i dół */
+  --kv-panel-px: 60px;        /* wewnętrzny odstęp panelu: boki */
+  --kv-card-pad: 28px;        /* wewnętrzny odstęp karty */
+  --kv-card-pad-lg: 40px;     /* duża karta (tekst obok zdjęcia, agenda) */
+  --kv-cell-pad: 44px 24px 32px; /* komórka połączonej siatki */
+  --kv-grid-gap: 20px;        /* odstęp między kartami w siatce */
+  --kv-bg-tint: #FBFBFB;      /* jasny panel, jasny pas */
+  --kv-bg-gray: #F3F3F3;      /* szary pas (partner, pokaz) */
+  --kv-bg-dark: #20262E;      /* ciemny panel, ciemny pas */
+  --kv-bg-card: #F6F6F6;      /* karta na białym tle i w jasnym panelu */
+  --kv-bg-card-dark: #262E38; /* karta w ciemnym panelu */
+  --kv-bg-cell: #F6F6F6;      /* komórka siatki */
+  --kv-bg-cell-dark: #222931;
+  --kv-radius-sm: 10px;       /* kafelek: wiersz statystyki, element listy */
+  --kv-tile-pad: 20px 24px;
+  --kv-bg-tile: #EEEEEE;      /* kafelek na jasnym tle (Figma: #EEEEEE) */
+  --kv-bg-tile-dark: #1D232A; /* kafelek na ciemnym tle (Figma: #1D232A) */
+  --kv-line: #E6E6E6;         /* ramka komórki, karta z obrysem */
+  --kv-line-dark: #2E3640;
+
   /* Layout */
   --container-max-width: 1140px;
   --container-padding: 20px;
@@ -95,6 +123,26 @@
   --z-cookie: 250;
 }
 
+@media (max-width: 1199px) {
+  :root {
+    --kv-gutter: 40px;
+    --kv-space: 96px;
+    --kv-panel-px: 40px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --kv-gutter: 20px;
+    --kv-space: 64px;
+    --kv-radius: 16px;
+    --kv-panel-py: 40px;
+    --kv-panel-px: 16px;
+    --kv-card-pad: 20px;
+    --kv-card-pad-lg: 24px;
+    --kv-cell-pad: 32px 20px 24px;
+    --kv-tile-pad: 16px;
+  }
+}
 @media (max-width: 767px) {
   :root {
     --kv-fs-h1: 30px;

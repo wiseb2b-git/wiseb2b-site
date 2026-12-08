@@ -58,24 +58,24 @@ const faq = [
 </div>
 
 <!-- S2: Integracja platformy B2B z systemem ERP -->
-<div class="agent-ai-features agent-ai-features--white integ-erp">
+<div class="agent-ai-features agent-ai-features--white integ-erp kv-section">
   <div class="container">
     <div class="row">
       <div class="col-xl-10 offset-xl-1">
         <h2 class="agent-ai-features__heading lm-observer kv-h2">Integracja platformy B2B z&nbsp;systemem ERP</h2>
         <p class="agent-ai-features__subheading lm-observer kv-lead">Integracje pozwalają WiseB2B pracować tam, gdzie Ty.</p>
         <div class="agent-ai-features__grid">
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.building)} />
             <h3 class="kv-title">Reguły handlowe będą spójne</h3>
             <p class="kv-text">Informacje o&nbsp;cenach, promocjach czy rabatach: wszystkie elementy, które zdefiniujesz w&nbsp;swoim ERP, będą w&nbsp;100% odwzorowane w&nbsp;WiseB2B. Dotyczy to też cenników indywidualnych i&nbsp;kredytu kupieckiego.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.refresh)} />
             <h3 class="kv-title">Dane zachowają integralność</h3>
             <p class="kv-text">Dzięki integracji z&nbsp;ERP informacje o&nbsp;kontrahentach, zamówieniach czy produktach będą obustronnie wymieniane z&nbsp;platformą eCommerce B2B. W&nbsp;VMP synchronizacja ERP z&nbsp;platformą jest zautomatyzowana w&nbsp;100%.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.bookmark)} />
             <h3 class="kv-title">Bez dodatkowych paneli</h3>
             <p class="kv-text">Nie będziesz musiał zarządzać informacjami o&nbsp;produktach, klientach czy swojej ofercie z&nbsp;poziomu WiseB2B. Jeśli w&nbsp;swoim ERP będziesz w&nbsp;stanie zapisać niezbędne informacje, to dzięki integracji będą one spójne również w&nbsp;kanale eCommerce B2B.</p>
@@ -86,7 +86,7 @@ const faq = [
           <p class="integ-erp__label kv-title">Integrujemy się z:</p>
           <ul class="integ-erp__list">
             {erp.map(e => (
-              <li class="integ-erp__item">
+              <li class="integ-erp__item kv-card kv-card--outline">
                 {e.logo ? <img src={e.logo} alt={e.name} width={e.w} height={e.h} loading="lazy" /> : <span>{e.name}</span>}
               </li>
             ))}
@@ -99,7 +99,7 @@ const faq = [
 </div>
 
 <!-- S3: Integracja za pomocą API -->
-<div class="integrations-api kv-on-dark">
+<div class="integrations-api kv-panel kv-panel--dark kv-on-dark">
   <div class="container">
     <div class="row">
       <div class="col-12 col-lg-10 offset-lg-1">
@@ -131,25 +131,25 @@ const faq = [
 </div>
 
 <!-- S4: Płatności, kurierzy, wywiadownie i front-end -->
-<div class="agent-ai-features agent-ai-features--white integ-more">
+<div class="agent-ai-features agent-ai-features--white integ-more kv-section">
   <div class="container">
     <div class="agent-ai-features__grid agent-ai-features__grid--2">
-      <div class="agent-ai-feature-card lm-observer">
+      <div class="agent-ai-feature-card kv-card lm-observer">
         <div class="agent-ai-feature-card__icon" set:html={icon(I.wallet)} />
         <h3 class="kv-title">Integracje z&nbsp;systemami płatności</h3>
         <p class="kv-text">W&nbsp;sprzedaży B2B coraz częściej mamy do czynienia z&nbsp;płatnościami natychmiastowymi, dlatego możliwość dokonywania opłaty za zamówienie z&nbsp;poziomu platformy B2B jest tak ważna. WiseB2B jest zintegrowane z&nbsp;najpopularniejszymi systemami płatności, m.in. AutoPay i&nbsp;PayU, ułatwiając finalizowanie transakcji klientom biznesowym. Status zamówienia aktualizuje się po potwierdzeniu płatności.</p>
       </div>
-      <div class="agent-ai-feature-card lm-observer">
+      <div class="agent-ai-feature-card kv-card lm-observer">
         <div class="agent-ai-feature-card__icon" set:html={icon(I.truck)} />
         <h3 class="kv-title">Integracje z&nbsp;kurierami</h3>
         <p class="kv-text">Platforma jest zintegrowana z&nbsp;GLS, DPD, DPD Pickup, InPost, InPost Kurier i&nbsp;Pocztex. Sama wylicza koszt dostawy, a&nbsp;klient wybiera kuriera i&nbsp;śledzi status przesyłki na platformie. Dla każdego sposobu dostawy ustawiasz osobne zasady: dla kogo jest widoczny, od jakiej kwoty dostawa jest darmowa i&nbsp;jak liczy się jej cena.</p>
       </div>
-      <div class="agent-ai-feature-card lm-observer">
+      <div class="agent-ai-feature-card kv-card lm-observer">
         <div class="agent-ai-feature-card__icon" set:html={icon(I.search)} />
         <h3 class="kv-title">Wywiadownie gospodarcze BIG i&nbsp;KRD</h3>
         <p class="kv-text">Kredyt kupiecki możesz oprzeć na danych z&nbsp;wywiadowni gospodarczych, np. BIG i&nbsp;KRD. Platforma weryfikuje kontrahenta, sugeruje limit kredytowy i&nbsp;aktualizuje go, gdy przyjdą nowe dane.</p>
       </div>
-      <div class="agent-ai-feature-card lm-observer">
+      <div class="agent-ai-feature-card kv-card lm-observer">
         <div class="agent-ai-feature-card__icon" set:html={icon(I.chart)} />
         <h3 class="kv-title">Integracja z&nbsp;alternatywnym systemem front-end</h3>
         <p class="kv-text">Wybierając WiseB2B, otrzymujesz kompletną platformę, która pozwoli scyfryzować Twoją sprzedaż B2B od A&nbsp;do Z. Jeśli jednak z&nbsp;dowolnego powodu zależy Ci na zastosowaniu własnego systemu front-end, możesz zintegrować WiseB2B z&nbsp;zewnętrznym rozwiązaniem UX, np. Vue Storefront. Architektura headless pozwala też podłączyć do platformy własny portal albo aplikację mobilną.</p>
@@ -159,9 +159,9 @@ const faq = [
 </div>
 
 <!-- S5: n8n -->
-<div class="integrations-n8n">
+<div class="integrations-n8n kv-section">
   <div class="container">
-    <div class="integrations-n8n__wrapper lm-observer">
+    <div class="integrations-n8n__wrapper kv-panel lm-observer">
       <div class="integrations-n8n__header">
         <h2 class="kv-h2">Silnik automatyzacji n8n w&nbsp;WiseB2B Cloud</h2>
         <p class="kv-lead">W&nbsp;ramach usługi WiseB2B Cloud udostępniamy n8n: niezależne, potężne środowisko do integracji i&nbsp;automatyzacji procesów biznesowych.</p>
@@ -184,7 +184,7 @@ const faq = [
             <p class="kv-text">Ustawiaj automatyczne wykonywanie workflow w&nbsp;określonych godzinach. Monitoruj ich przebieg i&nbsp;korzystaj z&nbsp;logów do audytu oraz debugowania.</p>
           </div>
         </div>
-        <div class="integrations-n8n__summary">
+        <div class="integrations-n8n__summary kv-card">
           <p class="kv-text">n8n eliminuje manualną obsługę powtarzalnych procesów i&nbsp;redukuje błędy. Automatyzuj synchronizację danych, powiadomienia, statusy zamówień i&nbsp;dziesiątki innych operacji bez zatrudniania programistów. Przez n8n działa integracja z&nbsp;ERP u&nbsp;dystrybutora części do maszyn rolniczych, z&nbsp;wymianą danych przyrostową i&nbsp;nocną.</p>
           <div class="integrations-n8n__badges">
             <span class="integrations-n8n__badge integrations-n8n__badge--optional">Start: opcja</span>
@@ -198,23 +198,23 @@ const faq = [
 </div>
 
 <!-- S6: Technologia (nowa sekcja, poza Figmą) -->
-<div class="agent-ai-features integ-tech">
+<div class="agent-ai-features integ-tech kv-section">
   <div class="container">
     <div class="row">
       <div class="col-xl-10 offset-xl-1">
         <h2 class="agent-ai-features__heading lm-observer kv-h2">Technologia, którą Twój dział IT może sprawdzić</h2>
         <div class="agent-ai-features__grid">
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.code)} />
             <h3 class="kv-title">PHP/Symfony i&nbsp;React</h3>
             <p class="kv-text">Backend w&nbsp;PHP/Symfony z&nbsp;PostgreSQL lub MySQL, front-end w&nbsp;React. Architektura DDD, API-first, headless i&nbsp;PWA, budowa modułowa.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.braces)} />
             <h3 class="kv-title">Kod źródłowy u&nbsp;Ciebie</h3>
             <p class="kv-text">Kod źródłowy jest w&nbsp;pakiecie Enterprise, a&nbsp;w&nbsp;Professional jako opcja. Platformę może rozwijać Twój zespół IT, partner wdrożeniowy albo nasz zespół.</p>
           </div>
-          <div class="agent-ai-feature-card lm-observer">
+          <div class="agent-ai-feature-card kv-card lm-observer">
             <div class="agent-ai-feature-card__icon" set:html={icon(I.cloud)} />
             <h3 class="kv-title">Chmura albo własne serwery</h3>
             <p class="kv-text">Wybierasz WiseB2B Cloud z&nbsp;n8n, instalację OnPremise na swoich serwerach albo chmurę publiczną (AWS, Azure, Google). Abonament jest stały, bez opłat od obrotu.</p>
@@ -230,7 +230,7 @@ const faq = [
 </div>
 
 <!-- S7: Rozbudowa bez modyfikacji kodu -->
-<div class="agent-ai-showcase agent-ai-showcase--dark integ-extend kv-on-dark">
+<div class="agent-ai-showcase agent-ai-showcase--dark integ-extend kv-band kv-band--gray kv-on-dark">
   <div class="container">
     <div class="agent-ai-showcase__grid lm-observer">
       <div class="agent-ai-showcase__visual">
@@ -247,11 +247,11 @@ const faq = [
 </div>
 
 <!-- S8: Ekspert -->
-<section class="call-expert">
+<section class="call-expert kv-section">
   <div class="container">
     <div class="row">
-      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-        <div class="call-expert__wrapper kv-on-dark">
+      <div class="col-12">
+        <div class="call-expert__wrapper kv-panel kv-panel--dark kv-on-dark">
           <h2 class="kv-h2">Chcesz dowiedzieć się więcej o&nbsp;możliwościach integracyjnych WiseB2B?</h2>
           <p class="job kv-text">Porozmawiaj z&nbsp;nami</p>
           <p class="name kv-title">Jakub Czyżkowski</p>
@@ -266,18 +266,14 @@ const faq = [
 </section>
 
 <!-- FAQ -->
-<section class="questions">
+<section class="questions kv-section">
   <div class="container">
     <div class="row">
-      <div class="col-lg-12">
-        <div class="questions__wrapper">
+      <div class="col-12">
+        <div class="questions__items kv-panel kv-panel--narrow">
+            <div class="questions__wrapper">
           <h3 class="kv-h3">Najczęściej zadawane pytania</h3>
         </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-10 offset-lg-1 col-xl-8 offset-xl-2">
-        <div class="questions__items">
           {faq.map(f => (
             <div class="item">
               <h2 class="kv-title">{f.q}</h2>

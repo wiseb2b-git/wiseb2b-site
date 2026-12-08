@@ -32,13 +32,13 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
 </div>
 
 <!-- S2. KARTY PARTNERÓW -->
-<div class="articles-filter-categories" style="padding-bottom:40px;">
+<div class="articles-filter-categories kv-section">
   <div class="container">
     <div class="row">
       <div class="col-lg-12 col-xl-10 offset-xl-1">
         <div class="box-posts partner-grid">
           {partners.map((partner) => (
-            <div class="item">
+            <div class="item kv-card">
               <div class="image partner-logo-box">
                 <img loading="lazy" src={partner.data.logo} alt={partner.data.name} class="partner-logo-img" />
               </div>
@@ -57,7 +57,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
 </div>
 
 <!-- S3. NOWA SEKCJA (poza Figmą): wdrożenie z partnerem -->
-<section class="partner-benefits partner-paths">
+<section class="partner-benefits partner-paths kv-section">
   <div class="container">
     <div class="row">
       <div class="col-lg-8 offset-lg-2" style="text-align:center;">
@@ -68,21 +68,21 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
     <div class="row">
       <div class="col-12">
         <div class="boxes boxes--3col">
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
             <div class="box__content">
               <h3 class="box__content-header kv-title">Dwie umowy, jasny podział</h3>
               <p class="box__content-description kv-text">Umowę na oprogramowanie podpisujesz z&nbsp;WiseB2B. Umowę na wdrożenie i&nbsp;utrzymanie podpisujesz z&nbsp;partnerem, który odpowiada za Twój projekt. Partner pracuje według metodyki WiseB2B: od nas dostaje scenariusz sprintu analitycznego i&nbsp;sposób wyceny prac. Wolisz jednego wykonawcę? Wybrane projekty prowadzi bezpośrednio zespół WiseB2B ze wsparciem Sente.</p>
             </div>
           </div>
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/></svg></div>
             <div class="box__content">
               <h3 class="box__content-header kv-title">Dobierz partnera do projektu</h3>
               <p class="box__content-description kv-text">Jeśli najtrudniejsza część projektu to warunki handlowe z&nbsp;ERP, magazyn i&nbsp;integracje, porozmawiaj z&nbsp;Sente. Jeśli zależy Ci na ścieżce zakupowej, UX i&nbsp;przejściu z&nbsp;Magento, Shopware czy PrestaShop, porozmawiaj z&nbsp;Satisfly. Na <a href="/zamow-demo/">demo</a> pomożemy Ci ocenić, który partner pasuje do Twojej firmy.</p>
             </div>
           </div>
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div>
             <div class="box__content">
               <h3 class="box__content-header kv-title">Platforma zostaje Twoja</h3>
@@ -96,7 +96,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
 </section>
 
 <!-- S4. DLACZEGO WISEB2B -->
-<section class="partner-benefits">
+<section class="partner-benefits kv-section">
   <div class="container">
     <div class="row">
       <div class="col-lg-8 offset-lg-2" style="text-align:center;">
@@ -107,7 +107,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
     <div class="row">
       <div class="col-12">
         <div class="boxes boxes--3col">
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-benefit-icon">
               <img width="31" height="31" src="/images/np_sale_3972942.png" alt="" />
             </div>
@@ -116,7 +116,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
               <p class="box__content-description kv-text">Oferuj klientom platformę, która realnie zwiększa przychody i&nbsp;usprawnia procesy sprzedażowe w&nbsp;kanale B2B. Klient płaci stały abonament bez prowizji od obrotu, co ułatwia rozmowę o&nbsp;kosztach.</p>
             </div>
           </div>
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-benefit-icon">
               <img width="31" height="31" src="/images/np_settings_746615.png" alt="" />
             </div>
@@ -125,7 +125,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
               <p class="box__content-description kv-text"><a href="/panel-handlowca/">Panel Handlowca</a> i&nbsp;<a href="/agent-ai/">Agent AI</a> to funkcje, które wyróżniają WiseB2B na tle konkurencji i&nbsp;dają Twoim klientom przewagę. Agent Klienta zamienia zamówienie z&nbsp;maila, PDF-a lub Excela w&nbsp;koszyk (Email-2-Cart), a&nbsp;handlowiec pracuje w&nbsp;Panelu Handlowca na tych samych cenach i&nbsp;warunkach co sklep.</p>
             </div>
           </div>
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-benefit-icon">
               <img width="31" height="31" src="/images/np_function_1286758_000000-1.png" alt="" />
             </div>
@@ -134,7 +134,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
               <p class="box__content-description kv-text">Pełna niezależność i&nbsp;swoboda działania. Brak vendor lock-in oznacza, że Ty i&nbsp;Twoi klienci macie pełną kontrolę nad platformą. Rozszerzenia piszesz jako wtyczki, więc aktualizacje platformy ich nie psują.</p>
             </div>
           </div>
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-benefit-icon">
               <img width="31" height="31" src="/images/np_ecommerce_4557208_000000-1.png" alt="" />
             </div>
@@ -143,7 +143,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
               <p class="box__content-description kv-text">Otrzymasz pełny dostęp do platformy WiseB2B, środowiska demonstracyjnego, dokumentacji technicznej i&nbsp;materiałów szkoleniowych.</p>
             </div>
           </div>
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-benefit-icon">
               <img width="31" height="31" src="/images/np_suitcase_4525556_000000-1.png" alt="" />
             </div>
@@ -152,7 +152,7 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
               <p class="box__content-description kv-text">Nasz wyspecjalizowany zespół zapewni Ci pomoc techniczną i&nbsp;merytoryczną na każdym etapie wdrożenia klienta, od prezentacji po uruchomienie.</p>
             </div>
           </div>
-          <div class="box lm-observer">
+          <div class="box kv-card lm-observer">
             <div class="box__icon partner-benefit-icon">
               <img width="31" height="31" src="/images/np_operation_2998632_000000-1.png" alt="" />
             </div>
@@ -168,11 +168,11 @@ const partners = (await getCollection('partnerzy')).sort((a, b) => (a.data.order
 </section>
 
 <!-- S5. CTA DLA PARTNERÓW -->
-<section class="call-expert">
+<section class="call-expert kv-section">
   <div class="container">
     <div class="row">
       <div class="col-12">
-        <div class="call-expert__wrapper lm-observer kv-on-dark">
+        <div class="call-expert__wrapper kv-panel kv-panel--dark lm-observer kv-on-dark">
           <h2 class="kv-h2">Chcesz zostać partnerem WiseB2B?</h2>
           <p class="partner-cta__text kv-text">Dołącz do naszej sieci partnerów wdrożeniowych i&nbsp;rozwijaj swój biznes razem z&nbsp;WiseB2B. Wdrażasz eCommerce dla firm handlowych lub produkcyjnych? Napisz, jakie projekty prowadzisz, a&nbsp;opowiemy, jak wygląda współpraca.</p>
           {/* NEED: model współpracy partnerskiej (marża lub prowizja, wymagania, proces wejścia) i osobny formularz dla partnerów */}

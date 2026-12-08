@@ -1,7 +1,8 @@
 // Smoke test całej strony: node scripts/smoke.mjs [baseUrl] [outDir]
 // Sprawdza każdą stronę z dist/ na desktopie (1440) i mobile (390):
 // status HTTP, title/description/H1, błędy JS, nieudane żądania, zepsute obrazy,
-// poziomy scroll, zakazane frazy, linki wewnętrzne, menu mobilne, cookie bar, rotator.
+// poziomy scroll, zakazane frazy, linki wewnętrzne, menu mobilne, cookie bar, rotator,
+// skala typografii KV i system boxów KV (sekcje, panele, karty pod hero).
 import { chromium } from 'playwright';
 import { readdirSync, statSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -108,11 +109,49 @@ for (const vp of VIEWPORTS) {
         const fs = getComputedStyle(el).fontSize;
         if (!scale.has(fs)) { const k = `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} ${fs}`; if (!offScale.has(k)) offScale.set(k, el.textContent.trim().slice(0, 30)); }
       }
+      // System boxów KV: każdy box pod hero (element z własnym tłem, pełną ramką lub cieniem)
+      // ma klasę wzorca .kv-section / .kv-band / .kv-panel / .kv-card / .kv-tile / .kv-cell / .kv-media,
+      // a każda sekcja w <main> pod hero jest .kv-section, .kv-band albo .kv-panel.
+      // Pomijamy: hero, przyciski, pigułki i ikony (< 160 x 60 px), media, okienka (fixed),
+      // nakładki na zdjęcia, tło równe tłu rodzica (niewidoczne) i komponenty z listy BOX_ALLOW.
+      const HERO = '.hp-hero, .text-logos, .supports-logos, .integrations-top, .page-hero, .demo-hero, .agent-ai-hero, .ph-hero, .case-study-hero, .single-hero';
+      const BOX_ALLOW = [
+        '.cta-newsletter, .cta-newsletter *', // pasek newslettera nad stopką (komponent CtaBlock, poza zakresem)
+        '.agent-ai-why__table, .agent-ai-why__table *', // tabela „Dlaczego Agent AI” (wiersze tabeli, Figma 119:1418)
+        '.integrations-api__boxes, .integrations-api__boxes *', // schemat Client API / Admin API (Figma 157:1196)
+      ].join(', ');
+      const PATTERN = /(^|\s)kv-(section|band|panel|card|tile|cell|media)(\s|$)/;
+      const alpha = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 0; const p = m[1].split(','); return p.length > 3 ? parseFloat(p[3]) : 1; };
+      const effBg = (el) => { for (let p = el; p; p = p.parentElement) { const c = getComputedStyle(p).backgroundColor; if (alpha(c) > 0) return c; } return 'rgb(255, 255, 255)'; };
+      const offBox = new Set();
+      const mainEl = document.querySelector('main');
+      if (mainEl) {
+        const tops = [...mainEl.children].filter((e) => !e.matches(HERO) && !e.querySelector(HERO) && e.getBoundingClientRect().height > 0 && !['SCRIPT', 'STYLE'].includes(e.tagName));
+        const inner = mainEl.querySelector(':scope > article');
+        if (inner) tops.push(...[...inner.children].filter((e) => !e.matches(HERO) && e.getBoundingClientRect().height > 0));
+        for (const t of tops) {
+          if (t.matches('article, .cta-newsletter, [class*="overlay"], [class*="popup"], [class*="lightbox"]') || getComputedStyle(t).position === 'fixed') continue;
+          if (!/(^|\s)kv-(section|band|panel)(\s|$)/.test(t.className)) offBox.add(`sekcja ${t.tagName.toLowerCase()}.${[...t.classList].join('.')} bez .kv-section/.kv-band/.kv-panel`);
+        }
+        for (const el of mainEl.querySelectorAll('*')) {
+          if (el.closest(HERO) || el.closest('svg, img, picture, video, iframe, button, input, select, textarea, label, a.wise-button, a.btn, [aria-hidden="true"], [class*="overlay"], [class*="popup"], [class*="lightbox"]')) continue;
+          if (BOX_ALLOW && el.matches(BOX_ALLOW)) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width < 160 || r.height < 60) continue;
+          const cs = getComputedStyle(el);
+          if (cs.position === 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+          const bg = alpha(cs.backgroundColor) > 0 && cs.backgroundColor !== effBg(el.parentElement);
+          const sides = ['Top', 'Right', 'Bottom', 'Left'].every((k) => cs['border' + k + 'Width'] !== '0px' && cs['border' + k + 'Style'] !== 'none');
+          const shadow = cs.boxShadow !== 'none';
+          if (!(bg || sides || shadow) || PATTERN.test(el.className)) continue;
+          offBox.add(`box ${el.tagName.toLowerCase()}.${[...el.classList].join('.')} (${bg ? 'tło ' + cs.backgroundColor : ''}${sides ? ' ramka' : ''}${shadow ? ' cień' : ''}, promień ${cs.borderTopLeftRadius})`);
+        }
+      }
       const hrefs = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
       const emptyLinks = [...document.querySelectorAll('a[href]')].filter((a) => !a.textContent.trim() && !a.querySelector('img,svg') && !a.getAttribute('aria-label')).length;
       return {
         title: document.title, meta, h1: h1.length, broken, noAlt,
-        scrollW: document.documentElement.scrollWidth, vw, overflow, hrefs, emptyLinks, offScale: [...offScale].map(([k, t]) => `${k} "${t}"`),
+        scrollW: document.documentElement.scrollWidth, vw, overflow, hrefs, emptyLinks, offBox: [...offBox], offScale: [...offScale].map(([k, t]) => `${k} "${t}"`),
         // Cytaty klientów zostają dosłowne, więc nie sprawdzamy w nich stylu.
         text: (() => {
           const quotes = [...document.querySelectorAll('.hp-testimonials__card, .case-study-quote, .about-us-opinion, blockquote, q')];
@@ -146,6 +185,7 @@ for (const vp of VIEWPORTS) {
     if (info.scrollW > info.vw + 1) add(url, vp.name, `poziomy scroll ${info.scrollW}>${info.vw}: ${info.overflow.join(', ')}`);
     if (info.emptyLinks) add(url, vp.name, `linki bez tekstu: ${info.emptyLinks}`);
     for (const o of info.offScale) add(url, vp.name, `tekst poza skalą KV (dodaj klasę .kv-*): ${o}`);
+    for (const o of info.offBox) add(url, vp.name, `${o} poza systemem boxów KV (dodaj .kv-section/.kv-band/.kv-panel/.kv-card/.kv-tile/.kv-cell/.kv-media)`);
     for (const [re, label] of FORBIDDEN) {
       const m = info.text.match(re);
       if (m) {

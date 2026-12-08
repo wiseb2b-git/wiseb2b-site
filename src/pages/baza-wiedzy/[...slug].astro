@@ -52,7 +52,7 @@ const faqItems = extractFaq(article.body || '');
   </div>
 </section>
 
-<div class="mceContentBody">
+<div class="mceContentBody kv-section">
   <div class="container">
     <div class="row">
       <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
@@ -71,7 +71,7 @@ const faqItems = extractFaq(article.body || '');
 
         <!-- Author section -->
         {author && (
-          <div class="single-author-bottom">
+          <div class="single-author-bottom kv-card">
             <div class="single-author-bottom__left">
               {authorImage && (
                 <img width="64" height="64" src={authorImage} alt={author} style="border-radius: 50%; width: 64px; height: 64px; object-fit: cover;" />
@@ -94,11 +94,11 @@ const faqItems = extractFaq(article.body || '');
 
 <ArticleCards exclude={article.id} buttonLabel="Wszystkie artykuły" />
 
-<section class="call-expert">
+<section class="call-expert kv-section">
   <div class="container">
     <div class="row">
-      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-        <div class="call-expert__wrapper lm-observer kv-on-dark">
+      <div class="col-12">
+        <div class="call-expert__wrapper kv-panel kv-panel--dark lm-observer kv-on-dark">
           <h2 class="kv-h2">Potrzebujesz szczegółowych informacji?</h2>
           <p class="job kv-text">Porozmawiaj z nami</p>
           <div class="call-expert__button">

@@ -92,3 +92,8 @@ Ostatnia aktualizacja: 2026-11-24.
 - **2026-12-07, ok. 17:40 czasu polskiego: nowa strona działa pod https://wiseb2b.eu** (przełączenie DNS w home.pl przez CEO, HTTPS przez Caddy). WordPressa nie zmieniano; stary serwis pod old.wiseb2b.eu (potrzebny certyfikat SSL w home.pl). Push na `main` wdraża produkcję automatycznie.
 - **Ochrona formularzy przed spamem (2026-12-08, P41).** Pierwsze 2 zgłoszenia od robotów ominęły honeypot. Decyzja CEO: kontrola czasu wypełnienia, token z przeglądarki i niewidoczna weryfikacja ALTCHA (własny serwer, bez cookies i zewnętrznych kont). Bez limitu zgłoszeń per IP. Na produkcji potrzebna zmienna `ALTCHA_HMAC_KEY`.
 - **Porządki w katalogu (2026-12-08, P42 a).** Kopia plików WordPressa spakowana do `archiwum/wordpress-kopia-plikow-2026-11.tar.zst` (585 MB, sprawdzona, poza gitem), katalogi `wp/`, `figma-renders/`, `.netlify` i stare zrzuty usunięte. Plik `WiseB2B.eu.fig` zostaje (kopia także w `/home/ubuntu/marketing/wiseb2b/source/`).
+
+## 2026-12-08: system boxów KV
+- Zgłoszenie CEO: sekcje i karty pod hero wyglądały różnie na różnych stronach (szerokość, marginesy, tło, zaokrąglenia, odstępy, ramki, odstęp od hero). Wprowadzony jeden system jak dla typografii: tokeny w `tokens.css` i klasy `kv-section`, `kv-band`, `kv-panel`, `kv-card`, `kv-tile`, `kv-cell`, `kv-media` (opis w `CLAUDE.md`, sekcja „System boxów KV”). Wartości z Figmy: panel 1480 px z wcięciem 60 px, promień 20, odstęp między blokami i od hero 120 px.
+- Smoke test zgłasza każdą sekcję i box spoza systemu. Zrzuty przed/po i inwentaryzacja: `.analiza-tmp/boxy/` (poza gitem).
+- Pytania do CEO z tej zmiany: w raporcie sesji (kolor kart #F6F6F6 vs #FBFBFB w Figmie, szerokość na ekranach szerszych niż 1600 px, tło sekcji artykułów i karty planów).

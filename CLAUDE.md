@@ -258,4 +258,5 @@ npm start        # serwer Node z buildu: HOST=0.0.0.0 PORT=4321 npm start (TUTAJ
 - Nie używaj bullet pointów tam, gdzie wystarczy zdanie lub dwa
 - Unikaj słów typowych dla AI: "oczywiście", "z pewnością", "warto zauważyć", "należy podkreślić", "kompleksowy", "kluczowy", "istotny", "w kontekście", "co więcej", "podsumowując"
 - Nie zaczynaj odpowiedzi od potwierdzenia pytania
+- **Odpowiedzi w rozmowie krótkie i konkretne (prośba CEO 2026-12-08):** tylko to, co trzeba zrobić teraz, bez tła, wariantów „na wszelki wypadek” i powtórzeń. Instrukcja krok po kroku: jeden etap naraz
 - Preferuj krótkie zdania nad wielokrotnie złożone

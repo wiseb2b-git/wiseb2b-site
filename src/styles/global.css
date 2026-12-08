@@ -5449,8 +5449,6 @@ p + .page-hero__actions { margin-top: 24px; }
 
 /* Blok z 4 kartami: połączona siatka 2x2 */
 .numbers-text .items > .item.kv-panel > .row {
-  position: relative;
-  z-index: 0;
   max-width: 1254px;
   margin: 0 auto;
   row-gap: 0;
@@ -5475,20 +5473,6 @@ p + .page-hero__actions { margin-top: 24px; }
 }
 .numbers-text .kv-cell .numbers-text__box-icon svg { width: 157px; height: 157px; stroke-width: 2.4; }
 .numbers-text .kv-panel--dark .kv-cell .numbers-text__box-icon { color: #29313B; }
-/* Ozdobniki wystające zza siatki (pozycje z Figmy) */
-@media (min-width: 1200px) {
-  .numbers-text .items > .item.kv-panel > .row::before,
-  .numbers-text .items > .item.kv-panel > .row::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 213px;
-    height: 143px;
-    background: center / contain no-repeat;
-  }
-  .numbers-text .items > .item.kv-panel > .row::before { left: 132px; top: -54px; background-image: url("/images/kv-Frame-152.png"); }
-  .numbers-text .items > .item.kv-panel > .row::after { right: -81px; bottom: -22px; background-image: url("/images/kv-Frame-153.png"); }
-}
 @media (max-width: 767px) {
   .numbers-text .items > .item h2 { margin-bottom: 32px; }
   .numbers-text .items > .item.kv-panel > .row > .col-md-6 .kv-cell { border-radius: 0; }
@@ -5755,7 +5739,7 @@ p + .page-hero__actions { margin-top: 24px; }
 .o-nas-exp__title { margin: 0 0 32px; }
 .o-nas-exp__title span { color: var(--color-primary-500); }
 .o-nas-exp__text { margin: 0; }
-.o-nas-exp__numbers { margin-top: auto; padding-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.o-nas-exp__numbers { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .o-nas-exp__value { margin: 0 0 8px; }
 .o-nas-exp__label { margin: 0; }
 @media (max-width: 991px) {
@@ -5991,18 +5975,11 @@ p + .page-hero__actions { margin-top: 24px; }
 .pp a { color: var(--color-primary-500); }
 
 /* --- Funkcje: panel 2x2 jak w Figmie 150:105 (ten sam wzorzec co Dla dystrybutorów) --- */
-.functions-table-wrap { position: relative; z-index: 0; max-width: 1254px; margin: 0 auto; }
+.functions-table-wrap { max-width: 1254px; margin: 0 auto; }
 .functions-table__cell { position: relative; overflow: hidden; }
 .functions-table__cell :is(h3, p) { position: relative; z-index: 1; max-width: 92%; }
 .functions-table__icon { position: absolute; top: -25px; right: -32px; width: 157px; height: 157px; color: #F0F0F0; pointer-events: none; }
 .functions-table__icon svg { width: 157px; height: 157px; stroke-width: 2.4; }
-@media (min-width: 1200px) {
-  .functions-table-wrap::before, .functions-table-wrap::after {
-    content: ""; position: absolute; z-index: -1; width: 213px; height: 143px; background: center / contain no-repeat;
-  }
-  .functions-table-wrap::before { left: 132px; top: -54px; background-image: url("/images/kv-Frame-152.png"); }
-  .functions-table-wrap::after { right: -81px; bottom: -22px; background-image: url("/images/kv-Frame-153.png"); }
-}
 @media (min-width: 1200px) { .functions-table-wrap { margin-top: 72px; } }
 
 /* --- Partnerzy: karta partnera wg Figmy 51:1727 (jedno tło, logo po lewej, mały przycisk) --- */
@@ -6059,6 +6036,8 @@ p + .page-hero__actions { margin-top: 24px; }
        .kv-tile--light   biały kafelek w jasnym panelu (wiersze „Co więcej”)
      .kv-media           ramka zdjęcia, zrzutu ekranu lub wideo: promień 20, przycięcie;
                          tło i cień (np. zrzut na ciemnym panelu) zostają w komponencie
+     .kv-deco            ozdobniki KV (fioletowe kształty) wyglądające zza dwóch narożników
+                         siatki kart: lewy górny i prawy dolny, symetrycznie (od 1200 px)
      .kv-cell            komórka połączonej siatki (Figma „Dla kogo”, Funkcje):
                          #F6F6F6 z ramką #E6E6E6, w ciemnym panelu #222931 / #2E3640;
                          zaokrąglenie narożników siatki ustala komponent
@@ -6159,6 +6138,21 @@ p + .page-hero__actions { margin-top: 24px; }
   :is(.kv-panel--dark, .kv-band--dark, .kv-card--dark) .kv-tile { background-color: var(--kv-bg-tile-dark) !important; }
 
   .kv-media { border-radius: var(--kv-radius) !important; overflow: hidden; }
+
+  .kv-deco { position: relative; z-index: 0; }
+  @media (min-width: 1200px) {
+    .kv-deco::before, .kv-deco::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: var(--kv-deco-w);
+      height: var(--kv-deco-h);
+      background: center / contain no-repeat;
+      pointer-events: none;
+    }
+    .kv-deco::before { left: calc(-1 * var(--kv-deco-x)); top: calc(-1 * var(--kv-deco-y)); background-image: url("/images/kv-Frame-152.png"); }
+    .kv-deco::after { right: calc(-1 * var(--kv-deco-x)); bottom: calc(-1 * var(--kv-deco-y)); background-image: url("/images/kv-Frame-153.png"); }
+  }
 
   .kv-cell {
     background-color: var(--kv-bg-cell) !important;

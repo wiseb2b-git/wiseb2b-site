@@ -138,7 +138,7 @@ Stare pliki WP CSS zostały usunięte. Zostały tylko:
   - `kv-band` (`--gray`, `--dark`): pas na całą szerokość okna, bez zaokrągleń, tło #FBFBFB / #F3F3F3 / #20262E.
   - `kv-panel` (`--dark`, `--narrow`, `--accent`): zaokrąglony panel #FBFBFB / #20262E, szerokość 1480 z wcięciem od okna, odstęp 60 / 60 (wąski 980 px: FAQ, cytat).
   - `kv-card` (`--lg`, `--outline`, `--flush`, `--dark`, `--accent`): karta #F6F6F6, promień 20, odstęp 28, bez ramki i cienia; w ciemnym panelu lub pasie #262E38.
-  - `kv-tile` (`--light`): mały kafelek (wiersz statystyki, element listy), #EEEEEE, promień 10. `kv-cell`: komórka połączonej siatki (Dla kogo, Funkcje). `kv-media`: ramka zdjęcia lub wideo (promień 20).
+  - `kv-tile` (`--light`): mały kafelek (wiersz statystyki, element listy), #EEEEEE, promień 10. `kv-cell`: komórka połączonej siatki (Dla kogo, Funkcje). `kv-media`: ramka zdjęcia lub wideo (promień 20). `kv-deco`: fioletowe ozdobniki zza lewego górnego i prawego dolnego narożnika siatki kart (tokeny `--kv-deco-*`).
 - Pierwszy blok pod hero ma pełny odstęp `--kv-space` (120 px). Ciemny panel i pas same ustawiają kolory tekstu jak `kv-on-dark`.
 - Style komponentów ustalają tylko układ wewnątrz (siatki, kolumny, obrazy). **Nie dodajemy w komponentach `background`, `border-radius`, `padding`, `border`, `box-shadow` ani szerokości dla sekcji i kart.** Zmiana wyglądu boxów = zmiana tokenu.
 - **Smoke test zgłasza box spoza systemu:** sekcję w `<main>` pod hero bez `kv-section`/`kv-band`/`kv-panel` oraz element (min. 160 x 60 px) z własnym widocznym tłem, pełną ramką lub cieniem bez klasy wzorca. Wyjątki (lista `BOX_ALLOW` w `scripts/smoke.mjs`): pasek newslettera, tabela „Dlaczego Agent AI”, schemat Client/Admin API.

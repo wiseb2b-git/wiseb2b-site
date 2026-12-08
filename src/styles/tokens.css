@@ -89,6 +89,10 @@
   --kv-tile-pad: 20px 24px;
   --kv-bg-tile: #EEEEEE;      /* kafelek na jasnym tle (Figma: #EEEEEE) */
   --kv-bg-tile-dark: #1D232A; /* kafelek na ciemnym tle (Figma: #1D232A) */
+  --kv-deco-w: 213px;         /* ozdobnik zza siatki kart (Figma 68:124, kształt 213 x 143) */
+  --kv-deco-h: 143px;
+  --kv-deco-x: 48px;          /* ile ozdobnik wystaje w bok zza narożnika siatki (mieści się w odstępie panelu) */
+  --kv-deco-y: 22px;          /* ile wystaje w pionie (Figma: 22 px przy dolnym narożniku) */
   --kv-line: #E6E6E6;         /* ramka komórki, karta z obrysem */
   --kv-line-dark: #2E3640;
 

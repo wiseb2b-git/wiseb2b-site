@@ -29,6 +29,9 @@ rola_w_mapie: "Linia marki + kim jesteśmy + claim. Elementy stałe: 3 filary, b
 ## S3. Claim i cztery elementy platformy
 - **Eyebrow:** Commerce B2B Platform
 - **Tytuł sekcji:** Jedyna platforma Commerce B2B [[AI-Native]] z Panelem Handlowca i otwartym kodem
+- **Lead sekcji (PROPOZYCJA do akceptacji (2026-12-08)):** akapit definiujący pod tytułem sekcji, przed kartami. Dwa warianty, CEO wybiera jeden.
+  - **Wariant B (rekomendowany):** WiseB2B to platforma Commerce B2B, w której w jednym środowisku spotykają się samoobsługa klienta, praca handlowca i agenci AI. Służy dystrybutorom i producentom, którzy sprzedają stałym klientom: pracuje na cenach i warunkach z ERP (gotowe integracje z Teneum, Comarch XL, Comarch Optima, enova365 i Subiektem), działa w WiseB2B Cloud albo OnPremise i nie pobiera prowizji od obrotu.
+  - **Wariant A:** WiseB2B to platforma Commerce B2B dla dystrybutorów, hurtowni i producentów, w której stali klienci zamawiają sami na cenach i warunkach z ERP, handlowcy pracują w Panelu Handlowca, a agenci AI wykonują rutynowe operacje. Ma gotowe integracje z Teneum, Comarch XL i Optima, enova365 oraz Subiektem, działa w WiseB2B Cloud albo OnPremise i nie pobiera opłat od obrotu.
 - **Karty:**
   1. **Platforma eCommerce B2B**: Pełen zestaw gotowych modułów dla handlu i dystrybucji, dedykowanych specyfice i złożoności relacji B2B. W standardzie dostajesz 37 modułów w 13 obszarach, w tym cenniki z hierarchią, kredyt kupiecki i sub-konta dla zakupowców klienta.
      CTA: Przejdź do szczegółów → /platforma-commerce-b2b/
@@ -39,6 +42,8 @@ rola_w_mapie: "Linia marki + kim jesteśmy + claim. Elementy stałe: 3 filary, b
   4. **Mądre dopasowanie**: Zaczyna się od pomysłu, czym i jak się wyróżnić, aby rozwijać rynek. Platforma eCommerce B2B wspiera strategię w wielu obszarach. Customizacja procesów i dopasowanie są koniecznością. Każdy element rozbudujesz pluginem bez naruszania kodu standardowego, więc aktualizacja do nowej wersji nie kasuje Twoich zmian.
      CTA: Przejdź do szczegółów → /funkcje/
 > Źródło: maj + v4 (claim AI-Native). Zmiany: (1) dopisane 37 modułów w 13 obszarach i trzy przykłady B2B, bo „pełen zestaw” nie przechodzi testu „da się sprawdzić” [P46]; (2) zdanie CEO „zarówno przy obsłudze klienta, jak i szybkim procesie wdrożenia” wraca (redakcja); wypada tylko niejasna końcówka „na nowy poziom efektywności” (powtarza „efektywności” z pierwszego zdania); dopisane, dla kogo pracują agenci i że pluginy powstają z AI; (3) do Panelu jedno zdanie z mapy (te same ceny, warunki, stany, karta klienta); (4) do „Mądrego dopasowania” mechanizm pluginów zamiast ogólnika. Pierwsze zdania kart CEO bez zmian. Literówka maja „Castomizacja” poprawiona już w v4.
+
+> **Lead sekcji, PROPOZYCJA do akceptacji (2026-12-08).** Cel: cytowalność w wyszukiwarkach AI (Google AI Overviews, ChatGPT, Perplexity). Audyt GEO (2026-12-07, znalezisko 3) wskazał, że na stronie głównej nie ma zdania „WiseB2B to…”; H1 to trzy hasła, a lead hero mówi „Platforma eCommerce B2B…” bez podmiotu „WiseB2B”. Wyszukiwarki AI cytują akapity, które same definiują podmiot, dlatego zdanie zaczyna się od nazwy marki i zawiera dla kogo, co łączy, ERP, model wdrożenia i brak opłat od obrotu. Miejsce: lead S3, bezpośrednio pod claimem „Jedyna platforma…”, przed kartami. Hero zostaje bez zmian (trzy rotujące hasła, lead CEO, decyzje P27 i P28). Claim „Jedyna platforma…” zostaje jako tytuł sekcji; akapit go rozwija, nie zastępuje. Wariant B rekomendowany, bo pierwsze zdanie to słowo w słowo „Kim jesteśmy” z mapy komunikacji (§1) i one-liner z kontekstu (§1): ta sama definicja w wielu miejscach (strona, `llms.txt`, dane strukturalne) wzmacnia rozpoznanie marki jako bytu. Wariant A ma wszystkie konkrety w pierwszym zdaniu, ale nowe brzmienie. Długość: B 57 słów, A 57 słów. Nazwy ERP wg listy potwierdzonej przez CEO; „Comarch XL i Optima” w A zgodnie z FAQ „Dla dystrybutorów”. Bez cen (decyzja CEO 2026-12-04: kwoty tylko na stronie Plany).
 
 ## S4. Dlaczego WiseB2B?
 - **Tytuł sekcji:** Dlaczego WiseB2B?
@@ -110,3 +115,17 @@ rola_w_mapie: "Linia marki + kim jesteśmy + claim. Elementy stałe: 3 filary, b
 - [NEED] Slajd 1 obiecuje „środowisko demo”, na którym można przetestować Agenta AI bez zobowiązań. Do potwierdzenia, czy jest publiczny dostęp, czy chodzi o pokaz w ramach „Zamów demo”. Jeśli to drugie: „Na pokazie demo zobaczysz go na scenariuszach z Twojej firmy.”
 - [NEED] Strona główna nie ma końcowego CTA przed stopką poza newsletterem (sekcja z v4 wypadła decyzją CEO). Blok CtaBlock z formularzami jest w layoucie; jeśli zostaje, tekst bez zmian.
 - Cel przycisku „Poznaj nasz zespół” (S8): /o-nas/ jak w kodzie czy /zespol-wiseb2b/ jak sugeruje Figma.
+
+## Źródła faktów i pytania do CEO: propozycja z 2026-12-08 (lead S3)
+Fakty użyte w obu wariantach:
+- „WiseB2B to platforma Commerce B2B, w której w jednym środowisku spotykają się samoobsługa klienta, praca handlowca i agenci AI”: `.knowledge/WiseB2B - kontekst marketingowy.md` §1 (One-liner) = `.knowledge/WiseB2B - mapa komunikacji.md` §1 (Kim jesteśmy).
+- Dla kogo (dystrybutorzy, producenci, stali klienci): kontekst §2 (ICP, progi: min. 100 stałych klientów); „hurtownie” w wariancie A jak w FAQ CEO na `/platforma-commerce-b2b/` (pyt. 9).
+- Stali klienci zamawiają sami na cenach i warunkach z ERP, handlowcy w Panelu Handlowca, agenci AI wykonują operacje: kontekst §1 (What it does).
+- Gotowe integracje: Teneum, Comarch XL, Comarch Optima, enova365, Subiekt: kontekst §6 i §15 (lista ERP potwierdzona przez CEO).
+- WiseB2B Cloud albo OnPremise: kontekst §1 (Product type).
+- Bez prowizji / opłat od obrotu: kontekst §1 (Business model: brak opłat od obrotu, GMV) i §10 (słownik pisowni).
+
+Pytania do CEO:
+- Który wariant leadu (A czy B) i czy miejsce pod claimem w S3 jest dobre? Alternatywa: osobny akapit tuż pod kartą hero, poza nią (wyżej na stronie, ale zmienia układ wokół hero).
+- OnPremise jest dostępny w Professional i Enterprise (kontekst §1), a lead podaje go bez zastrzeżenia o pakiecie, zgodnie z zasadą „ceny i pakiety tylko na stronie Plany”. Czy tak zostaje?
+- Czy to samo zdanie definiujące ma trafić do `llms.txt` i opisu `Organization` w danych strukturalnych (spójna definicja marki)? To zmiana w `src/` i `public/`, poza copy deckiem.

@@ -86,7 +86,10 @@ export default defineConfig({
     '/partnerzy/satisfly/': { status: 301, destination: '/partnerzy-wdrozeniowi/' },
     '/prezentacja-produktowa/': { status: 301, destination: '/zamow-demo/' },
     '/case-study-triplex/': { status: 301, destination: '/case-study/triplex/' },
-    '/case-study-vmp/': { status: 301, destination: '/case-study/vmp/' }
+    '/case-study-vmp/': { status: 301, destination: '/case-study/vmp/' },
+    // adresy z ruchem w Search Console bez odpowiednika (2026-12-08)
+    '/case-study/liderzy-rynku-wdrazaja-wise/': { status: 301, destination: '/wdrozenia/' },
+    '/2026/05/09/dedykowana-czy-gotowa-platforma-b2b-na-co-sie-zdecydowac/': { status: 301, destination: '/baza-wiedzy/dedykowana-czy-gotowa-platforma-b2b-na-co-sie-zdecydowac/' }
   },
   integrations: [sitemap({
     filter: (page) => !SITEMAP_EXCLUDE.some((p) => page.includes(p)),

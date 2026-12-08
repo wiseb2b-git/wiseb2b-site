@@ -56,3 +56,6 @@ playwright-report/
 
 # Kontekst marketingowy (dane wewnętrzne, repo jest publiczne)
 .agents/
+
+# Archiwa lokalne (kopia WordPressa itp.), nie trafiają do repo
+archiwum/

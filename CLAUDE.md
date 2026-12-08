@@ -1,7 +1,7 @@
 # WiseB2B Site — migracja WordPress → Astro
 
 ## Co to jest
-Strona marketingowa firmy WiseB2B (platforma e-Commerce B2B). Źródłem prawdy wizualnej jest plik Figma (`WiseB2B.eu.fig`) oraz aktualny WordPress (`wiseb2b.eu`). Cel: odwzorowanie nowego Key Visual z Figma/WP w Astro SSG.
+Strona marketingowa firmy WiseB2B (platforma e-Commerce B2B). Źródłem prawdy wizualnej jest plik Figma (`WiseB2B.eu.fig`) oraz stary WordPress (od 2026-12-07 pod `old.wiseb2b.eu`; `wiseb2b.eu` to już nowa strona). Cel: odwzorowanie nowego Key Visual z Figma/WP w Astro SSG.
 
 ## Pamięć i ustalenia (ZASADA)
 - **Nie zapisujemy niczego w pamięci Claude** (auto-memory, `~/.claude/projects/.../memory`). Wszystko, co ma przetrwać między sesjami, zapisujemy w plikach projektu.
@@ -61,7 +61,7 @@ Co wymaga pracy:
 - Hosting: własny serwer z Caddy (HTTPS, reverse proxy po subdomenach). Strona działa jako serwer Node (`@astrojs/node`, tryb standalone, wersja przypięta do 10.0.2 pod Astro 6.0.4). Netlify nieużywany od 2026-11.
 - Formularze (`/api/contact/`) wysyłają maile przez SMTP: zmienne `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`, `MAIL_FROM` w środowisku procesu. Domeny, z których przyjmujemy POST, są w `security.allowedDomains` w `astro.config.mjs` (nowa domena = wpis tam).
 - Antyspam formularzy (od 2026-12-08): honeypot `bot-field`, niewidoczny widget ALTCHA (`src/components/AltchaGuard.astro`, proof of work, bez cookies), wyzwanie z `/api/altcha/`, weryfikacja w `src/lib/altcha.ts` (podpis HMAC, minimum 3 s od wydania wyzwania, jednorazowe rozwiązanie). Klucz w zmiennej `ALTCHA_HMAC_KEY` (bez niej proces używa losowego klucza i ostrzega w logu). Odrzucone zgłoszenie dostaje 200 jak przy honeypocie, a w logu jest linia `Form rejected as spam` z powodem. Każdy nowy formularz do `/api/contact/` musi mieć `<AltchaGuard />` i przed wysyłką `await window.wiseAltcha.ready(form)`.
-- Aktualna strona WP: `https://wiseb2b.eu`
+- Stary WordPress: `https://old.wiseb2b.eu` (hosting home.pl, certyfikat nieważny, `curl -k`). Nowa strona: `https://wiseb2b.eu`
 
 ## Zasoby do pracy (LOKALNE, nie używaj MCP)
 
@@ -96,12 +96,10 @@ Co wymaga pracy:
 | `160:3209` | [Desktop] Knowledge base | `/baza-wiedzy/` |
 | `160:4116` | [Desktop] Knowledge base > Entry | `/baza-wiedzy/[slug]/` |
 
-### Lokalny WordPress (offline kopia)
-- Katalog: `wp/` (pełna kopia WP, Elementor theme `hello-elementor`)
-- Uwaga: Elementor trzyma treść w bazie, nie w plikach. Do treści używaj `curl` na `wiseb2b.eu` (strona jest live)
-- Assety WP: `wp/wp-content/uploads/2026/05/` (608 plików) i `06/` (105 plików). Screenshoty aplikacji, loga, SVG ikony (Remix Icon, MIT), tła, dekoracje, zdjęcia stockowe
-- GIF-y demo: `wp/lp/gifs/` i `wp/lp/funkcjonalnosc/gifs/`
-- Przykład pobrania HTML strony: `curl -s -L "https://wiseb2b.eu/podstrona/"`
+### Kopia WordPressa (archiwum)
+- Pliki starego WP (motyw Elementor, uploads, GIF-y z `lp/`, dwie kopie zapasowe wpvivid z maja i czerwca 2026) są spakowane w `archiwum/wordpress-kopia-plikow-2026-11.tar.zst` (poza gitem, 2026-12-08). Rozpakowanie jednego katalogu: `tar -I zstd -xf archiwum/wordpress-kopia-plikow-2026-11.tar.zst wp/wp-content/uploads/2026/05`
+- Elementor trzyma treść w bazie, nie w plikach. Do treści starej strony: `curl -sk -L "https://old.wiseb2b.eu/podstrona/"`
+- Grafiki potrzebne nowej stronie są już w `public/`. Obrazy stron z Figmy generujemy na bieżąco (`npx @grida/refig`), bez trzymania katalogu renderów.
 
 ### Wiedza biznesowa
 Katalog `.knowledge/` zawiera materiały o marce, ofercie i zasadach komunikacji. Spis, role plików i hierarchia źródeł: `.knowledge/README.md`. Master dla skilli marketingowych: `.knowledge/WiseB2B - kontekst marketingowy.md`. Przy tworzeniu treści czerpać z tych materiałów. `.knowledge/screenshots` zawiera printscreeny z platformy WiseB2B.
@@ -238,8 +236,8 @@ npm start        # serwer Node z buildu: HOST=0.0.0.0 PORT=4321 npm start (TUTAJ
 - **Push na `main` = wdrożenie na produkcję** (serwer sam pobiera nową wersję w ciągu ok. 2 minut, od 2026-12-07). Dlatego przed każdym pushem: build, smoke test na stronie testowej (port 4321) bez problemów.
 - Nowe style dodawać do `src/styles/global.css`, nie tworzyć nowych plików CSS
 - Typografia tylko przez klasy `.kv-*` i tokeny `--kv-*`. Błąd wizualny poprawiamy we wzorcu (token, klasa), nie na pojedynczej stronie, i sprawdzamy go na wszystkich stronach
-- Przy pracy nad stroną: porównywać z Figma (konwertować node do JSON/PNG) i z WP (curl HTML)
-- Zawsze najpierw szukać zasobów lokalnie (wp/wp-content/uploads, WiseB2B.eu.fig), potem dopiero sięgać do MCP/sieci
+- Przy pracy nad stroną: porównywać z Figma (konwertować node do JSON/PNG) i ze starym WP (`curl -sk` na old.wiseb2b.eu)
+- Zawsze najpierw szukać zasobów lokalnie (`public/`, WiseB2B.eu.fig, archiwum WP), potem dopiero sięgać do MCP/sieci
 - Używać techpage zamiast playwright jeśli wystarcza (szybsze)
 
 ## Styl pisania

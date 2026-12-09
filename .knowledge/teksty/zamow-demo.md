@@ -48,6 +48,17 @@ rola_w_mapie: Punkt konwersji. Około 60 minut, pokaz na żywo, dopasowanie do f
 - **Komunikat błędu pola:** To pole jest wymagane
 > Źródło: maj (tytuł formularza prezentacji, pola, zgoda, komunikat błędu), live (tytuł formularza konsultacji), kod (podpowiedzi, przycisk). Komunikat po wysłaniu nowy, bez czasu odpowiedzi (zasada CEO: czasy reakcji określa umowa, tu nie obiecujemy terminu).
 
+### Mail z potwierdzeniem do osoby z formularza (od 2026-12-09, prośba CEO)
+- **Temat:** WiseB2B: otrzymaliśmy Twoje zgłoszenie
+- **Treść:**
+  Dzień dobry,
+  dziękujemy za zgłoszenie przez formularz na wiseb2b.eu ({rodzaj: „rezerwacja prezentacji” albo „konsultacja z ekspertem”}). Odezwiemy się, żeby ustalić termin spotkania.
+  Jeśli chcesz coś dodać, odpowiedz na tę wiadomość.
+  Zespół WiseB2B
+  {telefon, e-mail, adres strony z `src/data/firma.ts`}
+  Mała stopka: Otrzymujesz tę wiadomość, bo ktoś podał ten adres w formularzu na wiseb2b.eu. Jeśli to nie Ty, zignoruj ją.
+> Bez imienia z formularza i bez innych wpisanych danych: mail idzie na adres podany przez nieznaną osobę, więc nie może nieść treści od niej (ochrona przed wysyłaniem spamu naszym serwerem). Bez terminu odpowiedzi (jak wyżej). Odpowiedź trafia na `kontakt@wiseb2b.eu`.
+
 ## S6. Zaplecze: Sente
 - **Eyebrow:** Sente, zaplecze WiseB2B
 - **Tekst:** Od 25 lat projektujemy i wdrażamy rozwiązania informatyczne wspierające efektywność i rozwój biznesu naszych klientów. Z naszych rozwiązań skorzystało już ponad 100 klientów z różnych branż. Wspieramy firmy poprzez dostarczanie dopasowanych systemów ERP, WMS, CRM i B2B oraz dedykowanych narzędzi, takich jak WiseB2B.

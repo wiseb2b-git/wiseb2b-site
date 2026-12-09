@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
 import { rejectReason } from '../../lib/altcha';
+import { FIRMA } from '../../data/firma';
 
 export const prerender = false;
 
@@ -9,6 +10,37 @@ const clean = (v: FormDataEntryValue | null, max: number) =>
   (v?.toString() || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 const esc = (v: string) =>
   v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// Formularze, po których osoba dostaje potwierdzenie (form_name z zamow-demo.astro -> rodzaj w treści maila).
+const CONFIRM_KINDS: Record<string, string> = {
+  'Zarezerwuj prezentację:': 'rezerwacja prezentacji',
+  'Chcę skonsultować się z ekspertem:': 'konsultacja z ekspertem',
+};
+
+function confirmation(kind: string) {
+  const site = 'https://wiseb2b.eu';
+  const subject = 'WiseB2B: otrzymaliśmy Twoje zgłoszenie';
+  const lead = `dziękujemy za zgłoszenie przez formularz na wiseb2b.eu (${kind}). Odezwiemy się, żeby ustalić termin spotkania.`;
+  const more = 'Jeśli chcesz coś dodać, odpowiedz na tę wiadomość.';
+  const footer = 'Otrzymujesz tę wiadomość, bo ktoś podał ten adres w formularzu na wiseb2b.eu. Jeśli to nie Ty, zignoruj ją.';
+  const text = [
+    'Dzień dobry,', '', lead, more, '', 'Zespół WiseB2B',
+    `${FIRMA.telefonWidoczny} | ${FIRMA.email} | ${site}`, '', '--', footer,
+  ].join('\n');
+  const html = `
+    <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#20262e;max-width:560px;">
+      <p>Dzień dobry,</p>
+      <p>${lead}</p>
+      <p>${more}</p>
+      <p style="margin-top:24px;"><strong>Zespół WiseB2B</strong><br>
+        <a href="tel:${FIRMA.telefon}" style="color:#512da8;">${FIRMA.telefonWidoczny}</a> |
+        <a href="mailto:${FIRMA.email}" style="color:#512da8;">${FIRMA.email}</a> |
+        <a href="${site}/" style="color:#512da8;">wiseb2b.eu</a></p>
+      <p style="margin-top:24px;font-size:12px;color:#686c71;">${footer}</p>
+    </div>
+  `;
+  return { subject, text, html };
+}
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -91,6 +123,18 @@ export const POST: APIRoute = async ({ request }) => {
       text,
       html,
     });
+
+    // Potwierdzenie dla osoby z formularza demo (tekst: .knowledge/teksty/zamow-demo.md, S5).
+    // Bez treści wpisanych w formularz: adres podaje nieznana osoba, więc mail nie może nieść jej tekstu.
+    // Błąd potwierdzenia nie psuje zgłoszenia (mail do nas już wyszedł).
+    const kind = CONFIRM_KINDS[formName];
+    if (kind) {
+      try {
+        await transporter.sendMail({ from: mailFrom, to: email, replyTo: FIRMA.email, ...confirmation(kind) });
+      } catch (err) {
+        console.error('Confirmation mail error:', err);
+      }
+    }
 
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,

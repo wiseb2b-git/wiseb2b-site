@@ -11,8 +11,11 @@ rola_w_mapie: warstwa bezpieczeństwa: 6 etapów, sprint analityczny 1–4 tyg. 
 # proces-wdrozenia: tekst do wdrożenia
 
 ## S1. Hero
+> **PROPOZYCJA 2026-12-09 (P72 a, dziennik 2026-12-09-03), czeka na akceptację CEO.** Fraza „wdrożenie platformy b2b” ma najwięcej wyświetleń w Search Console (poz. 43). Strona ma już FAQ z czasem wdrożenia, więc zmieniamy tylko tytuł i H1.
 - **Badge:** Proces wdrożenia
 - **H1:** [[Proces wdrożenia]] platformy B2B
+- **H1 (propozycja):** [[Wdrożenie platformy B2B]] krok po kroku
+- **Title (propozycja):** Wdrożenie platformy B2B: proces krok po kroku
 - **Lead:** Zanim rozpoczniesz korzystanie z WiseB2B, przeprowadzimy Cię przez proces implementacji w sześciu krokach. Długość i złożoność każdego z etapów zależy od poziomu skomplikowania Twojego biznesu i charakterystyki potrzeb. Najczęściej całe wdrożenie trwa od 2 do 6 miesięcy.
 - **CTA:** Zamów demo → /zamow-demo/
 > Źródło: maj = Figma (H1 z maja). Zmiany: dopisane trzecie zdanie. Powód: obiekcja „wdrożenie potrwa rok” (kontekst §8) to pierwsze pytanie czytelnika tej strony, a CEO w leadzie mówi tylko, że długość „zależy”; liczba 2–6 miesięcy wg [P49] a.

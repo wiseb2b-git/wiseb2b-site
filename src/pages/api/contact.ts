@@ -100,6 +100,9 @@ export const POST: APIRoute = async ({ request }) => {
       html,
     });
 
+    // Udane zgłoszenie w logu (bez danych osoby): miara do dziennika zmian (liczba zgłoszeń z formularzy).
+    console.log(`Form sent (${formName})`);
+
     // Potwierdzenie dla osoby z formularza demo (szablon: src/lib/confirmation-email.ts).
     // Bez treści wpisanych w formularz: adres podaje nieznana osoba, więc mail nie może nieść jej tekstu.
     // Błąd potwierdzenia nie psuje zgłoszenia (mail do nas już wyszedł).

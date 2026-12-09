@@ -48,7 +48,7 @@ Testy mechanizmów, gdy zmiana ich dotyczy:
 
 ## Etap 5. Raport dla CEO przed wdrożeniem
 1. Uzupełnij „Weryfikację na wersji testowej” we wpisie, ustaw `status: test` i wygeneruj raport jeszcze raz z `--wpis` (HTML łączy wpis z automatycznymi różnicami i zrzutami: przed, po, mapa różnic).
-2. Opublikuj `.analiza-tmp/raporty-zmian/<id>/` jako artefakt (narzędzia `claude-artifacts`: najpierw `guide`, potem `publish_files` z `index.html` i `zrzuty/*.jpg`; przy kolejnej wersji raportu republish tego samego artefaktu). Jeśli artefakty są niedostępne: wyślij `index.html` przez `SendUserFile`.
+2. Opublikuj `.analiza-tmp/raporty-zmian/<id>/` jako artefakt (narzędzia `claude-artifacts`: najpierw `guide`, potem `publish_files` z `index.html` i `zrzuty-male/*.jpg`, nie z pełnymi `zrzuty/`, które są za duże; przy kolejnej wersji raportu republish tego samego artefaktu). Po uzupełnieniu wpisu HTML odświeża `--tylko-html` bez ponownego przeglądania stron. Zmianę baneru cookies pokazuje `--z-cookies`. Jeśli artefakty są niedostępne: wyślij `index.html` przez `SendUserFile`.
 3. Wpisz link do raportu we wpisie.
 4. Wiadomość do CEO: 3 do 5 linijek (ile stron, co najważniejsze, wynik testów, link) i pytanie P## o zgodę na wdrożenie. Bez zgody nie ma pushu.
 

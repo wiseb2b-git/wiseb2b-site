@@ -65,12 +65,28 @@ if (cmd === 'nowy') {
   const tmp = `.analiza-tmp/pomiary`; mkdirSync(tmp, { recursive: true });
   writeFileSync(join(tmp, `${id}-${faza}-gsc.json`), JSON.stringify(raw, null, 2));
   console.log(`GSC, ${dni} dni do ${today} (${faza}):`);
-  for (const s of strony) {
-    const r = rows.filter((x) => new URL(x.keys[1]).pathname === s);
+  // Stare adresy WordPressa (?page_id=, ?p=) przekierowane na stronę: Google długo przypisuje im ruch, więc liczymy je osobno.
+  const old = new Map(); // '?page_id=849' -> '/dla-producentow/'
+  try {
+    const caddy = readFileSync('/home/ubuntu/server-config/caddy/sites/_wp-redirects.caddy', 'utf8');
+    const q = Object.fromEntries([...caddy.matchAll(/@(\S+) query (\S+)/g)].map((m) => [m[1], m[2]]));
+    for (const m of caddy.matchAll(/redir @(\S+) (\S+) 301/g)) if (q[m[1]]) old.set('?' + q[m[1]], m[2]);
+  } catch { /* brak mapy: tylko nowe adresy */ }
+  const sum = (label, r) => {
     const cl = r.reduce((a, x) => a + x.clicks, 0), im = r.reduce((a, x) => a + x.impressions, 0);
     const pos = im ? r.reduce((a, x) => a + x.position * x.impressions, 0) / im : 0;
-    console.log(`\n${s}: kliknięcia ${cl}, wyświetlenia ${im}, CTR ${im ? (100 * cl / im).toFixed(1) : 0}%, średnia pozycja ${pos.toFixed(1)}`);
-    for (const x of r.sort((a, b) => b.impressions - a.impressions).slice(0, 10)) console.log(`  „${x.keys[0]}”: ${x.impressions} wyśw., ${x.clicks} kl., poz. ${x.position.toFixed(1)}`);
+    console.log(`${label}: kliknięcia ${cl}, wyświetlenia ${im}, CTR ${im ? (100 * cl / im).toFixed(1) : 0}%, średnia pozycja ${pos.toFixed(1)}`);
+    // Ta sama fraza bywa w kilku wierszach (różne adresy): sumujemy po frazie
+    const byQ = new Map();
+    for (const x of r) { const e = byQ.get(x.keys[0]) || { im: 0, cl: 0, pw: 0 }; e.im += x.impressions; e.cl += x.clicks; e.pw += x.position * x.impressions; byQ.set(x.keys[0], e); }
+    for (const [k, e] of [...byQ].sort((a, b) => b[1].im - a[1].im).slice(0, 10)) console.log(`  „${k}”: ${e.im} wyśw., ${e.cl} kl., poz. ${(e.pw / e.im).toFixed(1)}`);
+  };
+  for (const s of strony) {
+    console.log('');
+    sum(s, rows.filter((x) => { const u = new URL(x.keys[1]); return u.pathname === s && !u.search; }));
+    const olds = [...old].filter(([, to]) => to === s).map(([k]) => k);
+    const r = rows.filter((x) => olds.includes(new URL(x.keys[1]).search));
+    if (r.length) sum(`  stare adresy WP (${olds.join(', ')})`, r);
   }
 } else {
   console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 6).join('\n'));

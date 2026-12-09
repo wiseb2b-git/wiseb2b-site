@@ -16,7 +16,7 @@
     var KEY = 'wb-consent';
     var bar = document.getElementById('cookieBar');
     if (!bar) return;
-    var show = function () { bar.style.display = 'block'; };
+    var show = function () { bar.style.display = 'flex'; };
     var hide = function () { bar.style.display = 'none'; };
     var choice = localStorage.getItem(KEY);
     if (choice !== 'granted' && choice !== 'denied') show();

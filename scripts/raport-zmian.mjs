@@ -5,8 +5,10 @@
 //
 // Użycie (z katalogu projektu):
 //   node scripts/raport-zmian.mjs --out .analiza-tmp/raporty-zmian/<id> [--przed https://wiseb2b.eu] [--po http://213.32.66.251:4321]
-//        [--wpis .knowledge/dziennik-zmian/<rok>/<id>.md] [--bez-zrzutow] [--strony /,/zamow-demo/]
-// Wynik w --out: raport.json, raport.md, index.html (z wpisem dziennika, jeśli podano --wpis), zrzuty/*.jpg.
+//        [--wpis .knowledge/dziennik-zmian/<rok>/<id>.md] [--bez-zrzutow] [--strony /,/zamow-demo/] [--tylko-html]
+//        [--z-cookies] (zrzuty z banerem cookies, gdy zmiana go dotyczy; domyślnie ukryty)
+// Wynik w --out: raport.json, raport.md, index.html (z wpisem dziennika, jeśli podano --wpis), zrzuty/*.jpg,
+// zrzuty-male/*.jpg (lekkie kopie dla index.html; do artefaktu publikujemy index.html + zrzuty-male).
 // Uwaga: serwer testowy działa po http, więc przeglądarka dostaje flagę „traktuj jako bezpieczny” (ALTCHA i inne API).
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -88,7 +90,7 @@ function gitZmiany() {
 
 // ---------- pobranie stanu strony ----------
 const KILL_MOTION = `*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}
-.lm-observer{opacity:1!important;transform:none!important}#cookieBar,.cookie-info{display:none!important}`;
+.lm-observer{opacity:1!important;transform:none!important}` + (flag('--z-cookies') ? '' : '#cookieBar,.cookie-info{display:none!important}');
 
 async function snapshot(page, base, path) {
   const resp = await page.goto(base + path, { waitUntil: 'networkidle', timeout: 45000 }).catch((e) => ({ status: () => 0, err: e }));
@@ -107,6 +109,9 @@ async function snapshot(page, base, path) {
       const hk = norm(h?.innerText); const key = (hk.length > 70 ? hk.slice(0, 70) + '…' : hk) || (el.className && String(el.className).split(' ')[0]) || `blok ${i + 1}`;
       return { key, text: norm(el.innerText) };
     });
+    // Stopka jest poza <main>, a zmienia się na wszystkich stronach: porównujemy ją jako osobną sekcję.
+    const footer = q('footer');
+    if (footer) sections.push({ key: 'Stopka', text: norm(footer.innerText) });
     return {
       title: document.title,
       description: q('meta[name="description"]')?.content || '',
@@ -128,9 +133,10 @@ async function snapshot(page, base, path) {
 }
 
 async function screenshot(page, file) {
-  await page.evaluate(async () => { // dociągnięcie leniwych obrazów
-    for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
-    window.scrollTo(0, 0);
+  // Bez przewijania (przewijanie włącza przyklejony nagłówek i przesuwa zrzut): leniwe obrazy ładujemy od razu.
+  await page.evaluate(async () => {
+    document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+    await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 5000); })));
   });
   await page.waitForTimeout(300);
   await page.screenshot({ path: file, fullPage: true, type: 'jpeg', quality: 70 });
@@ -199,40 +205,46 @@ function comparePage(path, A, B) {
 }
 
 // ---------- przebieg ----------
-const browser = await chromium.launch({
-  executablePath: '/usr/bin/google-chrome',
-  args: PO.startsWith('http://') ? [`--unsafely-treat-insecure-origin-as-secure=${PO}`] : [],
-});
-const VIEWPORTS = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true }];
-const wyniki = [];
-for (const path of STRONY) {
-  const slug = path === '/' ? 'strona-glowna' : path.replace(/^\/|\/$/g, '').replace(/\//g, '__');
-  const rec = { strona: path, zmiany: [], wizualnie: {} };
-  for (const vp of VIEWPORTS) {
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, reducedMotion: 'reduce' });
-    const p = await ctx.newPage();
-    const A = await snapshot(p, PRZED, path);
-    let fa = null, fb = null;
-    if (ZRZUTY && A.title) { fa = join(OUT, 'zrzuty', `${slug}_${vp.name}_przed.jpg`); await screenshot(p, fa); }
-    const B = await snapshot(p, PO, path);
-    if (ZRZUTY && B.title) { fb = join(OUT, 'zrzuty', `${slug}_${vp.name}_po.jpg`); await screenshot(p, fb); }
-    if (vp.name === 'desktop') rec.zmiany = comparePage(path, A, B);
-    if (fa && fb) {
-      const v = await visualDiff(fa, fb, join(OUT, 'zrzuty', `${slug}_${vp.name}_roznice.jpg`));
-      rec.wizualnie[vp.name] = { ...v, przed: basename(fa), po: basename(fb), roznice: `${slug}_${vp.name}_roznice.jpg` };
-    } else if (!A.title || !B.title) rec.zmiany.unshift({ element: 'Strona', przed: A.title ? 'istnieje' : `brak (HTTP ${A.status})`, po: B.title ? 'istnieje' : `brak (HTTP ${B.status})` });
-    await ctx.close();
+// --tylko-html: bez ponownego przeglądania stron; HTML i MD z istniejącego raport.json (np. po uzupełnieniu wpisu).
+const TYLKO_HTML = flag('--tylko-html') && existsSync(join(OUT, 'raport.json'));
+let wyniki = [];
+let git;
+if (TYLKO_HTML) { const r = JSON.parse(readFileSync(join(OUT, 'raport.json'), 'utf8')); wyniki = r.strony; git = r.git; }
+else {
+  const browser = await chromium.launch({
+    executablePath: '/usr/bin/google-chrome',
+    args: PO.startsWith('http://') ? [`--unsafely-treat-insecure-origin-as-secure=${PO}`] : [],
+  });
+  const VIEWPORTS = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true }];
+  for (const path of STRONY) {
+    const slug = path === '/' ? 'strona-glowna' : path.replace(/^\/|\/$/g, '').replace(/\//g, '__');
+    const rec = { strona: path, zmiany: [], wizualnie: {} };
+    for (const vp of VIEWPORTS) {
+      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, reducedMotion: 'reduce' });
+      const p = await ctx.newPage();
+      const A = await snapshot(p, PRZED, path);
+      let fa = null, fb = null;
+      if (ZRZUTY && A.title) { fa = join(OUT, 'zrzuty', `${slug}_${vp.name}_przed.jpg`); await screenshot(p, fa); }
+      const B = await snapshot(p, PO, path);
+      if (ZRZUTY && B.title) { fb = join(OUT, 'zrzuty', `${slug}_${vp.name}_po.jpg`); await screenshot(p, fb); }
+      if (vp.name === 'desktop') rec.zmiany = comparePage(path, A, B);
+      if (fa && fb) {
+        const v = await visualDiff(fa, fb, join(OUT, 'zrzuty', `${slug}_${vp.name}_roznice.jpg`));
+        rec.wizualnie[vp.name] = { ...v, przed: basename(fa), po: basename(fb), roznice: `${slug}_${vp.name}_roznice.jpg` };
+      } else if (!A.title || !B.title) rec.zmiany.unshift({ element: 'Strona', przed: A.title ? 'istnieje' : `brak (HTTP ${A.status})`, po: B.title ? 'istnieje' : `brak (HTTP ${B.status})` });
+      await ctx.close();
+    }
+    rec.zmienionaWizualnie = Object.values(rec.wizualnie).some((v) => v.procent >= PROG_WIZUALNY || v.wysokoscPrzed !== v.wysokoscPo);
+    rec.zmieniona = rec.zmiany.length > 0 || rec.zmienionaWizualnie;
+    wyniki.push(rec);
+    process.stdout.write(`${rec.zmieniona ? '*' : ' '} ${path}\n`);
   }
-  rec.zmienionaWizualnie = Object.values(rec.wizualnie).some((v) => v.procent >= PROG_WIZUALNY || v.wysokoscPrzed !== v.wysokoscPo);
-  rec.zmieniona = rec.zmiany.length > 0 || rec.zmienionaWizualnie;
-  wyniki.push(rec);
-  process.stdout.write(`${rec.zmieniona ? '*' : ' '} ${path}\n`);
+  await browser.close();
+  git = gitZmiany();
 }
-await browser.close();
 
-const git = gitZmiany();
 const raport = { data: new Date().toISOString(), przed: PRZED, po: PO, progWizualny: PROG_WIZUALNY, git, strony: wyniki };
-writeFileSync(join(OUT, 'raport.json'), JSON.stringify(raport, null, 2));
+if (!TYLKO_HTML) writeFileSync(join(OUT, 'raport.json'), JSON.stringify(raport, null, 2));
 
 // ---------- raport.md ----------
 const zmienione = wyniki.filter((w) => w.zmieniona);
@@ -274,20 +286,37 @@ if (WPIS && existsSync(WPIS)) {
   wpisHtml = `<p class="meta">Wpis <b>${esc(meta.id)}</b> · status: <b>${esc(meta.status)}</b> · decyzje: ${esc(meta.decyzje)} · pomiar do: ${esc(meta.pomiar_do)}</p>` +
     micromark(body, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
 }
-const pageCards = zmienione.map((w) => {
+// Strony z identyczną zmianą treści (np. wspólna stopka) łączymy w jedną kartę ze zrzutami pierwszej strony.
+// Strony ze zmianą tylko wyglądu zostają osobno, bo ich różnice wizualne mogą być różne.
+const grupy = [];
+for (const w of zmienione) {
+  const sig = w.zmiany.length ? JSON.stringify(w.zmiany) : null;
+  const g = sig && grupy.find((x) => x.sig === sig);
+  if (g) g.strony.push(w.strona); else grupy.push({ sig, strony: [w.strona], w });
+}
+// Lekkie kopie zrzutów do raportu HTML (artefakt ma limit rozmiaru): szerokość 600 px, JPEG 60, tylko te, które są w raporcie.
+mkdirSync(join(OUT, 'zrzuty-male'), { recursive: true });
+for (const { w } of grupy) for (const v of Object.values(w.wizualnie)) for (const f of [v.przed, v.po, v.roznice]) {
+  const src = join(OUT, 'zrzuty', f), dst = join(OUT, 'zrzuty-male', f);
+  if (existsSync(src) && !existsSync(dst)) await sharp(src).resize({ width: 600, withoutEnlargement: true }).jpeg({ quality: 60 }).toFile(dst);
+}
+const pageCards = grupy.map(({ strony, w }) => {
   const rows = w.zmiany.map((z) => z.fragmenty
     ? `<tr><th>${esc(z.element)}</th><td colspan="2">${z.fragmenty.slice(0, 12).map((f) => `<div class="frag"><span class="${f.typ === 'dodane' ? 'add' : 'del'}">${esc(f.tekst)}</span> <small>${esc(f.kontekst)}</small></div>`).join('')}</td></tr>`
     : `<tr><th>${esc(z.element)}</th><td class="old">${esc(z.przed)}</td><td class="new">${esc(z.po)}</td></tr>`).join('');
   const shots = Object.entries(w.wizualnie).map(([vp, v]) => `
-    <figure><figcaption>${vp}: ${v.procent}% pikseli inaczej</figcaption>
-      <div class="shots"><a href="zrzuty/${v.przed}"><img loading="lazy" src="zrzuty/${v.przed}" alt="przed"><span>przed</span></a>
-      <a href="zrzuty/${v.po}"><img loading="lazy" src="zrzuty/${v.po}" alt="po"><span>po</span></a>
-      <a href="zrzuty/${v.roznice}"><img loading="lazy" src="zrzuty/${v.roznice}" alt="różnice"><span>różnice (czerwone)</span></a></div></figure>`).join('');
-  return `<section class="card"><h3>${esc(w.strona)}</h3>${rows ? `<table><tr><th>Element</th><th>Było</th><th>Jest</th></tr>${rows}</table>` : '<p>Treść i metadane bez zmian, zmienił się tylko wygląd.</p>'}${shots}</section>`;
+    <figure><figcaption>${vp}${strony.length > 1 ? ` (przykład: ${esc(w.strona)})` : ''}: ${v.procent}% pikseli inaczej</figcaption>
+      <div class="shots"><a href="zrzuty-male/${v.przed}"><img loading="lazy" src="zrzuty-male/${v.przed}" alt="przed"><span>przed</span></a>
+      <a href="zrzuty-male/${v.po}"><img loading="lazy" src="zrzuty-male/${v.po}" alt="po"><span>po</span></a>
+      <a href="zrzuty-male/${v.roznice}"><img loading="lazy" src="zrzuty-male/${v.roznice}" alt="różnice"><span>różnice (czerwone)</span></a></div></figure>`).join('');
+  const tytul = strony.length > 1 ? `Ta sama zmiana na ${strony.length} stronach` : esc(w.strona);
+  const lista = strony.length > 1 ? `<p class="meta">${strony.map(esc).join(', ')}</p>` : '';
+  return `<section class="card"><h3>${tytul}</h3>${lista}${rows ? `<table><tr><th>Element</th><th>Było</th><th>Jest</th></tr>${rows}</table>` : '<p>Treść i metadane bez zmian, zmienił się tylko wygląd.</p>'}${shots}</section>`;
 }).join('');
 const files = kats.map((k) => `<li><b>${esc(k)}:</b> ${git.pliki.filter((p) => p.kategoria === k).map((p) => `<code>${esc(p.plik)}</code>`).join(', ')}</li>`).join('');
 const html = `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Raport zmian ${esc(basename(OUT))}</title><style>
+<title>Raport zmian ${esc(basename(OUT))}</title>
+<meta name="claude:search" content="Raport zmian strony wiseb2b.eu przed wdrożeniem. Pokazuje, co się zmienia, na których podstronach, po co i z jakiego powodu, z porównaniem tekstów i zrzutami przed i po. Changelog i raport różnic do akceptacji."><style>
 body{font-family:Manrope,system-ui,Arial,sans-serif;color:#20262e;max-width:1100px;margin:0 auto;padding:32px 20px;line-height:1.55;background:#fbfbfb}
 h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:36px 0 12px;padding-top:12px;border-top:2px solid #512da8}h3{font-size:17px;margin:0 0 12px}
 .meta{color:#686c71}.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}

@@ -11,8 +11,11 @@ rola_w_mapie: warstwa bezpieczeństwa: 4 etapy migracji, równoległe działanie
 # bezpieczna-migracja: tekst do wdrożenia
 
 ## S1. Hero
+> **PROPOZYCJA 2026-12-09 (P72 a, dziennik 2026-12-09-03), czeka na akceptację CEO.** Frazy z Search Console w tytule i H1; „na platformę” → „platformy” zmienia jedno słowo tekstu CEO, sens bez zmian.
 - **Badge:** Bezpieczna migracja
 - **H1:** [[Bezpieczna migracja]] na platformę B2B
+- **H1 (propozycja):** [[Bezpieczna migracja]] platformy B2B
+- **Title (propozycja):** Migracja platformy B2B bez przestoju sprzedaży
 - **Lead:** Przed uruchomieniem WiseB2B przygotujemy dla Ciebie bezpieczny proces migracji Twoich klientów z dotychczas wykorzystywanego narzędzia do obsługi sprzedaży cyfrowej. Stary system działa do chwili, w której przeniesiesz ostatniego klienta.
 - **CTA:** Zamów demo → /zamow-demo/
 > Źródło: maj = Figma = PM (H1 z maja, w Figmie niewidoczny). Zmiany: dopisane drugie zdanie. Powód: równoległe działanie systemów to sedno obietnicy (mapa §5, kontekst §6 „Bezpieczna Migracja”), a w hero go brakowało; czytelnik boi się dnia przełączenia, więc dostaje odpowiedź od razu. Lead live („Twoja sprzedaż jest skomplikowana…”) to błąd kopiowania ze strony dystrybutorów, nie używamy.
@@ -67,6 +70,16 @@ rola_w_mapie: warstwa bezpieczeństwa: 4 etapy migracji, równoległe działanie
 - **CTA:** Zamów rozmowę z ekspertem → /zamow-demo/
 > Źródło: Figma (tytuł, „Porozmawiaj z nami”) = maj (tytuł, osoba, CTA). Lead rozwinięty o temat rozmowy (punkt wyjścia: obecny system). CTA z maja zamiast Figmowego „Porozmawiaj”, bo mówi, co się stanie po kliknięciu.
 
+## FAQ · NOWA SEKCJA (propozycja)
+> **PROPOZYCJA 2026-12-09 (P72 a, dziennik 2026-12-09-03), czeka na akceptację CEO.** Cel: frazy „migracja b2b” (poz. 15), „migracja danych w platformie b2b” (14), „migracja platformy b2b” (20) z Search Console; odpowiedzi na obawy z kontekstu §8 („Migracja to ryzyko”). Fakty tylko z księgi: kontekst §6, §8, §12, marketing/01, marketing/05, copy deck dla-producentow (koszt). Miejsce: po S6 „Migracja w praktyce”, przed S7. Dane strukturalne FAQPage jak na innych stronach.
+- **Tytuł sekcji:** Najczęściej zadawane pytania
+1. **Czy sprzedaż stanie na czas migracji platformy B2B?** Nie. Stary system działa do chwili, w której przeniesiesz ostatniego klienta. Klienci przechodzą na WiseB2B w czterech etapach, a ci, którzy jeszcze nie przeszli, zamawiają tak jak dotąd.
+2. **Ile trwa migracja na WiseB2B?** Całe wdrożenie trwa najczęściej od 2 do 6 miesięcy, a przeniesienie klientów to jego ostatnia część. Tempo zależy od liczby klientów i integracji. VMP Group wyłączyło stary system po miesiącu równoległej pracy obu systemów.
+3. **Co z danymi: ofertą, cenami i historią zamówień?** Oferta, ceny i warunki handlowe przychodzą na platformę z ERP przez integrację, więc nie przepisujesz ich ręcznie. W pierwszym etapie sprawdzamy, czy są odwzorowane wiernie. [NEED P74: co przenosimy ze starej platformy: konta i loginy klientów, historia zamówień, listy zakupowe?]
+4. **Czy wszyscy klienci muszą przejść naraz?** Nie. Najpierw nową platformę dostaje wąska grupa zaufanych klientów. Potem nowi klienci rejestrują się już tylko na WiseB2B. Pozostałych przenosisz na końcu, gdy wiesz, że zamówienia, ceny i integracja działają poprawnie.
+5. **Z jakiego systemu można przejść na WiseB2B?** Z systemu autorskiego, jak VMP Group, i z platformy SaaS działającej pod ERP, jak dystrybutor części do maszyn rolniczych. WiseB2B ma gotowe integracje z Teneum, Comarch XL, Comarch Optima, enova365 i Subiektem.
+6. **Ile kosztuje migracja platformy B2B?** Migracja jest częścią wdrożenia. Zakres, czas i budżet poznajesz na końcu sprintu analitycznego (od 1 do 4 tygodni). Koszt wdrożenia możesz rozłożyć w subskrypcji, bez opłat od obrotu. Ceny planów są na stronie [Plany WiseB2B Cloud](/plany-wiseb2b/).
+
 ## Newsletter (komponent wspólny)
 - **Tytuł:** Bądź na bieżąco z nowościami eCommerce i WiseB2B
 - **Pole:** E-mail...
@@ -77,7 +90,7 @@ rola_w_mapie: warstwa bezpieczeństwa: 4 etapy migracji, równoległe działanie
 - [P51] Cztery etapy wg wersji a (testy integracji ERP → zaufani klienci → nowi tylko na nowej → pełna migracja), zgodnie z marketing/01 i stroną z maja. Wersja b z marketing/06 (sprint/mapowanie → równoległe uruchomienie → migracja danych → przełączenie) nieużyta.
 - [P44] VMP: „13 krajów” wg case study na stronie; PDF przykładów wdrożeń podaje 17 krajów UE.
 - [P45] Liczby skali VMP z PDF (4 mln, 840 klientów) nieużyte.
-- [NEED] Zakres migrowanych danych (konta i loginy klientów, historia zamówień, listy zakupowe, przekierowania SEO): brak w materiałach, dlatego strona tego nie obiecuje. Jeśli CEO potwierdzi, warto dodać zdanie do etapu 04 albo FAQ.
+- [NEED, P74] Zakres migrowanych danych (konta i loginy klientów, historia zamówień, listy zakupowe, przekierowania SEO): brak w materiałach, dlatego strona tego nie obiecuje. Jeśli CEO potwierdzi, warto dodać zdanie do etapu 04 albo FAQ.
 - [NEED] Typowy czas od startu do wyłączenia starego systemu: jedyny dowód to VMP (miesiąc). Do potwierdzenia, czy podać widełki.
 - [NEED] Dystrybutor części rolniczych: potwierdzić, czy przejście szło według czterech etapów i równolegle ze starym systemem; tekst S6 tego nie twierdzi.
 - [NEED] Opinia klienta o migracji: case VMP nie ma autoryzowanego cytatu (komentarz w `vmp.md`). Gdy będzie, pasuje pod kartę VMP w S6.

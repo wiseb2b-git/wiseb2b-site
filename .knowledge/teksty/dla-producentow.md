@@ -11,8 +11,11 @@ rola_w_mapie: sytuacja wejścia 3 (producent uruchamiający kanał B2B dla deale
 # dla-producentow: tekst do wdrożenia
 
 ## S1. Hero
+> **PROPOZYCJA 2026-12-09 (P72 a, dziennik 2026-12-09-03), czeka na akceptację CEO.** Frazy „platforma b2b dla producentów” (poz. 18) i „ecommerce b2b dla producentów” (9) z Search Console. H1 zachowuje słowa CEO, dochodzi tylko fraza na początku.
 - **Badge:** Dla producentów
 - **H1:** Funkcje dedykowane [[zwiększaniu sprzedaży B2B]] przez firmy produkcyjne
+- **H1 (propozycja):** Platforma B2B dla producentów: funkcje dedykowane [[zwiększaniu sprzedaży B2B]]
+- **Title (propozycja):** Platforma eCommerce B2B dla producentów
 - **Lead:** Wieloletnia współpraca z firmami produkcyjnymi dała nam doskonałe zrozumienie Twoich potrzeb, specyficznych funkcji oraz tego, czego oczekują i potrzebują Twoi klienci.
 - **CTA:** Zamów demo → /zamow-demo/
 > Źródło: maj = Figma = live. Zmiany: „Klienci” → „klienci”. Powód: pisownia. H1 w Figmie niewidoczny, wzięty z maja. Lead mówi o doświadczeniu zespołu (WiseB2B i Sente), nie o case'ach producenckich, więc mieści się w zasadzie z kontekstu §12 p. 3.

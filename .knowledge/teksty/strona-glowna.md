@@ -2,7 +2,7 @@
 strona: strona-glowna
 url: /
 figma: "1:2"
-title: Platforma Commerce B2B z Panelem Handlowca i agentami AI
+title: "WiseB2B: platforma eCommerce B2B z Panelem Handlowca i AI" # bez sufiksu „| WiseB2B”, decyzja CEO 2026-12-09 (P69 b)
 description: Platforma Commerce B2B dla dystrybutorów i producentów. Sklep B2B na warunkach z ERP, Panel Handlowca i agenci AI w jednym środowisku, bez opłat od obrotu.
 diagnoza: "B. Strona z maja (= Figma 1:2 = punkt wyjścia v4) to tekst CEO z własnym słownikiem („Mądre dopasowanie”, „Niezależność to podstawa bezpieczeństwa”, „mniej maili i spraw w Twoim BOK”). Lorem ipsum tylko w podtytułach sekcji (tam sytuacja A)."
 rola_w_mapie: "Linia marki + kim jesteśmy + claim. Elementy stałe: 3 filary, bezpieczeństwo (skrót), dowody, logotypy (zatwierdzone), kontakt z CEO. VP 1, 2, 3, 4."
@@ -12,13 +12,14 @@ rola_w_mapie: "Linia marki + kim jesteśmy + claim. Elementy stałe: 3 filary, b
 
 ## S1. Hero
 - **Pigułki nad nagłówkiem (dekoracja):** Panel Handlowca · [[Commerce B2B Platform]] (aktywna, z ikoną błyskawicy) · Agent AI · Otwarty kod · Integracja z ERP
-- **H1 (rotacja 3 haseł):**
+- **Hasła marki nad H1 (rotacja 3 haseł, akapit, nie nagłówek):**
   1. Realizuj [[swoją]] strategię sprzedaży
   2. Skaluj swój biznes
   3. Wejdź na wyższy poziom eCommerce
   - stała druga linia: z [[#wiseB2B]]
-- **Lead:** Platforma eCommerce B2B dla firm handlowych i produkcyjnych, łącząca sklep B2B, Panel Handlowca i Agenta AI w jednym środowisku.
+- **H1 (wygląd leadu):** Platforma eCommerce B2B dla firm handlowych i produkcyjnych, łącząca sklep B2B, Panel Handlowca i Agenta AI w jednym środowisku.
 - **CTA:** Zamów demo → /zamow-demo/
+> 2026-12-09 (P68 a, dziennik zmian 2026-12-09-02): H1 to zdanie z frazą „platforma eCommerce B2B”, a rotator haseł jest akapitem. Wygląd bez zmian. Powód: Google czytał H1 jako zlepek trzech haseł bez frazy kategorii (audyt SEO 2026-12-08, O1).
 > Źródło: maj (H1, lead), v4 (pigułki). Zmiany: „e-Commerce” → „eCommerce” w trzecim haśle (słownik). Lead CEO słowo w słowo jak w maju i Figmie („Platforma eCommerce B2B…”); v4 zmieniał go na „Platforma Commerce B2B” bez potrzeby, przywrócone przy redakcji. Pigułki v4 to dokładnie elementy claimu (AI, Panel, kod) plus ERP, więc zostają. Figma ma w tym miejscu pigułki „Platforma eCommerce B2B”, „Panel Handlowca”, „Praktyczne wykorzystanie AI”, „Mądre dopasowanie”: to alternatywa, jeśli CEO woli 1:1 z Figmą (powtarzają tytuły kart z S3). Akcent `[[#wiseB2B]]` wg obecnego kodu, do potwierdzenia na makiecie.
 
 ## S2. Zaufali nam

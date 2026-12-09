@@ -1783,7 +1783,7 @@ button[aria-busy="true"] {
   top: 90%;
   transform: translateY(-50%);
 }
-.hp-hero h1 {
+.hp-hero .hp-hero__title {
   font-size: 4.8rem;
   font-weight: 700;
   line-height: 1.05;
@@ -1844,7 +1844,7 @@ button[aria-busy="true"] {
 @media (max-width: 767px) {
   .hp-hero { padding: 0 10px !important; }
   .hp-hero__inner { padding: 28px 20px 0; border-radius: 16px; }
-  .hp-hero h1 { font-size: 3.2rem; }
+  .hp-hero .hp-hero__title { font-size: 3.2rem; }
   .hp-hero__content { margin-top: 16px; }
 }
 
@@ -4924,7 +4924,7 @@ button[aria-busy="true"] {
    =================================================================== */
 @media (max-width: 480px) {
   .main-claim-heading { font-size: 2.4rem; }
-  .hp-hero h1,
+  .hp-hero .hp-hero__title,
   .footer__grid { grid-template-columns: 1fr; }
 }
 
@@ -5439,7 +5439,7 @@ p + .page-hero__actions { margin-top: 24px; }
 .wise-more-row__icon-bg img { filter: brightness(0) saturate(100%) invert(19%) sepia(63%) saturate(3000%) hue-rotate(250deg) brightness(88%); }
 .partner-benefit-icon img { filter: brightness(0) saturate(100%) invert(19%) sepia(63%) saturate(3000%) hue-rotate(250deg) brightness(88%) !important; }
 /* Strona główna: H1 na telefonie jak na podstronach */
-@media (max-width: 480px) { .hp-hero h1 { font-size: 2.8rem !important; } }
+@media (max-width: 480px) { .hp-hero .hp-hero__title { font-size: 2.8rem !important; } }
 /* Artykuły: hero jako karta KV */
 .single-hero { margin: 0 20px !important; background: var(--kv-dark) url("/images/kv-hero-bg.webp") center / cover no-repeat !important; border-radius: 20px; }
 .single-hero__meta-pill { background: #fff !important; border: 0 !important; }
@@ -6220,4 +6220,20 @@ p + .page-hero__actions { margin-top: 24px; }
   .footer__col ul li a { padding-block: 11px; }      /* 22 -> 44 px, linki inline */
   .footer__bottom ul li a { padding-block: 13px; }   /* 19 -> 45 px */
   .cta-newsletter__consent a, .form-field--checkbox a, .cookie-info a { padding-block: 13px; }
+}
+
+/* Baner cookies jako niski pasek na dole ekranu (decyzja CEO 2026-12-09, P71): tekst i przyciski w jednym wierszu,
+   treść w szerokości paneli KV. Na wąskim ekranie tekst nad przyciskami. Wyświetla go CookieBar.astro (display: flex). */
+.cookie-info, body .cookie-info {
+  left: 0; right: 0; width: auto; margin: 0; border-radius: 0;
+  padding: 12px max(var(--kv-gutter), calc((100% - var(--kv-wide)) / 2));
+  align-items: center; gap: 12px 32px;
+  box-shadow: 0 -4px 24px 0 rgba(49, 43, 63, 0.17);
+}
+.cookie-info .cookie-info-content { flex: 1; }
+.cookie-info .cookie-info-actions { margin-top: 0; flex-shrink: 0; }
+.cookie-info .cookie-info-actions .btn { flex: 0 0 auto; }
+@media (max-width: 768px) {
+  .cookie-info, body .cookie-info { flex-direction: column; align-items: stretch; padding: 12px var(--kv-gutter); }
+  .cookie-info .cookie-info-actions .btn { flex: 1; }
 }

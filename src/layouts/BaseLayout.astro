@@ -68,7 +68,8 @@ const {
 
 const siteUrl = 'https://wiseb2b.eu';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const fullTitle = title === 'Strona główna' ? 'WiseB2B | Platforma Commerce B2B' : `${title} | WiseB2B`;
+// Tytuł zaczynający się od marki (strona główna, P69) nie dostaje drugi raz sufiksu „| WiseB2B”.
+const fullTitle = title === 'Strona główna' ? 'WiseB2B | Platforma Commerce B2B' : title.startsWith('WiseB2B') ? title : `${title} | WiseB2B`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteUrl).href;
 
 const breadcrumbLabels: Record<string, string> = {

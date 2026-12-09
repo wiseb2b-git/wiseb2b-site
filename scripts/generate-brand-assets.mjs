@@ -32,3 +32,14 @@ import { writeFileSync } from 'node:fs';
     .toFile('public/images/logo-wiseb2b-512.png');
   console.log('public/images/logo-wiseb2b-512.png');
 }
+
+// Logo do maili (potwierdzenie formularza demo, 2026-12-09): białe logo, PNG 2x (wyświetlane 150 px szerokości),
+// zapisane jako base64 w src/lib/email-logo.ts i dołączane do maila jako obraz CID (działa bez pobierania z sieci).
+{
+  const png = await sharp('public/svg/logo-wiseb2b-white.svg', { density: 300 }).resize({ width: 300 }).png({ compressionLevel: 9, palette: true }).toBuffer();
+  const { width, height } = await sharp(png).metadata();
+  writeFileSync('src/lib/email-logo.ts',
+    `// Wygenerowane przez scripts/generate-brand-assets.mjs. Nie edytować ręcznie.\n` +
+    `export const EMAIL_LOGO = { width: ${width / 2}, height: ${Math.round(height / 2)}, base64: '${png.toString('base64')}' };\n`);
+  console.log('src/lib/email-logo.ts', png.length, 'B', width, 'x', height);
+}

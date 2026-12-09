@@ -48,16 +48,17 @@ rola_w_mapie: Punkt konwersji. Około 60 minut, pokaz na żywo, dopasowanie do f
 - **Komunikat błędu pola:** To pole jest wymagane
 > Źródło: maj (tytuł formularza prezentacji, pola, zgoda, komunikat błędu), live (tytuł formularza konsultacji), kod (podpowiedzi, przycisk). Komunikat po wysłaniu nowy, bez czasu odpowiedzi (zasada CEO: czasy reakcji określa umowa, tu nie obiecujemy terminu).
 
-### Mail z potwierdzeniem do osoby z formularza (od 2026-12-09, prośba CEO)
-- **Temat:** WiseB2B: otrzymaliśmy Twoje zgłoszenie
-- **Treść:**
-  Dzień dobry,
-  dziękujemy za zgłoszenie przez formularz na wiseb2b.eu ({rodzaj: „rezerwacja prezentacji” albo „konsultacja z ekspertem”}). Odezwiemy się, żeby ustalić termin spotkania.
-  Jeśli chcesz coś dodać, odpowiedz na tę wiadomość.
-  Zespół WiseB2B
-  {telefon, e-mail, adres strony z `src/data/firma.ts`}
-  Mała stopka: Otrzymujesz tę wiadomość, bo ktoś podał ten adres w formularzu na wiseb2b.eu. Jeśli to nie Ty, zignoruj ją.
-> Bez imienia z formularza i bez innych wpisanych danych: mail idzie na adres podany przez nieznaną osobę, więc nie może nieść treści od niej (ochrona przed wysyłaniem spamu naszym serwerem). Bez terminu odpowiedzi (jak wyżej). Odpowiedź trafia na `kontakt@wiseb2b.eu`.
+### Mail z potwierdzeniem do osoby z formularza (od 2026-12-09, prośba CEO: ma też robić marketing)
+Szablon: `src/lib/confirmation-email.ts` (HTML mailowy z logo, wersja tekstowa z tymi samymi treściami).
+- **Temat:** Dziękujemy za zgłoszenie. Oto co dalej | WiseB2B
+- **Nagłówek (ciemny pas z logo):** eyebrow „Zgłoszenie przyjęte”, tytuł „Dziękujemy. Odezwiemy się, żeby ustalić termin spotkania.”, pod nim „Twoje zgłoszenie ({rezerwacja prezentacji | konsultacja z ekspertem}) trafiło do naszego zespołu.”
+- **Jak wygląda spotkanie:** „Zarezerwuj około 60 minut. W tym czasie:” + punkty 1 do 4 z S3 (sytuacja firmy, pokaz na żywo, integracja z ERP, plany Start, Professional, Enterprise) + zdanie z S2 „Jeśli uznamy, że WiseB2B nie pasuje do Twojej sprzedaży, powiemy Ci to otwarcie.”
+- **Zanim się spotkamy: zobacz Agenta AI w akcji:** miniatura i link do filmu „Agent AI wspierający zakupy w B2B” (YouTube).
+- **Wyniki naszych klientów:** VMP 60% (obsługa zamówienia krócej), Triplex 49,55% (obrót przez platformę), linki do case study.
+- **Do poczytania w Bazie wiedzy:** Jak wybrać najlepszą platformę B2B?; Dedykowana czy gotowa platforma B2B; Panel Handlowca w B2B.
+- **Przycisk:** Zobacz nasz kanał na YouTube (`https://www.youtube.com/@WiseB2B`), pod nim „Chcesz coś dodać przed spotkaniem? Odpowiedz na tę wiadomość.”
+- **Stopka (ciemna):** Zespół WiseB2B, telefon, e-mail, wiseb2b.eu, LinkedIn, Facebook, YouTube, nazwa i adres spółki, „Otrzymujesz tę wiadomość, bo ktoś podał ten adres w formularzu na wiseb2b.eu. Jeśli to nie Ty, zignoruj ją.”
+> Bez imienia z formularza i bez innych wpisanych danych: mail idzie na adres podany przez nieznaną osobę, więc nie może nieść treści od niej (ochrona przed wysyłaniem spamu naszym serwerem). Bez terminu odpowiedzi (jak wyżej). Odpowiedź trafia na `kontakt@wiseb2b.eu`. Linki do wiseb2b.eu mają UTM `utm_source=potwierdzenie-demo&utm_medium=email&utm_campaign=zamow-demo` (widać je w GA4).
 
 ## S6. Zaplecze: Sente
 - **Eyebrow:** Sente, zaplecze WiseB2B

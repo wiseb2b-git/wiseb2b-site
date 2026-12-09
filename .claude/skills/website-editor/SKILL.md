@@ -1,5 +1,5 @@
 ---
-name: wdrozenie-strony
+name: website-editor
 description: Powtarzalny proces zmian na stronie wiseb2b.eu, od treści po mechanizmy (formularze, maile, SEO, style, przekierowania). Prowadzi zmianę na wersji testowej, testy, automatyczny raport różnic, raport dla CEO przed wdrożeniem, wdrożenie, weryfikację po wdrożeniu, dziennik zmian i pomiar skuteczności. Używaj przy każdej zmianie, która ma trafić na produkcję (push na main), oraz gdy użytkownik mówi o wdrożeniu, aktualizacji strony, raporcie zmian, dzienniku zmian albo pomiarze efektów zmian.
 ---
 

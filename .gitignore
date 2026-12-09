@@ -27,7 +27,7 @@ pnpm-debug.log*
 .claude/*
 !.claude/skills/
 .claude/skills/*
-!.claude/skills/wdrozenie-strony/
+!.claude/skills/website-editor/
 
 # Playwright MCP logs/screenshots
 .playwright-mcp/

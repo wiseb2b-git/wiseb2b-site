@@ -2,7 +2,7 @@
 
 Każde wdrożenie na produkcję (push na `main`) ma tu wpis: co zmieniliśmy, na których stronach, po co, z jakiego powodu (decyzja CEO, audyt, dane), jak to sprawdziliśmy i czy zadziałało. Dziennik służy do audytu zmian i decyzji: po pomiarze widać, które decyzje dały efekt.
 
-Proces prowadzi skill `wdrozenie-strony` (`.claude/skills/wdrozenie-strony/SKILL.md`). Repo jest publiczne: we wpisach nie zapisujemy haseł, danych osobowych ani poufnych ustaleń handlowych.
+Proces prowadzi skill `website-editor` (`.claude/skills/website-editor/SKILL.md`). Repo jest publiczne: we wpisach nie zapisujemy haseł, danych osobowych ani poufnych ustaleń handlowych.
 
 **Jak czytać wpis:** nagłówek (status, daty, strony, decyzje, termin pomiaru), „Po co”, tabela „Co się zmienia” (strona, element, było, jest, cel, powód), weryfikacja przed i po wdrożeniu, pomiar skuteczności.
 

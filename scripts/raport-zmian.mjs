@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Raport różnic przed wdrożeniem: porównuje dwie wersje strony (domyślnie produkcję i serwer testowy)
 // strona po stronie: metadane, nagłówki, tekst sekcji, dane strukturalne, linki, obrazy i wygląd (zrzuty + mapa różnic).
-// Do tego lista zmienionych plików względem wersji na produkcji (git). Część procesu ze skilla `wdrozenie-strony`.
+// Do tego lista zmienionych plików względem wersji na produkcji (git). Część procesu ze skilla `website-editor`.
 //
 // Użycie (z katalogu projektu):
 //   node scripts/raport-zmian.mjs --out .analiza-tmp/raporty-zmian/<id> [--przed https://wiseb2b.eu] [--po http://213.32.66.251:4321]

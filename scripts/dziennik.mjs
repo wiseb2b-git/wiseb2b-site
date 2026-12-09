@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Dziennik zmian strony (.knowledge/dziennik-zmian/). Część procesu ze skilla `wdrozenie-strony`.
+// Dziennik zmian strony (.knowledge/dziennik-zmian/). Część procesu ze skilla `website-editor`.
 //   node scripts/dziennik.mjs nowy <slug> "<Tytuł>"   nowy wpis z szablonu, kolejny numer na dziś
 //   node scripts/dziennik.mjs indeks                  odtwarza tabelę w README.md z nagłówków wpisów
 //   node scripts/dziennik.mjs pomiary                 wpisy wdrożone, którym minął termin pomiaru

@@ -23,8 +23,11 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Claude Code local config
-.claude/
+# Claude Code local config (w repo tylko skill procesu wdrożeń)
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/wdrozenie-strony/
 
 # Playwright MCP logs/screenshots
 .playwright-mcp/

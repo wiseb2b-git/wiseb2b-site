@@ -1,12 +1,12 @@
 ---
 id: 2026-12-09-03
 tytul: Treść pod frazy: producenci, migracja, wdrożenie
-status: test
-data_wdrozenia:
-commit:
+status: wdrożone
+data_wdrozenia: 2026-12-13
+commit: 336641a
 strony: [/dla-producentow/, /bezpieczna-migracja/, /proces-wdrozenia/]
 decyzje: [P72]
-pomiar_do:
+pomiar_do: 2027-01-10
 wynik:
 ---
 
@@ -50,12 +50,15 @@ Dane strukturalne FAQPage na /bezpieczna-migracja/ (jak na innych stronach z FAQ
 - Testy mechanizmów: wysyłka formularza demo na wersji testowej OK, w logu linia `Form sent` (mechanizm z wpisu 2026-12-09-02).
 
 ## Weryfikacja po wdrożeniu
--
+- Wersja na produkcji: 336641a (2026-12-13), usługa `wiseb2b-site` aktywna.
+- Tytuły i H1 trzech stron oraz FAQ z danymi FAQPage na /bezpieczna-migracja/ sprawdzone na https://wiseb2b.eu.
+- Test automatyczny na produkcji: 26 stron x 2 widoki, 0 problemów.
+- Raport różnic produkcja vs test: 0 zmienionych stron z 26.
 
 ## Pomiar skuteczności
 - **Hipoteza:** te trzy strony wchodzą do pierwszej dziesiątki na swoje frazy i zaczynają dostawać kliknięcia.
 - **Miara i źródło:** Search Console, 28 dni, nowe adresy i stare adresy WP razem: pozycja na frazach z tabeli, wyświetlenia, kliknięcia.
 - **Stan przed (bazowy), 28 dni do 2026-12-09:** nowe adresy jeszcze bez danych (Google liczy ruch na starych). /dla-producentow/ (stary ?page_id=849): 508 wyświetleń, 0 kliknięć, średnia pozycja 75, „platforma b2b dla producentów” 23 wyświetlenia, pozycja 15,1. /bezpieczna-migracja/ (?page_id=946): 27 wyświetleń, pozycja 20,2; „migracja b2b” 16,5; „migracja danych w platformie b2b” 12,7; „migracja platformy b2b” 23,7. /proces-wdrozenia/ (?page_id=1050): 76 wyświetleń, pozycja 47,7; „wdrożenie platformy b2b” 43,1.
-- **Termin pomiaru:** 4 tygodnie po wdrożeniu.
+- **Termin pomiaru:** 2027-01-10 (4 tygodnie po wdrożeniu 2026-12-13).
 - **Wynik:**
 - **Wniosek i decyzja:**

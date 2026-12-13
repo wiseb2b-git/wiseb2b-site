@@ -2,7 +2,7 @@
 strona: dla-producentow
 url: /dla-producentow/
 figma: 61:2815
-title: Platforma sprzedażowa B2B dla producentów
+title: Platforma eCommerce B2B dla producentów
 description: Platforma B2B dla producentów: zlecenia na produkcję online, konfigurator produktów, limity kontraktowe i centrum informacji dla kontrahentów 24/7.
 diagnoza: B. Tekst to strona CEO z maja (identyczna z Figmą 61:2815 i live): argument zleceń, konfiguratora i kontraktów w głosie CEO, z pytaniami czytelnika („…wydaje się w przypadku Twojej firmy niemożliwe? Wręcz przeciwnie”); pilot v4 (3a5187b) już go odtworzył, tu poprawki punktowe.
 rola_w_mapie: sytuacja wejścia 3 (producent uruchamiający kanał B2B dla dealerów i hurtowni); zlecenia, konfigurator, limity kontraktowe, centrum informacji bez zastrzeżeń; VMP/Triplex tylko jako dowód technologii; VP 7, 5
@@ -11,11 +11,9 @@ rola_w_mapie: sytuacja wejścia 3 (producent uruchamiający kanał B2B dla deale
 # dla-producentow: tekst do wdrożenia
 
 ## S1. Hero
-> **PROPOZYCJA 2026-12-09 (P72 a, dziennik 2026-12-09-03), czeka na akceptację CEO.** Frazy „platforma b2b dla producentów” (poz. 18) i „ecommerce b2b dla producentów” (9) z Search Console. H1 zachowuje słowa CEO, dochodzi tylko fraza na początku.
+> **ZATWIERDZONE przez CEO 2026-12-09 (P72 a, P73 a; dziennik 2026-12-09-03).** Frazy „platforma b2b dla producentów” (poz. 18) i „ecommerce b2b dla producentów” (9) z Search Console. H1 zachowuje słowa CEO, dochodzi tylko fraza na początku.
 - **Badge:** Dla producentów
-- **H1:** Funkcje dedykowane [[zwiększaniu sprzedaży B2B]] przez firmy produkcyjne
-- **H1 (propozycja):** Platforma B2B dla producentów: funkcje dedykowane [[zwiększaniu sprzedaży B2B]]
-- **Title (propozycja):** Platforma eCommerce B2B dla producentów
+- **H1:** Platforma B2B dla producentów: funkcje dedykowane [[zwiększaniu sprzedaży B2B]]
 - **Lead:** Wieloletnia współpraca z firmami produkcyjnymi dała nam doskonałe zrozumienie Twoich potrzeb, specyficznych funkcji oraz tego, czego oczekują i potrzebują Twoi klienci.
 - **CTA:** Zamów demo → /zamow-demo/
 > Źródło: maj = Figma = live. Zmiany: „Klienci” → „klienci”. Powód: pisownia. H1 w Figmie niewidoczny, wzięty z maja. Lead mówi o doświadczeniu zespołu (WiseB2B i Sente), nie o case'ach producenckich, więc mieści się w zasadzie z kontekstu §12 p. 3.

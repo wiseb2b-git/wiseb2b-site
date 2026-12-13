@@ -2,10 +2,20 @@
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
-// Tekst: .knowledge/teksty/bezpieczna-migracja.md (copy deck). Układ: Figma 68:1210 + sekcja „Migracja w praktyce” (poza Figmą).
+// Tekst: .knowledge/teksty/bezpieczna-migracja.md (copy deck). Układ: Figma 68:1210 + sekcja „Migracja w praktyce” i FAQ (poza Figmą).
+
+// FAQ (2026-12-09, P72 a, dziennik 2026-12-09-03)
+const faq = [
+  { q: 'Czy sprzedaż stanie na czas migracji platformy B2B?', a: 'Nie. Stary system działa do chwili, w której przeniesiesz ostatniego klienta. Klienci przechodzą na WiseB2B w czterech etapach, a ci, którzy jeszcze nie przeszli, zamawiają tak jak dotąd.' },
+  { q: 'Ile trwa migracja na WiseB2B?', a: 'Całe wdrożenie trwa najczęściej od 2 do 6 miesięcy, a przeniesienie klientów to jego ostatnia część. Tempo zależy od liczby klientów i integracji. VMP Group wyłączyło stary system po miesiącu równoległej pracy obu systemów.' },
+  { q: 'Co z danymi: ofertą, cenami i historią zamówień?', a: 'Oferta, ceny i warunki handlowe przychodzą na platformę z ERP przez integrację, więc nie przepisujesz ich ręcznie. W pierwszym etapie sprawdzamy, czy są odwzorowane wiernie. Historia zamówień i dokumenty też przychodzą z ERP. Ze starej platformy zwykle przenosimy konta klientów. Dokładny zakres zależy od starego systemu i ustalamy go w sprincie analitycznym.' },
+  { q: 'Czy wszyscy klienci muszą przejść naraz?', a: 'Nie. Najpierw nową platformę dostaje wąska grupa zaufanych klientów. Potem nowi klienci rejestrują się już tylko na WiseB2B. Pozostałych przenosisz na końcu, gdy wiesz, że zamówienia, ceny i integracja działają poprawnie.' },
+  { q: 'Z jakiego systemu można przejść na WiseB2B?', a: 'Z systemu autorskiego, jak VMP Group, i z platformy SaaS działającej pod ERP, jak dystrybutor części do maszyn rolniczych. WiseB2B ma gotowe integracje z Teneum, Comarch XL, Comarch Optima, enova365 i Subiektem.' },
+  { q: 'Ile kosztuje migracja platformy B2B?', a: 'Migracja jest częścią wdrożenia. Zakres, czas i budżet poznajesz na końcu sprintu analitycznego (od 1 do 4 tygodni). Koszt wdrożenia możesz rozłożyć w subskrypcji, bez opłat od obrotu. Ceny planów są na stronie <a href="/plany-wiseb2b/">Plany WiseB2B Cloud</a>.' },
+];
 ---
 
-<BaseLayout title="Bezpieczna migracja na platformę B2B" description="Zmień platformę B2B bez przestoju sprzedaży. Stary system działa do pełnego przejścia, klienci przechodzą w czterech etapach. VMP wyłączyło stary system po miesiącu.">
+<BaseLayout title="Migracja platformy B2B bez przestoju sprzedaży" description="Zmień platformę B2B bez przestoju sprzedaży. Stary system działa do pełnego przejścia, klienci przechodzą w czterech etapach. VMP wyłączyło stary system po miesiącu." faq={faq.map(f => ({ question: f.q, answer: f.a.replace(/<[^>]+>/g, '') }))}>
 
 <div class="supports-logos kv-on-dark">
   <div class="container">
@@ -15,7 +25,7 @@ import CtaBlock from '../components/CtaBlock.astro';
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.87 0-7 1.79-7 4v3h14v-3c0-2.21-3.13-4-7-4z"/></svg>
           Bezpieczna migracja
         </span>
-        <h1 class="lm-observer kv-h1"><span>Bezpieczna migracja</span> na platformę B2B</h1>
+        <h1 class="lm-observer kv-h1"><span>Bezpieczna migracja</span> platformy B2B</h1>
       </div>
     </div>
     <div class="row">
@@ -153,6 +163,27 @@ import CtaBlock from '../components/CtaBlock.astro';
   </div>
 </section>
 
+<!-- FAQ (2026-12-09, P72 a) -->
+<section class="questions kv-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="questions__items kv-panel kv-panel--narrow">
+            <div class="questions__wrapper">
+          <h2 class="kv-h3">Najczęściej zadawane pytania</h2>
+        </div>
+          {faq.map(f => (
+            <div class="item">
+              <h3 class="kv-title">{f.q}</h3>
+              <p class="kv-text" set:html={f.a} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA: rozmowa z ekspertem -->
 <section class="call-expert kv-section">
   <div class="container">
@@ -173,4 +204,12 @@ import CtaBlock from '../components/CtaBlock.astro';
 </section>
 
 <CtaBlock />
+
+<script>
+document.querySelectorAll('.questions__items .item h3').forEach(h => {
+  h.addEventListener('click', () => {
+    h.closest('.item').classList.toggle('show');
+  });
+});
+</script>
 </BaseLayout>

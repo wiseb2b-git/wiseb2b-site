@@ -2,7 +2,7 @@
 strona: proces-wdrozenia
 url: /proces-wdrozenia/
 figma: 160:1295
-title: Proces wdrożenia platformy B2B
+title: Wdrożenie platformy B2B: proces krok po kroku
 description: Wdrożenie WiseB2B w sześciu etapach. Sprint analityczny trwa od 1 do 4 tygodni i kończy się zakresem, budżetem i terminem. Całe wdrożenie: 2–6 miesięcy.
 diagnoza: B. Sześć etapów to tekst CEO z maja, identyczny w Figmie 160:1295 (Figma pokazuje część akapitów); v4 przepisał go od zera, więc wracamy do maja, poprawiamy literówki i słownik i dokładamy czas wdrożenia, ERP i model dostarczania z księgi.
 rola_w_mapie: warstwa bezpieczeństwa: 6 etapów, sprint analityczny 1–4 tyg. (zakres, czas i budżet przed startem), wdrożenie 2–6 mies., sprawdzona metodyka i sieć partnerów wdrożeniowych
@@ -11,11 +11,9 @@ rola_w_mapie: warstwa bezpieczeństwa: 6 etapów, sprint analityczny 1–4 tyg. 
 # proces-wdrozenia: tekst do wdrożenia
 
 ## S1. Hero
-> **PROPOZYCJA 2026-12-09 (P72 a, dziennik 2026-12-09-03), czeka na akceptację CEO.** Fraza „wdrożenie platformy b2b” ma najwięcej wyświetleń w Search Console (poz. 43). Strona ma już FAQ z czasem wdrożenia, więc zmieniamy tylko tytuł i H1.
+> **ZATWIERDZONE przez CEO 2026-12-09 (P72 a, P73 a; dziennik 2026-12-09-03).** Fraza „wdrożenie platformy b2b” ma najwięcej wyświetleń w Search Console (poz. 43). Strona ma już FAQ z czasem wdrożenia, więc zmieniamy tylko tytuł i H1.
 - **Badge:** Proces wdrożenia
-- **H1:** [[Proces wdrożenia]] platformy B2B
-- **H1 (propozycja):** [[Wdrożenie platformy B2B]] krok po kroku
-- **Title (propozycja):** Wdrożenie platformy B2B: proces krok po kroku
+- **H1:** [[Wdrożenie platformy B2B]] krok po kroku
 - **Lead:** Zanim rozpoczniesz korzystanie z WiseB2B, przeprowadzimy Cię przez proces implementacji w sześciu krokach. Długość i złożoność każdego z etapów zależy od poziomu skomplikowania Twojego biznesu i charakterystyki potrzeb. Najczęściej całe wdrożenie trwa od 2 do 6 miesięcy.
 - **CTA:** Zamów demo → /zamow-demo/
 > Źródło: maj = Figma (H1 z maja). Zmiany: dopisane trzecie zdanie. Powód: obiekcja „wdrożenie potrwa rok” (kontekst §8) to pierwsze pytanie czytelnika tej strony, a CEO w leadzie mówi tylko, że długość „zależy”; liczba 2–6 miesięcy wg [P49] a.

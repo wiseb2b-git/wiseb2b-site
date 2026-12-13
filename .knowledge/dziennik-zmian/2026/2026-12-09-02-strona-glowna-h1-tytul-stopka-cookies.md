@@ -1,9 +1,9 @@
 ---
 id: 2026-12-09-02
 tytul: Strona główna: H1 i tytuł, stopka, baner cookies
-status: test
-data_wdrozenia:
-commit:
+status: wdrożone
+data_wdrozenia: 2026-12-09
+commit: f725e3a
 strony: [/]
 decyzje: [P68, P69, P70, P71]
 pomiar_do: 2027-01-06
@@ -37,14 +37,15 @@ Google ma rozumieć stronę główną jako stronę o platformie eCommerce B2B, a
 - Raport dla CEO: https://claude.ai/artifact/JoqB8a5DE7WeBFg8oqJDWL (wraz z propozycją tekstów wpisu 2026-12-09-03)
 
 ## Weryfikacja po wdrożeniu
-- Wersja na produkcji (commit):
-- Raport różnic produkcja vs test:
-- Test automatyczny na produkcji:
+- Wersja na produkcji: f725e3a (2026-12-09), tytuł i stopka sprawdzone na https://wiseb2b.eu.
+- Raport różnic produkcja vs test: robiony razem z wpisem 2026-12-09-03 (test miał już zmiany 03); różnice tylko na trzech stronach z wpisu 03, więc zmiany z tego wpisu są na produkcji.
+- Test automatyczny na produkcji: 26 stron x 2 widoki, 0 problemów.
+- Linia `Form sent` w logu: sprawdzona na wersji testowej 2026-12-09.
 
 ## Pomiar skuteczności
 - **Hipoteza:** strona główna (dokładny adres /) zyskuje wyświetlenia na frazach kategorii („ecommerce b2b”, „platforma b2b”, „platforma ecommerce b2b”) i średnią pozycję.
 - **Miara i źródło:** Search Console, strona /, 28 dni: wyświetlenia, kliknięcia, CTR, średnia pozycja; pozycja na „ecommerce b2b”.
 - **Stan przed (bazowy), 28 dni do 2026-12-09:** / : 10 kliknięć, 229 wyświetleń, CTR 4,4%, średnia pozycja 28,8; „ecommerce b2b”: 48 wyświetleń, pozycja 38,8; „platforma b2b dla producentów”: 7 wyświetleń, pozycja 15,7. Zastrzeżenie: Google wciąż przenosi ruch ze starych adresów WP (?page_id=) na nowe, co samo podnosi liczby nowych adresów; porównanie z frazami ogólnymi, nie z sumą.
-- **Termin pomiaru:** 2027-01-06 (4 tygodnie po wdrożeniu).
+- **Termin pomiaru:** 2027-01-06 (4 tygodnie po wdrożeniu 2026-12-09).
 - **Wynik:**
 - **Wniosek i decyzja:**

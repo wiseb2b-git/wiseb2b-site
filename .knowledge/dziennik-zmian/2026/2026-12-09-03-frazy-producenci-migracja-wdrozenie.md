@@ -1,7 +1,7 @@
 ---
 id: 2026-12-09-03
 tytul: Treść pod frazy: producenci, migracja, wdrożenie
-status: szkic
+status: test
 data_wdrozenia:
 commit:
 strony: [/dla-producentow/, /bezpieczna-migracja/, /proces-wdrozenia/]
@@ -15,7 +15,7 @@ wynik:
 ## Po co
 Trzy strony są blisko pierwszej strony Google na frazy z realnym popytem, ale tytuły i H1 tych fraz nie zawierają. Strona o migracji jest krótka (518 słów) i nie odpowiada na pytania, które zadają osoby szukające „migracja platformy b2b”.
 
-## Co się zmienia (propozycja do akceptacji CEO: P73, P74)
+## Co się zmienia (zaakceptowane przez CEO: P72 a, P73 a, P74)
 
 | # | Strona | Element | Było | Jest | Cel | Powód i źródło |
 |---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Opis migracji VMP krok po kroku (był w wariancie P72 a) pominięty: materiały 
 - **Tytuł sekcji:** Najczęściej zadawane pytania
 1. **Czy sprzedaż stanie na czas migracji platformy B2B?** Nie. Stary system działa do chwili, w której przeniesiesz ostatniego klienta. Klienci przechodzą na WiseB2B w czterech etapach, a ci, którzy jeszcze nie przeszli, zamawiają tak jak dotąd.
 2. **Ile trwa migracja na WiseB2B?** Całe wdrożenie trwa najczęściej od 2 do 6 miesięcy, a przeniesienie klientów to jego ostatnia część. Tempo zależy od liczby klientów i integracji. VMP Group wyłączyło stary system po miesiącu równoległej pracy obu systemów.
-3. **Co z danymi: ofertą, cenami i historią zamówień?** Oferta, ceny i warunki handlowe przychodzą na platformę z ERP przez integrację, więc nie przepisujesz ich ręcznie. W pierwszym etapie sprawdzamy, czy są odwzorowane wiernie. [NEED P74: co przenosimy ze starej platformy: konta i loginy klientów, historia zamówień, listy zakupowe?]
+3. **Co z danymi: ofertą, cenami i historią zamówień?** Oferta, ceny i warunki handlowe przychodzą na platformę z ERP przez integrację, więc nie przepisujesz ich ręcznie. W pierwszym etapie sprawdzamy, czy są odwzorowane wiernie. Historia zamówień i dokumenty też przychodzą z ERP. Ze starej platformy zwykle przenosimy konta klientów. Dokładny zakres zależy od starego systemu i ustalamy go w sprincie analitycznym.
 4. **Czy wszyscy klienci muszą przejść naraz?** Nie. Najpierw nową platformę dostaje wąska grupa zaufanych klientów. Potem nowi klienci rejestrują się już tylko na WiseB2B. Pozostałych przenosisz na końcu, gdy wiesz, że zamówienia, ceny i integracja działają poprawnie.
 5. **Z jakiego systemu można przejść na WiseB2B?** Z systemu autorskiego, jak VMP Group, i z platformy SaaS działającej pod ERP, jak dystrybutor części do maszyn rolniczych. WiseB2B ma gotowe integracje z Teneum, Comarch XL, Comarch Optima, enova365 i Subiektem.
 6. **Ile kosztuje migracja platformy B2B?** Migracja jest częścią wdrożenia. Zakres, czas i budżet poznajesz na końcu sprintu analitycznego (od 1 do 4 tygodni). Koszt wdrożenia możesz rozłożyć w subskrypcji, bez opłat od obrotu. Ceny planów są na stronie [Plany WiseB2B Cloud](/plany-wiseb2b/).
@@ -42,7 +42,12 @@ Opis migracji VMP krok po kroku (był w wariancie P72 a) pominięty: materiały 
 Dane strukturalne FAQPage na /bezpieczna-migracja/ (jak na innych stronach z FAQ).
 
 ## Weryfikacja na wersji testowej
-- (po akceptacji tekstów)
+- Build: OK.
+- Test automatyczny: 26 stron x 2 widoki, 0 problemów.
+- Raport różnic: pełny przebieg 26 stron, zmienione 3, dokładnie te z tabeli (tytuły, H1, FAQ z danymi FAQPage i linkiem do Planów na /bezpieczna-migracja/). Pozostałe 23 strony bez różnic, co potwierdza też, że wpis 2026-12-09-02 jest na produkcji. Raport powtórzony dla 3 stron po poprawce czytelności skryptu (skrypty nie są już liczone jako sekcje, sekcja ze zmienionym nagłówkiem jest pokazana jako zmiana tekstu).
+- Wygląd FAQ: ten sam komponent co na /proces-wdrozenia/ (zwijane pytania), sprawdzony na zrzucie.
+- Raport dla CEO: https://claude.ai/artifact/PBksnrFE1aQARomSmwHnBA
+- Testy mechanizmów: wysyłka formularza demo na wersji testowej OK, w logu linia `Form sent` (mechanizm z wpisu 2026-12-09-02).
 
 ## Weryfikacja po wdrożeniu
 -

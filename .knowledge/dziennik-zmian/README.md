@@ -22,5 +22,7 @@ Wcześniejsze zmiany (do 2026-12-09) opisuje `.knowledge/projekt/ustalenia-proje
 <!-- INDEKS:START (generuje: node scripts/dziennik.mjs indeks) -->
 | Wpis | Zmiana | Status | Wdrożone | Strony | Decyzje | Pomiar do | Wynik |
 |---|---|---|---|---|---|---|---|
+| [2026-12-09-03](2026/2026-12-09-03-frazy-producenci-migracja-wdrozenie.md) | Treść pod frazy: producenci, migracja, wdrożenie | test | - | [/dla-producentow/, /bezpieczna-migracja/, /proces-wdrozenia/] | [P72] | - | - |
+| [2026-12-09-02](2026/2026-12-09-02-strona-glowna-h1-tytul-stopka-cookies.md) | Strona główna: H1 i tytuł, stopka, baner cookies | wdrożone | 2026-12-09 | [/] | [P68, P69, P70, P71] | 2027-01-06 | - |
 | [2026-12-09-01](2026/2026-12-09-01-potwierdzenie-formularza-demo.md) | Mail z potwierdzeniem dla osoby z formularza demo | wdrożone | 2026-12-09 | [/zamow-demo/] | [P66, P67] | 2027-01-09 | - |
 <!-- INDEKS:KONIEC -->

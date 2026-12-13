@@ -103,7 +103,7 @@ async function snapshot(page, base, path) {
     const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
     const main = q('main') || document.body;
     // Sekcje: bezpośrednie bloki <main> (sekcje strony); klucz = pierwszy nagłówek albo klasa
-    const blocks = [...main.children].filter((el) => norm(el.innerText).length > 0);
+    const blocks = [...main.children].filter((el) => !['SCRIPT', 'STYLE', 'TEMPLATE'].includes(el.tagName) && norm(el.innerText).length > 0);
     const sections = blocks.map((el, i) => {
       const h = el.querySelector('h1,h2,h3');
       const hk = norm(h?.innerText); const key = (hk.length > 70 ? hk.slice(0, 70) + '…' : hk) || (el.className && String(el.className).split(' ')[0]) || `blok ${i + 1}`;
@@ -192,14 +192,24 @@ function comparePage(path, A, B) {
   if (l.usuniete.length || l.dodane.length) zm.push({ element: 'Linki w treści', przed: l.usuniete.join(', ') || '-', po: l.dodane.join(', ') || '-' });
   const im = cmpList(A.images, B.images);
   if (im.usuniete.length || im.dodane.length) zm.push({ element: 'Obrazy', przed: im.usuniete.join(', ') || '-', po: im.dodane.join(', ') || '-' });
-  // Sekcje: łączymy po kluczu (nagłówku); nowe i usunięte osobno
-  const mapA = new Map(A.sections.map((s) => [s.key, s.text])), mapB = new Map(B.sections.map((s) => [s.key, s.text]));
-  for (const [key, tb] of mapB) {
-    if (!mapA.has(key)) { zm.push({ element: `Sekcja „${key}”`, przed: '(brak sekcji)', po: tb.slice(0, 400) + (tb.length > 400 ? '…' : '') }); continue; }
-    const ta = mapA.get(key);
-    if (ta !== tb) zm.push({ element: `Tekst sekcji „${key}”`, fragmenty: wordDiff(ta, tb) });
+  // Sekcje: łączymy po kluczu (nagłówku). Sekcje bez pary łączymy po kolejności (zmieniony nagłówek tej samej sekcji),
+  // a dopiero reszta to sekcje nowe albo usunięte.
+  const keysA = A.sections.map((s) => s.key), keysB = B.sections.map((s) => s.key);
+  const onlyA = A.sections.filter((s) => !keysB.includes(s.key)), onlyB = B.sections.filter((s) => !keysA.includes(s.key));
+  const pairs = [];
+  for (const sb of B.sections) if (keysA.includes(sb.key)) pairs.push([A.sections.find((x) => x.key === sb.key), sb]);
+  while (onlyA.length && onlyB.length) {
+    const sa = onlyA.shift(), sb = onlyB.shift();
+    // Para po kolejności tylko, gdy teksty są podobne (ponad połowa słów wspólna); inaczej to inne sekcje.
+    const wa = new Set(sa.text.split(' ')), wb = sb.text.split(' ');
+    if (wb.filter((w) => wa.has(w)).length > wb.length / 2) pairs.push([sa, sb, true]);
+    else { onlyA.unshift(sa); onlyB.unshift(sb); break; }
   }
-  for (const [key, ta] of mapA) if (!mapB.has(key)) zm.push({ element: `Sekcja „${key}”`, przed: ta.slice(0, 400) + (ta.length > 400 ? '…' : ''), po: '(usunięta)' });
+  for (const [sa, sb, renamed] of pairs) if (sa.text !== sb.text || renamed) {
+    zm.push({ element: renamed ? `Tekst sekcji „${sb.key}” (wcześniej „${sa.key}”)` : `Tekst sekcji „${sb.key}”`, fragmenty: wordDiff(sa.text, sb.text) });
+  }
+  for (const sb of onlyB) zm.push({ element: `Nowa sekcja „${sb.key}”`, przed: '(brak sekcji)', po: sb.text.slice(0, 600) + (sb.text.length > 600 ? '…' : '') });
+  for (const sa of onlyA) zm.push({ element: `Usunięta sekcja „${sa.key}”`, przed: sa.text.slice(0, 600) + (sa.text.length > 600 ? '…' : ''), po: '(usunięta)' });
   if (A.words !== B.words) zm.push({ element: 'Liczba słów w treści', przed: String(A.words), po: String(B.words) });
   return zm;
 }

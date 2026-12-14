@@ -2,7 +2,7 @@
 strona: strona-glowna
 url: /
 figma: "1:2"
-title: "WiseB2B: platforma eCommerce B2B z Panelem Handlowca i AI" # bez sufiksu „| WiseB2B”, decyzja CEO 2026-12-09 (P69 b)
+title: "WiseB2B: eCommerce B2B z Panelem Handlowca i wbudowanym AI" # bez sufiksu „| WiseB2B”, decyzja CEO 2026-12-09 (P69 b); „wbudowanym AI” 2026-12-13 (P4 a), 58 znaków
 description: Platforma Commerce B2B dla dystrybutorów i producentów. Sklep B2B na warunkach z ERP, Panel Handlowca i agenci AI w jednym środowisku, bez opłat od obrotu.
 diagnoza: "B. Strona z maja (= Figma 1:2 = punkt wyjścia v4) to tekst CEO z własnym słownikiem („Mądre dopasowanie”, „Niezależność to podstawa bezpieczeństwa”, „mniej maili i spraw w Twoim BOK”). Lorem ipsum tylko w podtytułach sekcji (tam sytuacja A)."
 rola_w_mapie: "Linia marki + kim jesteśmy + claim. Elementy stałe: 3 filary, bezpieczeństwo (skrót), dowody, logotypy (zatwierdzone), kontakt z CEO. VP 1, 2, 3, 4."

@@ -1,12 +1,12 @@
 ---
 id: 2026-12-13-01
 tytul: Tytuł strony głównej z „wbudowanym AI”, mapa starych adresów
-status: test
-data_wdrozenia:
-commit:
+status: wdrożone
+data_wdrozenia: 2026-12-14
+commit: 7a9b665
 strony: [/, /sitemap-stare-adresy.xml]
 decyzje: [P3, P4]
-pomiar_do:
+pomiar_do: 2027-01-11
 wynik:
 ---
 
@@ -35,9 +35,10 @@ Tymczasowa mapa `public/sitemap-stare-adresy.xml` (P3 a): 47 starych adresów Wo
 - Raport dla CEO: https://claude.ai/artifact/FxkhGZKVxPcq9ZV7BG641j
 
 ## Weryfikacja po wdrożeniu
-- Wersja na produkcji (commit):
-- Raport różnic produkcja vs test: 0 różnic?
-- Test automatyczny na produkcji:
+- Wersja na produkcji: 7a9b665 (2026-12-14), usługa `wiseb2b-site` aktywna. Tytuł i `og:title` sprawdzone na https://wiseb2b.eu.
+- Raport różnic produkcja vs test: 0 zmienionych stron z 26.
+- Test automatyczny na produkcji: 26 stron x 2 widoki, 0 problemów.
+- `sitemap-stare-adresy.xml` na produkcji: 200, 47 adresów. Zgłoszona w Search Console przez API 2026-12-14 (token OAuth z uprawnieniem `webmasters`). Przy okazji ponownie zgłoszona `sitemap-index.xml`, żeby Google szybciej wrócił na 4 strony z błędem 404 z lipca i sierpnia (3 artykuły i /case-study/vmp/).
 
 ## Pomiar skuteczności
 - **Hipoteza:** CTR strony głównej nie spada, a Google pokazuje nowy tytuł bez przepisywania. Uwaga: pomiar nakłada się na wpis 2026-12-09-02 (tytuł zmieniony 9.12), więc oba oceniamy razem.
@@ -45,6 +46,6 @@ Tymczasowa mapa `public/sitemap-stare-adresy.xml` (P3 a): 47 starych adresów Wo
 - **Stan przed (bazowy), 28 dni do 2026-12-13:** / 11 kliknięć, 269 wyświetleń, CTR 4,1%, średnia pozycja 28,5; „wiseb2b” 5 kl. (poz. 1,4), „wise b2b” 4 kl. (poz. 2,8). Dane do 2026-12-10 dotyczą głównie poprzedniego tytułu.
 - **Podlinki (P3 a):** stan 2026-12-13 ze zrzutu CEO: Dla producentów (stary adres ?page_id=849), O nas, Dla producentów (nowy), Panel Handlowca, Baza wiedzy; brak Agenta AI. Udział starych adresów w wyświetleniach, 28 dni do 2026-12-13: 74,5% (1479 z 1985). Cel: podlinki bez duplikatu, udział starych adresów poniżej 10%.
 - **Kontrole co 2 tygodnie:** 2026-12-27 i 2027-01-10 (podlinki w Google, udział starych adresów w Search Console).
-- **Termin pomiaru:** 4 tygodnie po wdrożeniu.
+- **Termin pomiaru:** 2027-01-11 (4 tygodnie po wdrożeniu 2026-12-14).
 - **Wynik:**
 - **Wniosek i decyzja:** zostaje, poprawiamy (nowy wpis), wycofujemy (nowy wpis z `git revert`).

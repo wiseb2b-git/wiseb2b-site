@@ -6002,7 +6002,7 @@ p + .page-hero__actions { margin-top: 24px; }
 .pp .pp-h { margin: 44px 0 16px; }
 .pp .pp-t { margin: 28px 0 10px; }
 .pp .pp-list { padding-left: 22px; margin: 0 0 14px; }
-.pp .pp-list li { margin-bottom: 6px; }
+.pp .pp-list li { margin-bottom: 6px; list-style: disc; }
 .pp a { color: var(--color-primary-500); }
 
 /* --- Funkcje: panel 2x2 jak w Figmie 150:105 (ten sam wzorzec co Dla dystrybutorów) --- */
